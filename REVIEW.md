@@ -40,6 +40,26 @@ with SPP (see Ticket 2).
 | 6. BLM × territory (internal) | `docs/place-blm-by-territory.md` and `blm_by_territory.py`. 304 of 342 five-state filings are placed by case polygon, 2 straddle, and **35 are unplaced (all 10 in CO: the case layer has no CO)**. BLM pace and overdue share barely vary by territory (about 90% of open filings overdue everywhere). **No filing is yet documented as held back by transmission.** Battle Born (NV, withdrawn 2021) cites "better proximity to transmission" alongside a BLM land-use reason. |
 | 7. QA | All 3 pages checked at 1200 and 400 px, light and dark: no overflow, no console errors. 33 internal links and anchors resolve. Old `/#s1402` links still forward to `/solar/`. |
 
+## Follow-up: framed as a pre-BAAJA starting point (draft)
+
+Two passages now describe today's setup as a baseline, not an argument. Each has an inline
+Draft tag. No figures changed; the ERCOT comparison and its caveat are untouched.
+
+- **Grid page, opening paragraph.** The old last sentence ("that territory's planning region
+  decides which new lines get built") is replaced. It now reads:
+  > "Today each request is studied by the utility or grid operator whose lines it would join.
+  > That provider plans new lines within its planning region, or on its own if it belongs to
+  > none. This page records that starting point, before BAAJA, so that changes after it can be
+  > measured."
+
+  It makes no claim that fragmentation explains completion rates, which fits the internal seams
+  verdict (Ticket 5).
+- **Front door, BAAJA section.** One sentence after the CGEP estimates paragraph, linking to the
+  grid page:
+  > "The bill's joint planning between regions has no track record yet, so Almanac Grid tracks
+  > the starting point: how the Southwest plans transmission and connects new power today,
+  > before the bill."
+
 ## Ticket 4: the §225(g)(2) wording for you to judge
 
 Passed text (S.Amdt. 6883), identical in S. 5653:
@@ -106,4 +126,4 @@ Nothing. These are partial:
    - Battle Born's BLM correspondence.
    - The Esmeralda 7 PEIS record on Greenlink timing.
    - The Arizona variance-area denials (Mineral Park, Fragrant Sage, Sevenmile).
-6. **Copy is draft:** the Colorado wording, "17 utilities and grid operators", the §225 lines, and the front door now saying "Southwest" with Colorado included.
+6. **Copy is draft:** the two starting-point passages above, the Colorado wording, "17 utilities and grid operators", the §225 lines, and the front door now saying "Southwest" with Colorado included.

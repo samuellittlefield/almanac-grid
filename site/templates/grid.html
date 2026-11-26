@@ -70,7 +70,7 @@ svg.map { width: 100%; height: auto; display: block; }
   <p class="draft">Draft</p>
   <p class="kicker">Interconnection queues · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
   <h1>Who plans the Southwest's transmission</h1>
-  <p class="lede">New power plants in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} requests waiting for a grid connection, totaling {{ g.active_gw|round|int }} GW. Each request waits on the utility or grid operator whose lines it would join, and that territory's planning region decides which new lines get built.</p>
+  <p class="lede"><span class="draft inline">Draft</span>New power plants in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} requests waiting for a grid connection, totaling {{ g.active_gw|round|int }} GW. Today each request is studied by the utility or grid operator whose lines it would join. That provider plans new lines within its planning region, or on its own if it belongs to none. This page records that starting point, before BAAJA, so that changes after it can be measured.</p>
   <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
 
   <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
