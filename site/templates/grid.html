@@ -102,7 +102,7 @@ svg.map { width: 100%; height: auto; display: block; }
   <div class="bill">
     <p>BAAJA (the Bipartisan American Affordability and Jobs Act) would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines. It passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</p>
     <ul>
-      <li><strong>In a region today ({{ (g.regions[:3]|sum(attribute='gw'))|round(1) }} GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
+      <li><strong>In a region today ({{ g.in_a_region_gw }} GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
       <li><strong>Federal ({{ g.regions[3].gw }} GW):</strong> FERC's planning authority would reach federal utilities like WAPA, which sit outside any region today.</li>
       <li><strong>State and municipal ({{ g.regions[4].gw }} GW):</strong> SRP and LADWP are exempt unless they choose to opt in.</li>
     </ul>

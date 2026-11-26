@@ -6,6 +6,7 @@
 <title>{% block title %}Almanac Grid{% endblock %}</title>
 <meta name="description" content="{% block description %}{% endblock %}">
 {% if site_url %}<link rel="canonical" href="{{ site_url }}{{ path }}">{% endif %}
+{% if path %}<script>/* /grid -> /grid/, so the page's relative links and data load resolve */ if (/\/[^\/.]+$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>{% endif %}
 <style>
 {% include "site.css" %}
 {% block css %}{% endblock %}

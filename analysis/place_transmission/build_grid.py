@@ -204,6 +204,7 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
         "regions": regions,
         "unplaced_gw": unplaced,
         "unplaced": data["unmapped"],
+        "in_a_region_gw": round1(sum(r["gw"] for r in regions if r["key"] in ("westconnect", "northerngrid", "operator"))),
         "outside_any_region_gw": round1(sum(r["gw"] for r in regions if r["key"] in ("federal", "exempt"))),
         "territories_with_queue": len(with_q),
         "territories_on_map": sum(1 for p in with_q if not p.get("context")),
