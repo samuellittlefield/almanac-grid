@@ -1,0 +1,379 @@
+<title>Southwest Grid Seams</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a wide map card in the middle, summary figures above it, tables and method below. */
+:root {
+  --bg: #eef1f3;
+  --surface: #f7f9fa;
+  --ink: #172026;
+  --ink-2: #56636c;
+  --rule: #d5dce1;
+  --state-line: #8a979f;
+  --accent: #1f5f8b;
+  --c-westconnect: #257de0;
+  --c-northerngrid: #f47230;
+  --c-operator: #00b894;
+  --c-edam: #00b894;
+  --c-marketsplus: #6a4ce2;
+  --c-spprto: #f2a600;
+  --c-outside: #aeb8bf;
+  --c-outside-ink: #6f7c85;
+  --c-context: #e3e8eb;
+  --disc: #ffffff;
+  --tip-bg: #172026;
+  --tip-ink: #f2f5f7;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1316; --surface: #14181c; --ink: #e8edf0; --ink-2: #9aa7b0; --rule: #2a3238;
+    --state-line: #6c7a83; --accent: #6fb3e6;
+    --c-westconnect: #338ced; --c-northerngrid: #e76624; --c-operator: #00a888;
+    --c-edam: #00a888; --c-marketsplus: #9887ef; --c-spprto: #d28e05;
+    --c-outside: #4c565d; --c-outside-ink: #8d9aa3; --c-context: #1d2327;
+    --disc: #0f1316; --tip-bg: #e8edf0; --tip-ink: #14181c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1316; --surface: #14181c; --ink: #e8edf0; --ink-2: #9aa7b0; --rule: #2a3238;
+  --state-line: #6c7a83; --accent: #6fb3e6;
+  --c-westconnect: #338ced; --c-northerngrid: #e76624; --c-operator: #00a888;
+  --c-edam: #00a888; --c-marketsplus: #9887ef; --c-spprto: #d28e05;
+  --c-outside: #4c565d; --c-outside-ink: #8d9aa3; --c-context: #1d2327;
+  --disc: #0f1316; --tip-bg: #e8edf0; --tip-ink: #14181c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 56px; display: grid; gap: 28px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.05; margin: 8px 0 10px; text-wrap: balance; max-width: 22ch; letter-spacing: -.005em; }
+.lede { max-width: 64ch; color: var(--ink-2); font-size: 16px; margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.fig { padding: 14px 16px 4px 0; display: grid; gap: 2px; align-content: start; }
+.fig + .fig { padding-left: 16px; border-left: 1px solid var(--rule); }
+.fig b { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1; }
+.fig b small { font-size: 18px; font-weight: 500; margin-left: 2px; }
+.fig span { font-size: 13px; color: var(--ink-2); max-width: 24ch; }
+@media (max-width: 720px) {
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fig:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fig:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+.mapcard { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 12px; display: grid; gap: 12px; position: relative; }
+.mapbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; background: var(--bg); }
+.seg button { font: 500 13px var(--body); color: var(--ink-2); background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:focus-visible, .row:focus-visible, .disc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.sw.hatch { background-image: repeating-linear-gradient(45deg, var(--c-outside-ink) 0 1.5px, transparent 1.5px 5px); background-color: var(--c-outside); }
+.mapq { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0; }
+.mapnote { font-size: 13px; color: var(--ink-2); margin: 0; max-width: 72ch; }
+svg.map { width: 100%; height: auto; display: block; }
+.ba { stroke: var(--surface); stroke-width: 1; transition: opacity .15s; }
+.ba.context { opacity: .9; }
+.states path { fill: none; stroke: var(--state-line); stroke-width: .7; stroke-dasharray: 2 2.5; pointer-events: none; }
+.states path.focus { stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: none; opacity: .55; }
+.stlab { font: 500 11px var(--mono); fill: var(--ink-2); letter-spacing: .06em; pointer-events: none; }
+.disc circle { fill: var(--disc); stroke: var(--ink); stroke-width: 1.25; }
+.disc .num { font: 600 15px var(--display); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.disc .lab { font: 500 11.5px var(--body); fill: var(--ink); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.disc { cursor: pointer; }
+.disc:hover circle, .disc.on circle { stroke-width: 2.5; }
+.dim .ba:not(.hl) { opacity: .35; }
+.dim .disc:not(.hl) { opacity: .45; }
+
+.tip { position: absolute; pointer-events: none; background: var(--tip-bg); color: var(--tip-ink); border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.45; width: 250px; box-shadow: 0 6px 20px rgba(0,0,0,.18); z-index: 5; }
+.tip h3 { font: 600 16px var(--display); margin: 0 0 4px; }
+.tip dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 6px 0 0; }
+.tip dt { opacity: .7; }
+.tip dd { margin: 0; font-variant-numeric: tabular-nums; }
+.tip .tnote { margin: 6px 0 0; opacity: .8; }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font: 500 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--ink); padding: 6px 8px 6px 0; }
+td { border-bottom: 1px solid var(--rule); padding: 9px 8px 9px 0; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 8px; }
+td .who { color: var(--ink-2); font-size: 13px; display: block; }
+.row { cursor: pointer; }
+.row:hover td, .row.on td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bar { display: block; height: 4px; background: var(--rule); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 2px; }
+tfoot td { border-bottom: 0; font-weight: 600; }
+
+.bill { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; display: grid; gap: 10px; }
+.bill p { margin: 0; max-width: 60ch; }
+.bill .cite { font: 400 12px var(--mono); color: var(--ink-2); }
+.bill ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+.method { border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.method h2 { font-size: 18px; color: var(--ink); }
+.method p { margin: 0; max-width: 90ch; }
+.method a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .ba { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Almanac Grid · Place layer · Draft</div>
+    <h1>221 GW of new power is waiting to connect in the Southwest</h1>
+    <p class="lede">Arizona, Nevada, New Mexico and Utah have <strong>731 projects</strong> in line for a grid connection. That line is divided among <strong>11 grid territories</strong> that plan their systems in <strong>four different planning regions</strong>, and <strong>41 GW</strong> sits with utilities that belong to none.</p>
+  </header>
+
+  <section class="figures" aria-label="Southwest queue at the end of 2025">
+    <div class="fig"><b>221<small>GW</small></b><span>active requests in AZ, NV, NM and UT</span></div>
+    <div class="fig"><b>43<small>GW</small></b><span>have a signed interconnection agreement</span></div>
+    <div class="fig"><b>31<small>GW</small></b><span>ever reached operation through these queues</span></div>
+    <div class="fig"><b>10<small>%</small></b><span>of capacity requested 2000–2020 got built</span></div>
+  </section>
+
+  <section class="mapcard" id="mapcard" aria-label="Map of grid territories">
+    <div class="mapbar">
+      <p class="mapq" id="mapq">Who plans the transmission</p>
+      <div class="seg" role="group" aria-label="Map view">
+        <button type="button" id="v-plan" aria-pressed="true">Planning regions</button>
+        <button type="button" id="v-market" aria-pressed="false">Power markets</button>
+      </div>
+    </div>
+    <ul class="legend" id="legend"></ul>
+    <svg class="map" id="map" viewBox="0 0 960 640" role="img" aria-labelledby="mapq"></svg>
+    <p class="mapnote" id="mapnote"></p>
+    <div class="tip" id="tip" hidden></div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2 id="tbl-h">Queue by planning region</h2>
+      <p class="sub" id="tbl-sub">Active capacity located in AZ, NV, NM and UT, by the region that plans the provider's transmission.</p>
+      <div class="tbl"><table id="tbl"></table></div>
+    </div>
+    <div>
+      <h2>What BAAJA would change</h2>
+      <div class="bill">
+        <p>The bill would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines.</p>
+        <ul>
+          <li><strong>In a region today (180 GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
+          <li><strong>Federal (10 GW):</strong> FERC's planning authority would reach federal utilities like WAPA, which sit outside any region today.</li>
+          <li><strong>State and municipal (28 GW):</strong> SRP and LADWP are exempt unless they choose to opt in.</li>
+        </ul>
+        <p class="cite">S. 5653 as introduced, §2103 (new FPA §225(a)(3), (b)(2), (c)). Not yet checked against the Senate-passed text, S.Amdt. 6883.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="method">
+    <h2>Sources and method</h2>
+    <p><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics" target="_blank" rel="noopener">Queued Up: 2026 Edition</a>, project-level data through the end of 2025 (CC BY 4.0). Capacity sums each project's listed generation and storage; it excludes the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures. Completion rate is capacity-weighted for requests filed 2000–2020.</p>
+    <p><strong>Territories:</strong> HIFLD Open, Control Areas (balancing authority areas), 2021 boundaries, <a href="https://www.datalumos.org/datalumos/project/239072" target="_blank" rel="noopener">archived on DataLumos</a> after HIFLD Open shut down in August 2025. Each queue entity is placed in its balancing authority. Salt River Project's three queue entities are combined, as are WAPA's two. Tri-State's 0.5 GW in New Mexico is shown with PNM; both are in WestConnect. Navajo-Crystal's 2.7 GW has no territory on this map.</p>
+    <p><strong>Planning regions:</strong> WestConnect enrolled owners per its March 26, 2026 interregional meeting; NorthernGrid enrolled parties per state regulators' March 25, 2026 letter. WAPA Rocky Mountain joined SPP's RTO on April 1, 2026. <strong>Markets:</strong> EDAM launched May 1, 2026; Markets+ begins in 2027. Market dates are announced plans and can change.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function () {
+  const VIEWS = {
+    plan: {
+      q: 'Who plans the transmission',
+      key: 'plan',
+      cats: [
+        { id: 'westconnect', label: 'WestConnect', color: 'var(--c-westconnect)' },
+        { id: 'northerngrid', label: 'NorthernGrid', color: 'var(--c-northerngrid)' },
+        { id: 'operator', label: 'Grid operator plans it (CAISO, SPP)', color: 'var(--c-operator)' },
+        { id: 'federal', label: 'No region: federal', color: 'url(#hatch)', sw: 'hatch' },
+        { id: 'exempt', label: 'No region: state or city utility', color: 'var(--c-outside)' }
+      ],
+      note: 'Circles show each provider’s active queue in AZ, NV, NM and UT, in gigawatts. Pale areas are outside this analysis. Boundaries are approximate 2021 balancing authority areas, not exact service territories.',
+      tblH: 'Queue by planning region',
+      tblSub: 'Active capacity located in AZ, NV, NM and UT, by the region that plans the provider’s transmission.'
+    },
+    market: {
+      q: 'Which power market each provider is joining',
+      key: 'market',
+      cats: [
+        { id: 'edam', label: 'EDAM (run by CAISO)', color: 'var(--c-edam)' },
+        { id: 'marketsplus', label: 'Markets+ (run by SPP)', color: 'var(--c-marketsplus)' },
+        { id: 'spprto', label: 'SPP regional grid operator', color: 'var(--c-spprto)' },
+        { id: 'none', label: 'No commitment found', color: 'var(--c-outside)' }
+      ],
+      note: 'Markets set how power is traded a day ahead. They do not plan new lines. Several memberships start in 2027 or 2028.',
+      tblH: 'Queue by power market',
+      tblSub: 'Active capacity located in AZ, NV, NM and UT, by the day-ahead market its provider has joined or committed to.'
+    }
+  };
+  // hand-placed circle positions (lon, lat), chosen to sit inside each territory and avoid collisions
+  const SPOT = {
+    803: [-111.75, 34.75], 16572: [-111.45, 33.2], 24211: [-110.55, 32.0], 25471: [-114.05, 34.0],
+    15473: [-106.2, 35.15], 5701: [-106.45, 32.25], 13407: [-116.9, 38.9], 14379: [-111.55, 39.85],
+    11208: [-118.15, 36.8], 2775: [-120.0, 36.6], 59504: [-103.55, 34.3]
+  };
+  const STLAB = { AZ: [-112.6, 36.65], NV: [-118.6, 40.95], NM: [-108.6, 33.05], UT: [-113.6, 41.75] };
+  const REGION_NAME = { westconnect: 'WestConnect', northerngrid: 'NorthernGrid', operator: 'Grid operator (own planning region)', federal: 'None (federal utility)', exempt: 'None (state or city utility)', other: 'Outside this analysis' };
+  const BAAJA = { region: 'Already in a region; joint planning with neighbors would apply', covered: 'Would come under FERC planning rules', exempt: 'Exempt unless it opts in', other: '' };
+
+  let view = 'plan', data, proj, path, selected = null;
+  const svg = d3.select('#map'), card = document.getElementById('mapcard'), tip = document.getElementById('tip');
+  const W = 960, H = 640;
+
+  fetch('data.json').then(r => r.json()).then(d => { data = d; draw(); render(); }).catch(() => {
+    document.getElementById('mapnote').textContent = 'The map data could not be loaded. Reload the page to try again.';
+  });
+
+  function draw() {
+    const frame = { type: 'MultiPoint', coordinates: [[-120.6, 31.2], [-102.6, 42.2], [-120.6, 42.2], [-102.6, 31.2]] };
+    proj = d3.geoConicEqualArea().parallels([31, 41]).rotate([111.5, 0]).fitExtent([[8, 8], [W - 8, H - 8]], frame);
+    path = d3.geoPath(proj);
+    const defs = svg.append('defs');
+    defs.append('clipPath').attr('id', 'clip').append('rect').attr('width', W).attr('height', H);
+    const pat = defs.append('pattern').attr('id', 'hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
+    pat.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--c-outside)');
+    pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).style('stroke', 'var(--c-outside-ink)').attr('stroke-width', 2);
+
+    const g = svg.append('g').attr('clip-path', 'url(#clip)').attr('id', 'mapg');
+    g.append('rect').attr('width', W).attr('height', H).style('fill', 'var(--surface)');
+    g.append('g').attr('class', 'bas').selectAll('path').data(data.ba).join('path')
+      .attr('class', d => 'ba' + (d.properties.context || !d.properties.short ? ' context' : ''))
+      .attr('d', path)
+      .on('pointermove', (e, d) => showTip(e, d.properties))
+      .on('pointerleave', hideTip)
+      .on('click', (e, d) => d.properties.q && select(d.properties.id));
+    g.append('g').attr('class', 'states').selectAll('path').data(data.states).join('path')
+      .attr('class', d => d.properties.focus ? 'focus' : '').attr('d', path);
+    g.append('g').selectAll('text').data(Object.entries(STLAB)).join('text').attr('class', 'stlab')
+      .attr('x', d => proj(d[1])[0]).attr('y', d => proj(d[1])[1]).text(d => d[0]);
+
+    const withQ = data.ba.filter(d => d.properties.q && SPOT[d.properties.id]);
+    const r = d3.scaleSqrt().domain([0, 47]).range([0, 34]);
+    const discs = g.append('g').selectAll('g').data(withQ).join('g').attr('class', 'disc')
+      .attr('tabindex', 0).attr('role', 'button')
+      .attr('aria-label', d => `${d.properties.name}: ${d.properties.q.gw} gigawatts in the queue`)
+      .attr('transform', d => `translate(${proj(SPOT[d.properties.id])})`)
+      .on('pointermove', (e, d) => showTip(e, d.properties))
+      .on('pointerleave', hideTip)
+      .on('click', (e, d) => select(d.properties.id))
+      .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d.properties.id); showTipAt(d.properties, proj(SPOT[d.properties.id])); } });
+    discs.append('circle').attr('r', d => Math.max(11, r(d.properties.q.gw)));
+    discs.append('text').attr('class', 'num').text(d => Math.round(d.properties.q.gw));
+    discs.append('text').attr('class', 'lab').attr('y', d => Math.max(11, r(d.properties.q.gw)) + 13).text(d => d.properties.short);
+    svg.on('click', e => { if (e.target.tagName === 'rect') { select(null); hideTip(); } });
+  }
+
+  function colorFor(p) {
+    const v = VIEWS[view]; const val = p[v.key];
+    if (p.context && !p.q) {
+      const c = v.cats.find(c => c.id === val);
+      return c ? `color-mix(in srgb, ${c.color.startsWith('url') ? 'var(--c-outside)' : c.color} 35%, var(--c-context))` : 'var(--c-context)';
+    }
+    const c = v.cats.find(c => c.id === val);
+    return c ? c.color : 'var(--c-context)';
+  }
+
+  function render() {
+    const v = VIEWS[view];
+    document.getElementById('mapq').textContent = v.q;
+    document.getElementById('mapnote').textContent = v.note;
+    document.getElementById('tbl-h').textContent = v.tblH;
+    document.getElementById('tbl-sub').textContent = v.tblSub;
+    document.getElementById('v-plan').setAttribute('aria-pressed', view === 'plan');
+    document.getElementById('v-market').setAttribute('aria-pressed', view === 'market');
+    document.getElementById('legend').innerHTML = v.cats.map(c =>
+      `<li><span class="sw ${c.sw || ''}" style="${c.sw ? '' : 'background:' + c.color}"></span>${c.label}</li>`).join('');
+    svg.selectAll('.ba').style('fill', d => colorFor(d.properties));
+    renderTable();
+    applySelection();
+  }
+
+  function renderTable() {
+    const v = VIEWS[view];
+    const rows = v.cats.map(c => {
+      const members = data.ba.filter(d => d.properties.q && d.properties[v.key] === c.id).map(d => d.properties).sort((a, b) => b.q.gw - a.q.gw);
+      return { c, members, gw: members.reduce((s, p) => s + p.q.gw, 0) };
+    }).filter(r => r.members.length);
+    const un = Object.entries(data.unmapped);
+    const total = rows.reduce((s, r) => s + r.gw, 0) + un.reduce((s, u) => s + u[1], 0);
+    const max = Math.max(...rows.map(r => r.gw));
+    const fmt = x => x.toFixed(1);
+    let html = '<thead><tr><th>' + (view === 'plan' ? 'Region' : 'Market') + '</th><th class="n">GW</th><th class="n">Share</th></tr></thead><tbody>';
+    rows.forEach(r => {
+      const bar = r.c.sw ? 'background-image:repeating-linear-gradient(45deg,var(--c-outside-ink) 0 1.5px,var(--c-outside) 1.5px 4px)' : 'background:' + r.c.color;
+      html += `<tr class="row" tabindex="0" data-cat="${r.c.id}"><td>${r.c.label}<span class="who">${r.members.map(p => p.short + ' ' + fmt(p.q.gw)).join(' · ')}</span><span class="bar"><i style="width:${(r.gw / max * 100).toFixed(1)}%;${bar}"></i></span></td><td class="n">${fmt(r.gw)}</td><td class="n">${Math.round(r.gw / total * 100)}%</td></tr>`;
+    });
+    un.forEach(([k, gw]) => { html += `<tr><td>No territory on map<span class="who">${k} ${fmt(gw)}</span></td><td class="n">${fmt(gw)}</td><td class="n">${Math.round(gw / total * 100)}%</td></tr>`; });
+    html += `</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(total)}</td><td class="n">100%</td></tr></tfoot>`;
+    const t = document.getElementById('tbl'); t.innerHTML = html;
+    t.querySelectorAll('.row').forEach(tr => {
+      const act = () => selectCat(tr.dataset.cat);
+      tr.addEventListener('click', act);
+      tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+  }
+
+  let selCat = null;
+  function select(id) { selected = (selected === id) ? null : id; selCat = null; applySelection(); }
+  function selectCat(cat) { selCat = (selCat === cat) ? null : cat; selected = null; applySelection(); }
+  function applySelection() {
+    const v = VIEWS[view];
+    const on = p => (selected && p.id === selected) || (selCat && p[v.key] === selCat);
+    const any = selected || selCat;
+    d3.select('#mapg').classed('dim', !!any);
+    svg.selectAll('.ba').classed('hl', d => !!any && on(d.properties));
+    svg.selectAll('.disc').classed('hl', d => !!any && on(d.properties)).classed('on', d => selected === d.properties.id);
+    document.querySelectorAll('#tbl .row').forEach(tr => tr.classList.toggle('on', tr.dataset.cat === selCat));
+  }
+
+  function tipHTML(p) {
+    const v = VIEWS[view];
+    let h = `<h3>${p.name}</h3>`;
+    if (view === 'plan') h += `<div>Planning region: ${REGION_NAME[p.plan] || 'Outside this analysis'}</div>`;
+    else h += `<div>${p.marketNote || 'Outside this analysis'}</div>`;
+    if (p.q) {
+      const st = Object.entries(p.q.states).sort((a, b) => b[1] - a[1]).map(([s, g]) => `${s} ${g}`).join(', ');
+      h += `<dl><dt>In queue</dt><dd>${p.q.gw} GW · ${p.q.n} projects</dd><dt>Agreement signed</dt><dd>${p.q.ia} GW</dd><dt>Solar</dt><dd>${p.q.solar} GW</dd><dt>By state</dt><dd>${st}</dd></dl>`;
+      if (view === 'plan' && BAAJA[p.baaja]) h += `<p class="tnote">Under BAAJA: ${BAAJA[p.baaja]}.</p>`;
+    } else if (p.note) {
+      h += `<p class="tnote">${p.note}</p>`;
+    } else {
+      h += `<p class="tnote">No active queue in AZ, NV, NM or UT is assigned here.</p>`;
+    }
+    return h;
+  }
+  function showTip(e, p) {
+    const box = card.getBoundingClientRect();
+    showTipAt(p, null, e.clientX - box.left, e.clientY - box.top);
+  }
+  function showTipAt(p, pt, x, y) {
+    tip.innerHTML = tipHTML(p); tip.hidden = false;
+    const box = card.getBoundingClientRect(), svgBox = document.getElementById('map').getBoundingClientRect();
+    if (pt) { const k = svgBox.width / W; x = svgBox.left - box.left + pt[0] * k; y = svgBox.top - box.top + pt[1] * k; }
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = x + 14, top = y + 14;
+    if (left + tw > box.width - 8) left = x - tw - 14;
+    if (left < 8) left = 8;
+    if (top + th > box.height - 8) top = y - th - 14;
+    tip.style.left = left + 'px'; tip.style.top = Math.max(8, top) + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+
+  document.getElementById('v-plan').addEventListener('click', () => { view = 'plan'; selCat = null; render(); });
+  document.getElementById('v-market').addEventListener('click', () => { view = 'market'; selCat = null; render(); });
+})();
+</script>
