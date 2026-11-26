@@ -281,6 +281,16 @@ BILL = {
     "amendment_text_url": "https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text",
     "introduced_text_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/text",
 }
+GRID_BILL = {
+    "section": "§2103: new Federal Power Act §225 (planning), in S. 5653 as introduced and in S.Amdt. 6883 as passed by the Senate",
+    "checked": "2026-11-26",
+    "introduced_text_url": BILL["introduced_text_url"],
+    "amendment_text_url": BILL["amendment_text_url"],
+    "s225_b_2_changed": False,
+    "s225_a_3_changed": "S.Amdt. 6883 adds cooperatives with Rural Electrification Act financing (any size) and agencies, "
+                        "instrumentalities and wholly owned corporations of exempt entities",
+    "exempt_mwh_threshold": 4000000,
+}
 OUTSIDE = {
     "ifp": {
         "title": "How the Permitting Deal Works", "publisher": "Institute for Progress", "date": "2026-10-12",
@@ -457,7 +467,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     verify(GRID_OUT)
     grid = json.loads((GRID_OUT / "figures.json").read_text())
-    write_page("grid", "grid.html", grid, g=grid)
+    grid_page = grid | {"bill": GRID_BILL}
+    write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     over = overview_figures(grid)
     write_page("overview", "index.html", over, o=over, bill=BILL, ext=OUTSIDE)

@@ -39,9 +39,13 @@ COMPLETION_COHORT = (2000, 2020)  # LBNL's completion-rate cohort: requests subm
 # per its March 26, 2026 interregional meeting; NorthernGrid enrolled parties per state
 # regulators' March 25, 2026 letter; WAPA Rocky Mountain joined SPP's RTO April 1, 2026.
 # Markets: EDAM launched May 1, 2026; Markets+ begins in 2027 (announced plans).
-# baaja: how S.5653 §2103 / S.Amdt. 6883 (new FPA §225) would treat the provider:
+# baaja: how new FPA §225 (§2103 of S.5653 and of S.Amdt. 6883, compared Nov 26, 2026)
+# would treat the provider:
 #   region = already in a planning region; covered = federal, newly under FERC planning
-#   rules; exempt = State or political subdivision, exempt unless it opts in.
+#   rules (§225(b)(2), same in both texts); exempt = State or political subdivision, or
+#   part of one, exempt unless it opts in (§225(a)(3); SRP, LADWP and IID under either text).
+#   The Senate-passed text also exempts any cooperative with Rural Electrification Act
+#   financing; Tri-State (TSGT, shown with PNM) might qualify. Not checked, so it stays "region".
 # entities: the LBNL queue `entity` values placed in this territory.
 PROVIDERS = {
     "803":   dict(short="APS", name="Arizona Public Service", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for 2027", baaja="region", entities=["APS"]),
