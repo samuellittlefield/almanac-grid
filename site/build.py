@@ -483,6 +483,7 @@ def main(argv: list[str] | None = None) -> None:
     grid_page = grid | {"bill": GRID_BILL}
     write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
+    shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
     over = overview_figures(grid)
     # The front door's figures live in overview/, so /figures.json can stay the solar figures it always was.
     write_page("overview", "index.html", None, o=over, bill=BILL, ext=OUTSIDE)

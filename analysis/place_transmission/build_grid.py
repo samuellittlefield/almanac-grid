@@ -16,6 +16,7 @@ out/ is committed, so site/build.py never needs the 80 MB of inputs.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import math
@@ -32,6 +33,7 @@ ROOT = HERE.parent.parent
 EXTERNAL = ROOT / "data" / "external"
 QUEUE = EXTERNAL / "lbnl_queued_up_2026" / "lbnl_ix_queue_data_file_thru2025.xlsx"
 RETAIL = EXTERNAL / "hifld_retail_territories_2025" / "electric-retail-service-territories-geojson.geojson"
+MEMBERSHIPS = HERE / "memberships.csv"
 STATE_OUTLINES = HERE / "sw_states.geojson"  # us-atlas 3.0.1 states-10m (Census), 13 states around the Southwest
 OUT = HERE / "out"
 
@@ -39,43 +41,38 @@ STATES = ["AZ", "CO", "NM", "NV", "UT"]  # the grid page's states since Colorado
 STATES_4 = ["AZ", "NM", "NV", "UT"]  # the earlier four-state scope, kept as a labeled series
 COMPLETION_COHORT = (2000, 2020)  # LBNL's completion-rate cohort: requests submitted 2000-2020
 
-# Providers by HIFLD balancing authority ID (the provider a territory's CNTRL_AREA code maps to). Planning regions: WestConnect enrolled owners
-# per its March 26, 2026 interregional meeting; NorthernGrid enrolled parties per state
-# regulators' March 25, 2026 letter; WAPA Rocky Mountain joined SPP's RTO April 1, 2026.
-# Markets: EDAM launched May 1, 2026; Markets+ begins in 2027 (announced plans).
-# baaja: how new FPA §225 (§2103 of S.5653 and of S.Amdt. 6883, compared Nov 26, 2026)
-# would treat the provider:
-#   region = already in a planning region; covered = federal, newly under FERC planning
-#   rules (§225(b)(2), same in both texts); exempt = State or political subdivision, or
-#   part of one, exempt unless it opts in (§225(a)(3); SRP, LADWP and IID under either text).
-#   The Senate-passed text also exempts any cooperative with Rural Electrification Act
-#   financing; Tri-State (TSGT, shown with PNM) might qualify. Not checked, so it stays "region".
-#   exempt_in_region = exempt from §225 unless it opts in, but already in a planning region
-#   (municipal or joint-action members of SPP's RTO).
-# entities: the LBNL queue `entity` values placed with this provider (all states).
+# Provider identity: who each is and which LBNL queue entities sit with it. Their planning
+# region, market and §225 status come from memberships.csv (one sourced, dated row per field):
+#   plan: westconnect | northerngrid | operator (CAISO or SPP plans it) | federal | exempt
+#   market: edam | marketsplus | spprto | none, with market_note as the tooltip text
+#   s225 (published as `baaja`): how new FPA §225 (§2103 of S.5653 and S.Amdt. 6883) treats it:
+#     region = already in a planning region; covered = federal, newly under FERC planning rules;
+#     exempt = State or political subdivision, or part of one, exempt unless it opts in;
+#     exempt_in_region = exempt the same way but already in a planning region (SPP RTO members).
 # Keys are HIFLD balancing authority IDs; the Colorado providers that share a balancing
 # authority (Tri-State, Colorado Springs, Platte River, Black Hills) use their own internal keys.
+# entities: the LBNL queue `entity` values placed with this provider (all states).
 PROVIDERS = {
-    "803":   dict(short="APS", name="Arizona Public Service", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for 2027", baaja="region", entities=["APS"]),
-    "24211": dict(short="TEP", name="Tucson Electric Power", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for 2027", baaja="region", entities=["TEP"]),
-    "15473": dict(short="PNM", name="Public Service Co. of New Mexico", plan="westconnect", market="edam", marketNote="EDAM (CAISO), joining 2027", baaja="region", entities=["PNM"]),
-    "5701":  dict(short="EPE", name="El Paso Electric", plan="westconnect", market="none", marketNote="No day-ahead market commitment found", baaja="region", entities=["EPE"]),
-    "15466": dict(short="PSCo", name="Public Service Co. of Colorado (Xcel)", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for October 2027", baaja="region", entities=["PSCo"]),
-    "56146": dict(short="Black Hills", name="Black Hills Colorado Electric", plan="westconnect", market="none", marketNote="No market yet; agreed Nov 25, 2026 to join SPP's RTO in late 2027, pending approvals", baaja="region", entities=["BHCT"]),
-    "13407": dict(short="NV Energy", name="NV Energy", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), joining 2028", baaja="region", entities=["NVE"]),
-    "14379": dict(short="PacifiCorp", name="PacifiCorp", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=["PacifiCorp"]),
-    "14378": dict(short="PacifiCorp West", name="PacifiCorp (Pacific Power)", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=None, context=True),
-    "9191":  dict(short="Idaho Power", name="Idaho Power", plan="northerngrid", market="none", marketNote="Evaluating EDAM", baaja="region", entities=["IP"], context=True),
-    "2775":  dict(short="CAISO", name="California ISO", plan="operator", market="edam", marketNote="Runs EDAM", baaja="region", entities=["CAISO"]),
-    "59504": dict(short="SPP", name="Southwest Power Pool", plan="operator", market="spprto", marketNote="Full RTO market", baaja="region", entities=["SPP"]),
-    "28503": dict(short="WAPA Rocky Mtn", name="WAPA Rocky Mountain Region", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="region", entities=None, note="Planning moved into SPP with its April 2026 RTO entry. No queue entity of its own in these states."),
-    "30151": dict(short="Tri-State", name="Tri-State Generation and Transmission", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="region", entities=["TSGT"]),
-    "3989":  dict(short="Colo. Springs", name="Colorado Springs Utilities", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="exempt_in_region", entities=["CSU"]),
-    "15143": dict(short="Platte River", name="Platte River Power Authority", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="exempt_in_region", entities=["PRPA"]),
-    "25471": dict(short="WAPA DSW", name="WAPA Desert Southwest Region", plan="federal", market="none", marketNote="No day-ahead market commitment found", baaja="covered", entities=["WAPA-DSW", "WAPA-MPP"]),
-    "16572": dict(short="SRP", name="Salt River Project", plan="exempt", market="marketsplus", marketNote="Announced plans to join Markets+ (2024)", baaja="exempt", entities=["SRP", "SRP_ANPP", "SRP_PV-PC"]),
-    "11208": dict(short="LADWP", name="Los Angeles Dept. of Water and Power", plan="exempt", market="edam", marketNote="EDAM (CAISO), joining 2027", baaja="exempt", entities=["LADWP"]),
-    "9216":  dict(short="IID", name="Imperial Irrigation District", plan="exempt", market="edam", marketNote="EDAM (CAISO), joining 2028", baaja="exempt", entities=None, context=True),
+    "803":   dict(short="APS", name="Arizona Public Service", entities=["APS"]),
+    "24211": dict(short="TEP", name="Tucson Electric Power", entities=["TEP"]),
+    "15473": dict(short="PNM", name="Public Service Co. of New Mexico", entities=["PNM"]),
+    "5701":  dict(short="EPE", name="El Paso Electric", entities=["EPE"]),
+    "15466": dict(short="PSCo", name="Public Service Co. of Colorado (Xcel)", entities=["PSCo"]),
+    "56146": dict(short="Black Hills", name="Black Hills Colorado Electric", entities=["BHCT"]),
+    "13407": dict(short="NV Energy", name="NV Energy", entities=["NVE"]),
+    "14379": dict(short="PacifiCorp", name="PacifiCorp", entities=["PacifiCorp"]),
+    "14378": dict(short="PacifiCorp West", name="PacifiCorp (Pacific Power)", entities=None, context=True),
+    "9191":  dict(short="Idaho Power", name="Idaho Power", entities=["IP"], context=True),
+    "2775":  dict(short="CAISO", name="California ISO", entities=["CAISO"]),
+    "59504": dict(short="SPP", name="Southwest Power Pool", entities=["SPP"]),
+    "28503": dict(short="WAPA Rocky Mtn", name="WAPA Rocky Mountain Region", entities=None, note="Planning moved into SPP with its April 2026 RTO entry. No queue entity of its own in these states."),
+    "30151": dict(short="Tri-State", name="Tri-State Generation and Transmission", entities=["TSGT"]),
+    "3989":  dict(short="Colo. Springs", name="Colorado Springs Utilities", entities=["CSU"]),
+    "15143": dict(short="Platte River", name="Platte River Power Authority", entities=["PRPA"]),
+    "25471": dict(short="WAPA DSW", name="WAPA Desert Southwest Region", entities=["WAPA-DSW", "WAPA-MPP"]),
+    "16572": dict(short="SRP", name="Salt River Project", entities=["SRP", "SRP_ANPP", "SRP_PV-PC"]),
+    "11208": dict(short="LADWP", name="Los Angeles Dept. of Water and Power", entities=["LADWP"]),
+    "9216":  dict(short="IID", name="Imperial Irrigation District", entities=None, context=True),
 }
 UNMAPPED = {"Navajo-Crystal": "N-C"}  # queue entities with no territory on the map
 # HIFLD CNTRL_AREA code -> provider. A multi-value code ("WALC, WACM") takes its first value
@@ -163,11 +160,37 @@ def combine(ent: dict, keys: list[str]) -> dict:
 
 # ---------------------------------------------------------------- map data
 
+FIELDS = {"plan": "plan", "market": "market", "market_note": "marketNote", "s225": "baaja"}
+
+
+def load_memberships() -> tuple[dict, str]:
+    """memberships.csv -> {provider short name: {plan, market, marketNote, baaja}}, latest check date."""
+    rows = list(csv.DictReader(MEMBERSHIPS.open(newline="", encoding="utf-8")))
+    out: dict[str, dict] = {}
+    for r in rows:
+        if r["field"] not in FIELDS:
+            sys.exit(f"memberships.csv: unknown field {r['field']!r}")
+        if not (r["source_url"].startswith("http") and r["date_checked"]):
+            sys.exit(f"memberships.csv: {r['provider']} {r['field']} needs a source URL and a check date")
+        out.setdefault(r["provider"], {})[FIELDS[r["field"]]] = r["value"]
+    shorts = {m["short"] for m in PROVIDERS.values()}
+    for short in shorts:
+        missing = set(FIELDS.values()) - set(out.get(short, {}))
+        if missing:
+            sys.exit(f"memberships.csv: {short} has no {', '.join(sorted(missing))}")
+    if set(out) - shorts:
+        sys.exit(f"memberships.csv: unknown providers {sorted(set(out) - shorts)}")
+    return out, max(r["date_checked"] for r in rows)
+
+
 def provider_table(ent: dict) -> dict:
+    members, _ = load_memberships()
     providers = {}
     for pid in sorted(PROVIDERS, key=int):  # JavaScript orders integer keys numerically
         meta = PROVIDERS[pid]
-        prov = {"id": int(pid), **{k: v for k, v in meta.items() if k not in ("entities", "context", "note")}}
+        m = members[meta["short"]]
+        prov = {"id": int(pid), "short": meta["short"], "name": meta["name"],
+                **{k: m[k] for k in ("plan", "market", "marketNote", "baaja")}}
         present = [e for e in (meta["entities"] or []) if e in ent]
         prov["q"] = combine(ent, present) if present else None
         for k in ("context", "note"):
@@ -263,6 +286,7 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
             "input_sha256": sums,
         },
         "queue_as_of": "2025-12-31",
+        "memberships_checked": load_memberships()[1],
         **series(df, ent, data["providers"], data["unmapped"], STATES),
         "four_state": {
             "label": "Arizona, Nevada, New Mexico and Utah only: the grid page's scope before Colorado was added on Nov 26, 2026. "

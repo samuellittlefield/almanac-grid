@@ -86,3 +86,21 @@ def test_map_areas_are_service_territories(data):
     assert by_code.get("BPAT") is None and by_code.get("ERCO") is None
     ntua = [a["properties"] for a in areas if "NAVAJO TRIBAL" in a["properties"]["util"]]
     assert ntua and all(p["ca"] == "PACE" for p in ntua)
+
+
+def test_memberships_are_sourced_and_dated():
+    import csv
+
+    rows = list(csv.DictReader((OUT.parent / "memberships.csv").open(encoding="utf-8")))
+    assert rows and all(r["source_url"].startswith("http") and r["date_checked"] for r in rows)
+    fields = {}
+    for r in rows:
+        fields.setdefault(r["provider"], set()).add(r["field"])
+    assert all(f == {"plan", "market", "market_note", "s225"} for f in fields.values())
+
+
+def test_memberships_reach_the_map(data, fig):
+    by_short = {p["short"]: p for p in data["providers"].values()}
+    assert by_short["Tri-State"]["market"] == "spprto" and by_short["Tri-State"]["plan"] == "operator"
+    assert by_short["PSCo"]["market"] == "marketsplus" and by_short["PSCo"]["plan"] == "westconnect"
+    assert fig["memberships_checked"] == "2026-11-26"

@@ -383,6 +383,10 @@ the build). To rebuild them from the raw inputs listed in
 .venv/bin/python -m analysis.place_transmission.build_grid
 ```
 
+Each provider's planning region, market and §225 status comes from
+`analysis/place_transmission/memberships.csv`, one row per field with its source
+URL and the date it was checked; the build stops if a row lacks either.
+
 The site is served by the Vercel project `almanac-grid` (no build step; the
 contents of `site/dist`, folders included, are uploaded as a production deployment) at
 https://almanac.samuellittlefield.com. The domain's DNS is at GoDaddy, where
