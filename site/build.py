@@ -264,6 +264,63 @@ def pooled(cohorts: list[dict], first: int, last: int) -> dict:
     return {"first": first, "last": last, "within": within, "filed": filed, "pct": share(within, filed)}
 
 
+# ---------------------------------------------------------------- front door
+
+BILL = {
+    "name": "Bipartisan American Affordability and Jobs Act of 2026 (BAAJA)",
+    "vehicle": "H.R. 2347",
+    "senate_amendment": "S.Amdt. 6883",
+    "introduced_as": "S. 5653",
+    "transmission_sections": "§2101 (FERC siting, amending Federal Power Act §216) and §2103 (planning and cost allocation, new FPA §225)",
+    "passed_senate": "2026-11-19",
+    "senate_vote": "62–33",
+    "latest_action": "2026-11-24: message on Senate action sent to the House",
+    "status": "Passed Senate; not law",
+    "status_checked": "2026-11-26",
+    "status_url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions",
+    "amendment_text_url": "https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text",
+    "introduced_text_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/text",
+}
+OUTSIDE = {
+    "ifp": {
+        "title": "How the Permitting Deal Works", "publisher": "Institute for Progress", "date": "2026-10-12",
+        "url": "https://ifp.org/how-the-permitting-deal-works/",
+    },
+    "cgep": {
+        "title": "What the Bipartisan American Affordability and Jobs Act Means for the U.S. Energy System",
+        "publisher": "Columbia University Center on Global Energy Policy", "date": "2026-10-27",
+        "url": "https://www.energypolicy.columbia.edu/publications/what-the-bipartisan-american-affordability-and-jobs-act-means-for-the-u-s-energy-system/",
+        # CGEP's own words: "Some estimates suggest that, by 2035, transmission and interconnection reforms
+        # similar to those in the bill could enable ..." relative to a business-as-usual scenario.
+        "estimate": {"year": 2035, "wind_solar_storage_gw": 100, "interregional_transmission_gw": 38,
+                     "baseline": "business-as-usual scenario", "kind": "modeled estimates cited by CGEP, not a forecast of the bill"},
+    },
+}
+
+
+def overview_figures(grid: dict) -> dict:
+    """Every number on the front door, each with where it comes from."""
+    c = grid["completion"]
+    from_grid = "grid/figures.json (Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, data through 2025)"
+    return {
+        "queue_as_of": grid["queue_as_of"],
+        "queue_source": {"name": grid["source"]["queue"], "url": grid["source"]["queue_url"], "license": "CC BY 4.0"},
+        "states": grid["states"],
+        "active_gw": {"value": grid["active_gw"], "source": from_grid},
+        "active_requests": {"value": grid["active_requests"], "source": from_grid},
+        "ia_executed_gw": {"value": grid["ia_executed_gw"], "source": from_grid},
+        "ia_executed_pct": {"value": grid["ia_executed_pct"], "source": from_grid},
+        "completion_cohort": c["cohort"],
+        "completion_pct": {
+            "southwest": {"value": c["southwest"]["pct"], "source": from_grid},
+            "ercot": {"value": c["ercot"]["pct"], "source": from_grid},
+            "us": {"value": c["us"]["pct"], "source": from_grid},
+        },
+        "bill": BILL,
+        "outside_sources": OUTSIDE,
+    }
+
+
 # ---------------------------------------------------------------- chart HTML
 
 def fmt_pct(v: float | None, digits: int = 0) -> str:
@@ -402,7 +459,8 @@ def main(argv: list[str] | None = None) -> None:
     grid = json.loads((GRID_OUT / "figures.json").read_text())
     write_page("grid", "grid.html", grid, g=grid)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
-    write_page("overview", "index.html", None, as_of=as_of)
+    over = overview_figures(grid)
+    write_page("overview", "index.html", over, o=over, bill=BILL, ext=OUTSIDE)
     print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:

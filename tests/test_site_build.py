@@ -44,3 +44,31 @@ def test_front_door_forwards_old_section_links(dist):
     for anchor in ("solar", "s1402", "status36", "types", "method"):
         assert f'"{anchor}"' in html, anchor
     assert 'href="solar/"' in html
+
+
+def _numbers_in(obj) -> set[str]:
+    """Every number in a figures.json, as the page might print it."""
+    import json as _json
+    import re
+
+    found: set[str] = set()
+    text = _json.dumps(obj, ensure_ascii=False)
+    for m in re.findall(r"\d+(?:\.\d+)?", text):
+        v = float(m)
+        found |= {m, f"{v:g}", str(round(v)), f"{v:,.0f}", f"{v:.1f}"}
+    return found
+
+
+def test_front_door_numbers_are_in_its_figures_json(dist):
+    import json
+    import re
+
+    html = (dist / "index.html").read_text()
+    main = html[html.index("<main"):html.index("</main>")]
+    text = re.sub(r"<[^>]+>", " ", main)
+    text = re.sub(r"\bhref=\S+", " ", text)
+    known = _numbers_in(json.loads((dist / "figures.json").read_text()))
+    known |= {"1402"}  # the section name in the moved-page note, not a figure
+    on_page = set(re.findall(r"\d[\d,]*(?:\.\d+)?", text))
+    missing = sorted(n for n in on_page if n.replace(",", "") not in known and n not in known)
+    assert not missing, f"numbers on the front door not in figures.json: {missing}"

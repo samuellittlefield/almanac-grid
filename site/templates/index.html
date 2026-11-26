@@ -1,8 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Almanac Grid{% endblock %}
-{% block description %}Free, from public records: how new power projects in the Southwest move through grid connection and federal permitting.{% endblock %}
+{% set c = o.completion_pct %}
+{% set cgep = ext.cgep %}
+{% block title %}Almanac Grid · New power in the Southwest{% endblock %}
+{% block description %}{{ o.active_gw.value|round|int }} GW of new power is waiting to connect in Arizona, Nevada, New Mexico and Utah. Free, from public records.{% endblock %}
 {% block sources_anchor %}sources{% endblock %}
-{% block footer_note %}Draft{% endblock %}
+{% block footer_note %}Queue data through {{ o.queue_as_of|isodate }}{% endblock %}
 {% block head %}
 <script>
 /* Old links: the BLM solar page used to live here. Send its section anchors to its new address. */
@@ -13,9 +15,74 @@
 })();
 </script>
 {% endblock %}
+{% block css %}
+.headline { font-size: clamp(52px, 12vw, 84px); font-weight: 650; line-height: 1; letter-spacing: -0.03em; margin: 8px 0 4px; }
+.headline small { font-size: .45em; font-weight: 600; margin-left: 4px; letter-spacing: 0; }
+.funnel { display: grid; gap: 14px; margin: 4px 0 0; }
+.funnel .step { display: grid; gap: 4px; }
+.funnel .lab { font-size: 15px; }
+.funnel .lab b { font-variant-numeric: tabular-nums; }
+.funnel .track { height: 14px; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.funnel .fill { height: 100%; background: var(--s1); border-radius: 3px; }
+.funnel .fill.alt { background: var(--muted); }
+.funnel hr { border: 0; border-top: 1px dashed var(--axis); margin: 6px 0 0; }
+.funnel .group { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
+.bill-list { padding-left: 20px; }
+.bill-list li { margin-bottom: 10px; }
+.cite { font-size: 13px; color: var(--muted); }
+.status { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; margin: 20px 0 0; }
+#sources ul { padding-left: 20px; font-size: 14px; color: var(--ink-2); }
+#sources li { margin-bottom: 6px; }
+{% endblock %}
 {% block main %}
   <p class="draft">Draft</p>
-  <h1>Almanac Grid</h1>
-  <p class="small" id="moved">Looking for the BLM solar permitting page? It moved to <a href="solar/">Solar</a>. Links to its sections, such as <a href="solar/#s1402">§1402</a>, still work.</p>
-  <section id="sources"><h2>Sources</h2><p class="small">Placeholder.</p></section>
+  <p class="kicker">Grid connection and federal permitting · Arizona, Nevada, New Mexico and Utah</p>
+  <h1>New power waiting to connect in the Southwest</h1>
+  <p class="headline">{{ o.active_gw.value|round|int }}<small>GW</small></p>
+  <p class="lede">of new generation and storage was waiting for a grid connection in Arizona, Nevada, New Mexico and Utah at the end of {{ o.queue_as_of[:4] }}, across {{ o.active_requests.value|num }} requests.</p>
+
+  <h2 id="funnel">How much gets built</h2>
+  <p>A request in the queue is a proposal, not a power plant. The chart shows how much of today's queue has reached the next step, a signed agreement, and how much of the capacity requested in earlier years was built.</p>
+  <figure>
+    <figcaption><div class="t">From request to power plant, Southwest</div><div class="d">Capacity in gigawatts (GW). The first two bars are today's queue; the last three are what happened to older requests.</div></figcaption>
+    <div class="funnel">
+      <div class="step"><div class="lab"><b>{{ o.active_gw.value|round|int }} GW</b> requested and waiting (end of {{ o.queue_as_of[:4] }})</div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ o.ia_executed_gw.value|round|int }} GW</b> of it has a signed interconnection agreement ({{ o.ia_executed_pct.value|pct }})</div><div class="track"><div class="fill" style="width:{{ o.ia_executed_pct.value }}%"></div></div></div>
+      <hr>
+      <div class="group">Of capacity requested {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }}, share built by the end of {{ o.queue_as_of[:4] }}</div>
+      <div class="step"><div class="lab"><b>{{ c.southwest.value|pct(1) }}</b> Southwest (AZ, NV, NM, UT)</div><div class="track"><div class="fill" style="width:{{ c.southwest.value }}%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ c.us.value|pct(1) }}</b> United States</div><div class="track"><div class="fill alt" style="width:{{ c.us.value }}%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ c.ercot.value|pct(1) }}</b> ERCOT (most of Texas)</div><div class="track"><div class="fill alt" style="width:{{ c.ercot.value }}%"></div></div></div>
+    </div>
+    <p class="fnote">ERCOT also connects projects through a different, faster interconnection process than the rest of the country, so the gap between it and the Southwest does not show what causes the difference. Shares are by capacity, not by number of requests.</p>
+  </figure>
+
+  <h2 id="baaja">What BAAJA would change for transmission</h2>
+  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, would change how new interregional power lines are planned, sited and paid for. In both the introduced text (S. 5653) and the Senate-passed text, these are {{ bill.transmission_sections }}:</p>
+  <ul class="bill-list">
+    <li><strong>Joint planning between regions.</strong> Neighboring planning regions would have to plan lines between them together. FERC would set the standards; the regions would run the studies and pick the lines.</li>
+    <li><strong>FERC backstop siting.</strong> If states deny or do not act on a qualifying line, FERC could site it instead.</li>
+    <li><strong>Costs to those who benefit.</strong> The cost of a selected line would be allocated to the customers who benefit from it, under FERC review.</li>
+  </ul>
+  <p>How much this would change is uncertain. Columbia University's Center on Global Energy Policy cites estimates that, by {{ cgep.estimate.year }}, reforms similar to the bill's could enable about {{ cgep.estimate.wind_solar_storage_gw }} GW more wind, solar and battery storage and {{ cgep.estimate.interregional_transmission_gw }} GW more interregional transmission capacity than under business as usual. These are modeled estimates, not a forecast of this bill.</p>
+  <p class="cite">Sources: bill text on congress.gov; <a href="{{ ext.ifp.url }}">{{ ext.ifp.publisher }}, “{{ ext.ifp.title }}”</a>; <a href="{{ cgep.url }}">{{ cgep.publisher }}</a>.</p>
+  <p class="status"><strong>Status:</strong> passed the Senate on {{ bill.passed_senate|isodate }} ({{ bill.senate_vote }}), as an amendment ({{ bill.senate_amendment }}) to {{ bill.vehicle }}. The House has not voted on the Senate version. It is not law. <span class="small">Checked on <a href="{{ bill.status_url }}">congress.gov</a> {{ bill.status_checked|isodate }}.</span></p>
+
+  <h2 id="next">Where to next</h2>
+  <div class="cards">
+    <a class="card" href="grid/"><div class="t">The grid</div><div class="d">Who plans the transmission every project needs: a map of the Southwest's grid territories and planning regions.</div></a>
+    <a class="card" href="solar/"><div class="t">Solar</div><div class="d">How long the Bureau of Land Management takes to decide solar applications on federal land.</div></a>
+  </div>
+  <p class="small" id="moved" style="margin-top:20px">Looking for the BLM solar permitting page that used to be here? It is now <a href="solar/">Solar</a>, and links to its sections, such as <a href="solar/#s1402">§1402</a>, still work.</p>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li>Queue and completion rates: Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, project-level data through {{ o.queue_as_of[:4] }} (CC BY 4.0). Method and the regional breakdown are on <a href="grid/#method">The grid</a>.</li>
+      <li>Bill text: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and <a href="{{ bill.amendment_text_url }}">{{ bill.senate_amendment }} as passed by the Senate</a>; status from <a href="{{ bill.status_url }}">congress.gov</a>.</li>
+      <li>{{ ext.ifp.publisher }}, <a href="{{ ext.ifp.url }}">“{{ ext.ifp.title }}”</a>, {{ ext.ifp.date|isodate }}.</li>
+      <li>{{ cgep.publisher }}, <a href="{{ cgep.url }}">“{{ cgep.title }}”</a>, {{ cgep.date|isodate }}.</li>
+      <li>Every number on this page is in <a href="figures.json">figures.json</a>, with its source.</li>
+    </ul>
+  </section>
 {% endblock %}
