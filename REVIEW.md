@@ -1,8 +1,9 @@
-# Review: Narrative v2 (branch `narrative-v2`)
+# Review: Grid depth (branch `grid-depth`, from `narrative-v2`)
 
-Worked Nov 26, 2026 from `docs/epic-narrative-v2.md`. One commit per ticket, plus a first commit that
-adds the epic and the untracked map draft exactly as I found them. **Not merged, not pushed, not
-deployed.** The solar numbers come from the frozen 2026-11-19 snapshot, unchanged.
+Worked Nov 26, 2026 from `docs/epic-grid-depth.md`. One commit per ticket, plus a first commit
+adding the epic, `docs/roadmap.md` and the retail map draft as found. **Not merged, not pushed,
+not deployed.** `/figures.json` and `/solar/figures.json` are still byte-identical to the deployed
+file (tested). All 182 tests pass. (The narrative-v2 review is in that branch's history.)
 
 ## Preview locally
 
@@ -10,57 +11,99 @@ deployed.** The solar numbers come from the frozen 2026-11-19 snapshot, unchange
 .venv/bin/python site/build.py && python3 -m http.server 8765 --directory site/dist
 ```
 
-Then open http://localhost:8765. Tests: `.venv/bin/python -m pytest -q` (178 pass).
+Rebuild the grid data from raw inputs: `.venv/bin/python -m analysis.place_transmission.build_grid`.
 
-## What changed, by ticket
+## New headline numbers (queue at end of 2025)
+
+| | Five states (AZ, CO, NM, NV, UT): now on the pages | Four states (earlier scope): kept as `four_state` |
+|---|--:|--:|
+| Waiting to connect | **260.1 GW** | 221.2 GW |
+| Requests | **918** | 731 |
+| Signed agreement | **54.1 GW** (20.8%) | 43.2 GW |
+| 2000–2020 capacity built | **8.3%** | 9.7% |
+| WestConnect / NorthernGrid / CAISO+SPP | 99.7 / 55.1 / 64.3 | **74.6** / 55.1 / **50.5** (was 75.1 / 50.0) |
+| Federal / state-city / unplaced | 10.4 / 27.9 / 2.7 | 10.4 / 27.9 / 2.7 |
+
+Colorado alone is 38.9 GW: PSCo 24.1, Tri-State 10.7, Platte River 1.6, Colorado Springs 1.4,
+Black Hills 1.0. The four-state split moved because Tri-State's 0.5 GW in New Mexico now counts
+with SPP (see Ticket 2).
+
+## Results by ticket
 
 | Ticket | Result |
 |---|---|
-| 0. Queue input | **Done, not blocked.** Copied the real 15.6 MB workbook from Downloads over the HTML error page. `data/` stays out of git, so `analysis/place_transmission/INPUTS.sha256` + `INPUTS.md` record the inputs, and the grid build stops on a checksum mismatch. |
-| 1. Multi-page build | `site/build.py` renders `site/templates/{index,grid,solar}.html`, all extending `base.html` (header + nav, shared `site.css` inlined, footer with a sources link). The BLM page moved to `/solar/` unchanged. Its `figures.json` is byte-identical to the deployed file (sha256 `1f7f4d82…`, checked by a test). All 5 anchors work, and `/#s1402`-style old links forward to `/solar/#…`. |
-| 2. Grid page | `python -m analysis.place_transmission.build_grid`: checksums → entity totals → simplified balancing authority areas → `out/data.json` + `out/figures.json` (committed, with `SHA256SUMS` that `site/build.py` checks). **Its `data.json` is byte-identical to the draft's.** D3 is pinned at 7.8.5 (cdnjs), the category colors are unchanged, and type and base colors follow the site. `tests/test_grid_figures.py` asserts every headline figure in the epic. |
-| 3. Front door | Headline 221 GW, then the funnel (221 → 43 GW → built 9.7% SW / 12.8% US / 24.3% ERCOT, with the ERCOT caveat), 3 BAAJA bullets with citations, bill status, and 2 cards. Every number is in `/overview/figures.json` with its source, and a test fails if a number on the page isn't. |
-| 4. Solar framing | One draft paragraph at the top linking to The grid. Everything below it is identical to the deployed page. |
-| 5. §225 check | The Senate-passed text **is posted**. §225(b)(2) is unchanged. §225(a)(3) is **wider** (see below). I updated the grid page's citation and the provider notes in `build_grid.py`. No classification changed. |
-| Follow-up: §1402 caveat | The solar page now says the introduced text's lookback is 5 years and the Senate-passed text (S.Amdt. 6883 to H.R. 2347) uses "the 10 most recent calendar years". The "reportedly … not yet verified" wording is gone from the paragraph, chart legend and method note. Both baselines are still shown, and the "not law" caveat stays. No figures changed. |
-| Follow-up: `/figures.json` | Restored: `/figures.json` is the solar figures again, byte-identical to the deployed file. The solar page still links its own copy at `/solar/figures.json` (same bytes). The front door's figures moved to `/overview/figures.json`; its link and the tests are updated. |
-| 6. QA | All 3 pages checked at 1200 and 400 px, light and dark: no horizontal overflow, no console errors. Map tooltip, toggle and table selection work. 37 internal links and anchors resolve. |
+| 1. Service areas | The map draws HIFLD retail service territories colored by `CNTRL_AREA` → provider. `build_grid.py` rebuilds them from raw inputs, and the output is **byte-identical to the retail draft (sha `86ab02c94e…`)**. The tooltip names the local utility, and the method note explains NTUA → PacifiCorp → NorthernGrid. INPUTS now list the retail file (DataLumos 239091, checked in a browser); Control Areas is dropped as unused. Queue figures are unchanged. |
+| 2. Colorado | Five states everywhere, including the front door (260 GW). The four-state series stays in `grid/figures.json` and `overview/figures.json`, and tests cover both. The map extent covers Colorado. The market view labels "SPP RTO, including RTO West (since April 1, 2026)", which shows the WestConnect/SPP seam through Colorado. |
+| 3. Memberships | `analysis/place_transmission/memberships.csv` has 80 rows: provider × {plan, market, market_note, s225}, each with a source URL and the date checked. The build reads it and fails on a row with no source. The grid page shows "Memberships checked on November 26, 2026" and publishes the CSV. |
+| 4. §225 | Added a draft line on §225(g)(2) (below). Tri-State's REA financing is **not confirmed**, so it stays non-exempt; the region split doesn't change either way. |
+| 5. Seams (internal) | `docs/place-seams-analysis.md` and `analysis/place_transmission/seams.py`. **Verdict: at this level the data does not support the seams hypothesis.** Utilities in no region (SRP, LADWP) built the most (18.5%); regions range from 5.9% to 10.4%; the five states (8.3%) match CAISO's footprint (8.2%) and the non-ISO West (8.8%). Medians for years in queue are unreliable because operation dates are mostly missing. |
+| 6. BLM × territory (internal) | `docs/place-blm-by-territory.md` and `blm_by_territory.py`. 304 of 342 five-state filings are placed by case polygon, 2 straddle, and **35 are unplaced (all 10 in CO: the case layer has no CO)**. BLM pace and overdue share barely vary by territory (about 90% of open filings overdue everywhere). **No filing is yet documented as held back by transmission.** Battle Born (NV, withdrawn 2021) cites "better proximity to transmission" alongside a BLM land-use reason. |
+| 7. QA | All 3 pages checked at 1200 and 400 px, light and dark: no overflow, no console errors. 33 internal links and anchors resolve. Old `/#s1402` links still forward to `/solar/`. |
 
-## §225: introduced (S. 5653) vs Senate-passed (S.Amdt. 6883), compared Nov 26, 2026
+## Ticket 4: the §225(g)(2) wording for you to judge
 
-- **(b)(2) jurisdiction: identical.** It covers all transmitting utilities, including §201(f) entities, so WAPA is covered. ERCOT utilities and exempt utilities that don't opt in are excluded.
-- **(a)(3) "exempt transmitting utility": wider in the passed text.** The introduced text covered a State or political subdivision, or a co-op selling under 4,000,000 MWh/yr. The passed text adds any co-op with Rural Electrification Act financing, of any size, and agencies, instrumentalities and wholly owned corporations of those entities.
-- **Effect on the map:** none for SRP, LADWP or IID, which are exempt under either text. Tri-State (0.5 GW, shown with PNM) *might* now be exempt if it has REA financing. I didn't check, so it stays "in a region", and the page says so.
-- The passed text also has §225(g)(2): an exempt utility that owns facilities selected in a plan must still provide transmission service under §211A. It is not on the page. Worth a line?
+Passed text (S.Amdt. 6883), identical in S. 5653:
+> "In the case of an exempt transmitting utility that owns, controls, or operates electric
+> transmission facilities described in paragraph (1), the Commission, notwithstanding section
+> 211A(c), shall require the exempt transmitting utility to provide transmission services over
+> such facilities pursuant to section 211A and the regulations of the Commission allocating the
+> costs of the new or modified transmission facilities."
 
-## Judgment calls
+(g)(1) is what differs between the texts. Introduced: facilities "constructed or modified as a
+result of this section". Passed: facilities "selected in a regional or joint interregional
+transmission plan for the purposes of cost allocation".
 
-1. **`figures.json` locations.** `/figures.json` keeps its old URL and bytes (the solar figures). Each page also has its own: `/solar/` and `/grid/` beside the page, and `/overview/figures.json` for the front door. `/overview/` holds only that file, with no page.
-2. **Headline totals add up the per-provider values, each rounded to 0.1 GW (221.2 GW, 43.2 GW).** That matches the table and the epic. Summed before rounding they are 221.3 and 43.1; both are in `grid/figures.json` and the method note.
-3. **I corrected the draft grid lede to match the data:**
-   - "731 projects" became "731 requests" (LBNL rows are requests).
-   - "11 territories" became 12: Idaho Power holds 1 request (0.2 GW) but has no circle.
-   - "41 GW … belong to no region" became 38.3 GW (federal + state/city). Navajo-Crystal's 2.7 GW is unplaced, not "outside a region".
-4. **"Built through these queues" shows 30.5 GW** (the draft said 31). The front door shows exact rates (9.7 / 12.8 / 24.3%) rather than "about 10%".
-5. **CGEP's 100 GW / 38 GW figures are labeled "estimates CGEP cites".** CGEP's paper says "Some estimates suggest…" and footnotes others; reportedly Greenline Insights / C2ES, but I didn't verify that footnote. They are not CGEP's own model.
-6. **Bill bullets.** Planning and cost allocation (§2103/§225) and backstop siting (§2101, amending FPA §216(b)) are each confirmed in both texts. I left kV thresholds off: IFP says 345 kV, CGEP says 230 kV, possibly for different paths.
-7. **Map pipeline.** I kept the balancing-authority version that the page actually uses. The retail-territory variant (`build_map_data.js`, `simplify_retail.py`) writes a format the page can't read, so I left it as is.
-8. **State outlines are committed as `sw_states.geojson`**, taken from the draft's `data.json` (us-atlas 3.0.1), instead of downloading the npm package.
-9. **The map now draws at real pixel width,** so text stays legible on a phone. Below 520 px it drops the circle name labels and points to the table. I removed the draft's Google Fonts.
-10. **"`southwest` notes"** was ambiguous. I read it as the provider/BAAJA notes in `build_grid.py` plus the grid page's citation.
-11. **The build wipes `site/dist` before writing,** only for the default output path, so no stale files get uploaded.
-12. **Subpages redirect `/grid` to `/grid/`** with one line of JS. Otherwise relative `data.json` and `figures.json` would miss if the host serves directories without the slash.
-13. **Superseded files are left in place:** `map_draft/` and the top-level `entity_queue_totals.json` (`out/` replaces both). Delete them if you agree.
+Draft line now on the grid page:
+> "Exempt utilities would not be wholly outside the new rules. If one owns or operates a line
+> selected in a regional or joint interregional plan, FERC would require it to provide
+> transmission service over that line under FPA §211A (§225(g)(2), the same in both texts)."
+
+**Tri-State and REA financing.** The Q3 2026 10-Q (filed Nov 6, 2026) and the FY2025 10-K list
+no RUS loans. RUS appears only in Basin's claim to be exempt. Tri-State has signed USDA New ERA
+award letters, with "no guarantee as to the scope, amounts of funds, and the timing of such
+disbursements, if any."
+
+## Classification calls (Tickets 2–4; all in `memberships.csv`)
+
+- **SPP RTO West members since April 1, 2026** (SPP's April 2 release; WAPA's membership page): Tri-State, Colorado Springs, Platte River and WAPA Rocky Mountain → planning "CAISO or SPP", market SPP RTO.
+  - Colorado Springs and Platte River are municipal or joint-action utilities, so they are §225-exempt. They get a new status, `exempt_in_region`: exempt unless they opt in, but already in SPP's region. They count in the region totals, not "no region".
+- **Tri-State's whole queue moves to SPP,** including 0.5 GW in New Mexico that was shown with PNM/WestConnect. Its New Mexico member co-ops' *territories* still draw by balancing authority (PNM), because the Colorado planning-area rule applies only in Colorado.
+- **PSCo:** WestConnect (enrolled TO list), Markets+ planned October 2027 (Markets+ participant list; SPP's go-live date).
+- **Black Hills Colorado Electric:** WestConnect (the list says "Black Hills Energy – Rapid City", so the entity is unclear), no market yet. SPP announced on Nov 25, 2026 that it will join SPP's RTO in late 2027, pending approvals. Not reclassified until it joins.
+- **Colorado territory rule:** HIFLD's balancing authority codes put Platte River's owner cities in PSCO and Tri-State's co-ops in WACM. In Colorado each territory therefore follows its EIA planning area (`PLAN_AREA`). Black Hills' territory is assigned by name.
+- **Re-verification changed notes, not categories:**
+  - Markets+ is "October 2027" (APS, TEP, SRP, PSCo).
+  - SRP is a Markets+ participant (not "announced plans").
+  - PacifiCorp's EDAM start reads "since its May 2026 launch": CAISO doesn't state May 1.
+  - "Joining" becomes "planned entry" for PNM, NV Energy, LADWP and IID.
+  - Idaho Power: "no commitment found" (it is a Markets+ Phase Two participant and was leaning EDAM in 2024).
+- **Provider count wording:** the grid page now says "17 utilities and grid operators" rather than "territories".
+
+## Other judgment calls
+
+1. **Placing BLM filings:** where territories overlap, the smaller one wins, matching the map's draw order. Without that, HIFLD's huge WAPA polygon made 150 filings look like straddles.
+2. **Seams analysis classification:** by *current* membership, stated in the doc. Counting the 2026 SPP joiners as WestConnect would move WestConnect to 6.4% and CAISO/SPP to 5.9%; the verdict holds either way.
+3. **Ticket 6 sources:** the cached MLRS and ePlanning records have no free text, so the transmission-tie search used press, BLM releases and a state siting filing. I didn't refetch any BLM data.
+4. **Kept for reference:** `simplify_ba.py`, `sw_balancing_authorities.geojson`, `map_draft/`, `map_draft_retail/`. They are superseded by `out/`.
 
 ## Blocked
 
-Nothing.
+Nothing. These are partial:
+- **Colorado BLM filings:** can't be placed. The BLM case layer was fetched for CA, NV, AZ, NM and UT only, and refetching would break the frozen-data rule.
+- **Transmission-tie evidence:** not found for most closed filings.
 
 ## Open questions for Samuel
 
-1. **Deploy will now upload folders** (`grid/`, `solar/`). The README is updated. Check that your Vercel upload includes subfolders. Remember `--linkedin` and `--site-url` at build time.
-2. **Not re-verified this session:**
-   - Planning-region memberships and market dates (EDAM, Markets+, WAPA→SPP), carried over from the draft.
-   - The DataLumos and CGEP links return 403 to scripts. CGEP was read through a fetcher, but DataLumos wasn't opened.
-3. **Copy is draft throughout:** front door, grid lede, solar intro, and the ERCOT caveat wording.
-4. **Bill status** was checked on congress.gov on Nov 26, 2026: passed Senate 62–33 on Nov 19, message sent to the House Nov 24, not law. Re-check before publishing.
+1. Is the §225(g)(2) line worded right? Is "wholly outside" too strong?
+2. Should **Black Hills Colorado** show as an SPP RTO joiner now (announced, pending approvals), or wait until it joins?
+3. **Tri-State's New Mexico member co-ops** still draw as PNM/WestConnect, while Tri-State's queue counts with SPP. Should the planning-area rule extend beyond Colorado? It would change about 10 New Mexico territories.
+4. **Not confirmed from a primary source:**
+   - WestConnect's member page is undated (footer 2022).
+   - NorthernGrid lists "members", not "enrolled parties".
+   - EDAM's exact launch day.
+   - Whether the Esmeralda 7 projects depend on Greenlink West's Esmeralda substation: a search summary says so, but BLM's Nov 2023 release doesn't.
+5. **Featured project:** none qualifies yet. The leads, in order:
+   - Battle Born's BLM correspondence.
+   - The Esmeralda 7 PEIS record on Greenlink timing.
+   - The Arizona variance-area denials (Mineral Park, Fragrant Sage, Sevenmile).
+6. **Copy is draft:** the Colorado wording, "17 utilities and grid operators", the §225 lines, and the front door now saying "Southwest" with Colorado included.
