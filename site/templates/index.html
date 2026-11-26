@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Almanac Grid{% endblock %}
+{% block description %}Free, from public records: how new power projects in the Southwest move through grid connection and federal permitting.{% endblock %}
+{% block sources_anchor %}sources{% endblock %}
+{% block footer_note %}Draft{% endblock %}
+{% block head %}
+<script>
+/* Old links: the BLM solar page used to live here. Send its section anchors to its new address. */
+(function () {
+  var moved = ["solar", "s1402", "status36", "types", "method", "rf"];
+  var h = location.hash.slice(1);
+  if (moved.indexOf(h) !== -1) location.replace("solar/#" + h);
+})();
+</script>
+{% endblock %}
+{% block main %}
+  <p class="draft">Draft</p>
+  <h1>Almanac Grid</h1>
+  <p class="small" id="moved">Looking for the BLM solar permitting page? It moved to <a href="solar/">Solar</a>. Links to its sections, such as <a href="solar/#s1402">§1402</a>, still work.</p>
+  <section id="sources"><h2>Sources</h2><p class="small">Placeholder.</p></section>
+{% endblock %}

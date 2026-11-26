@@ -352,9 +352,10 @@ they never contact FERC, BLM or Postgres.
 
 ## Public page
 
-`site/build.py` builds one static page (`site/dist/index.html`, plus
-`figures.json` with every number it shows) from a frozen snapshot, never from
-the live database. Snapshots live in `snapshots/<date>/` and stay out of git:
+`site/build.py` builds the static site in `site/dist` from frozen inputs, never
+from the live database: a front door (`index.html`), the grid page (`grid/`) and
+the BLM solar page (`solar/`). Each page has a `figures.json` beside it with
+every number it shows. The solar page is computed from a snapshot. Snapshots live in `snapshots/<date>/` and stay out of git:
 
 ```bash
 S=snapshots/$(date +%F); mkdir -p $S
@@ -372,8 +373,8 @@ python3 -m http.server 8765 --directory site/dist           # preview
 
 The build refuses to run if any snapshot file no longer matches `SHA256SUMS`.
 
-The page is served by the Vercel project `almanac-grid` (no build step; the
-two files in `site/dist` are uploaded as a production deployment) at
+The site is served by the Vercel project `almanac-grid` (no build step; the
+contents of `site/dist`, folders included, are uploaded as a production deployment) at
 https://almanac.samuellittlefield.com. The domain's DNS is at GoDaddy, where
 `almanac` is a CNAME to Vercel. Build with
 `--site-url https://almanac.samuellittlefield.com/` so the canonical link is set.

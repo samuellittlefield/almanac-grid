@@ -1,86 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Almanac Grid · BLM solar permitting</title>
-<meta name="description" content="How long the Bureau of Land Management takes to decide solar, wind, geothermal, transmission and pipeline applications, 2016 to {{ as_of.strftime('%B %Y') }}. Free, from public BLM records.">
-{% if site_url %}<link rel="canonical" href="{{ site_url }}">{% endif %}
-<style>
-:root {
-  color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #6f6d68;
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --border: rgba(11,11,11,0.10);
-  --s1: #2a78d6;
-  --s2: #eb6834;
-  --s3: #1baf7a;
-  --callout: #f0efec;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #9a988f;
-    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --callout: #232322;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #9a988f;
-  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --callout: #232322;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--page); color: var(--ink);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-a { color: inherit; text-underline-offset: 2px; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-header.top { border-bottom: 1px solid var(--border); background: var(--surface); }
-header.top .wrap { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
-.brand { font-weight: 650; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
-.byline { font-size: 14px; color: var(--ink-2); }
-.byline .todo { outline: 2px dashed var(--s2); outline-offset: 2px; }
-main { padding: 32px 0 48px; }
-.kicker { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
-h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 16px; font-weight: 650; }
-h2 { font-size: 22px; line-height: 1.3; margin: 48px 0 8px; font-weight: 650; letter-spacing: -0.01em; }
-h3 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
-p { margin: 0 0 14px; }
-.lede { font-size: 18px; }
-.sub { color: var(--ink-2); font-size: 15px; }
-.small { font-size: 14px; color: var(--ink-2); }
-.readfirst {
-  background: var(--callout); border-radius: 8px; padding: 16px 20px; margin: 24px 0 8px; font-size: 15px;
-}
-.readfirst h2 { font-size: 16px; margin: 0 0 8px; }
-.readfirst ul { margin: 0; padding-left: 20px; }
-.readfirst li { margin: 0 0 6px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0 8px; }
-.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-.stat .label { font-size: 14px; color: var(--ink-2); }
-.stat .value { font-size: 32px; font-weight: 620; line-height: 1.15; margin: 2px 0; }
-.stat .ctx { font-size: 14px; color: var(--ink-2); }
-figure { margin: 20px 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 16px 12px; }
-figcaption { margin-bottom: 12px; }
-figcaption .t { font-weight: 600; }
-figcaption .d { font-size: 14px; color: var(--ink-2); }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+{% extends "base.html" %}
+{% block title %}Almanac Grid · BLM solar permitting{% endblock %}
+{% block description %}How long the Bureau of Land Management takes to decide solar, wind, geothermal, transmission and pipeline applications, 2016 to {{ as_of.strftime('%B %Y') }}. Free, from public BLM records.{% endblock %}
+{% block css %}
 .key { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
 .key.s1 { background: var(--s1); } .key.s2 { background: var(--s2); }
 .key.s3 { background: repeating-linear-gradient(90deg, var(--s3) 0 5px, transparent 5px 8px); }
-.fnote { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-ul.fnote { padding-left: 18px; }
-ul.fnote li { margin: 0 0 4px; }
-
 /* charts (CSS layout: text stays at its real size on any screen) */
 .plot { position: relative; height: var(--plot-h); margin-left: 40px; border-bottom: 1px solid var(--axis); }
 .grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); height: 0; }
@@ -126,33 +50,9 @@ ul.fnote li { margin: 0 0 4px; }
 
 .tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: var(--ink); color: var(--page); font-size: 13px; line-height: 1.4; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; }
 .tip.on { opacity: 1; }
-
-details { margin-top: 10px; font-size: 14px; }
-summary { cursor: pointer; color: var(--ink-2); }
-.tablewrap { overflow-x: auto; margin-top: 8px; }
-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; white-space: normal; }
-thead th { font-weight: 600; color: var(--ink-2); vertical-align: bottom; white-space: normal; min-width: 64px; }
-th:first-child, td:first-child { min-width: 150px; }
-.big table { font-size: 15px; }
-.method h3 { margin-top: 20px; }
-.method ul { padding-left: 20px; }
-.method li { margin-bottom: 6px; }
-code { font-size: 13px; background: var(--callout); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
-.sums code { display: block; white-space: pre-wrap; word-break: break-all; padding: 8px; }
-footer { border-top: 1px solid var(--border); padding: 20px 0 40px; font-size: 14px; color: var(--ink-2); }
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./">Almanac Grid</a>
-    <span class="byline">Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}<a class="todo" href="#" title="LinkedIn URL not set yet">Samuel Littlefield</a>{% endif %}</span>
-  </div>
-</header>
-
-<main class="wrap">
+{% endblock %}
+{% block footer_note %}Data from public BLM records, as of {{ as_of.strftime('%B %-d, %Y') }}{% endblock %}
+{% block main %}
   <p class="kicker">Federal permitting decisions · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
   <h1>How long BLM takes to decide solar right-of-way applications</h1>
   <p class="lede">Of solar applications filed with the Bureau of Land Management in {{ lead.early.first }}–{{ lead.early.last }}, {{ lead.early.pct|pct }} were decided within 12 months. Of those filed in {{ lead.late.first }}–{{ lead.late.last }}, {{ lead.late.pct|pct }} were.</p>
@@ -285,12 +185,8 @@ footer { border-top: 1px solid var(--border); padding: 20px 0 40px; font-size: 1
 {% endfor %}</code></div>
     <p class="small">Every number on this page is also in <a href="figures.json">figures.json</a>.</p>
   </section>
-</main>
-
-<footer>
-  <div class="wrap">Almanac Grid · Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}Samuel Littlefield{% endif %} · Data from public BLM records, as of {{ as_of.strftime('%B %-d, %Y') }}</div>
-</footer>
-
+{% endblock %}
+{% block scripts %}
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 <script>
 (function () {
@@ -312,5 +208,4 @@ footer { border-top: 1px solid var(--border); padding: 20px 0 40px; font-size: 1
   window.addEventListener('scroll', hide, { passive: true });
 })();
 </script>
-</body>
-</html>
+{% endblock %}

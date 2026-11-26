@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Almanac Grid{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+{% if site_url %}<link rel="canonical" href="{{ site_url }}{{ path }}">{% endif %}
+<style>
+{% include "site.css" %}
+{% block css %}{% endblock %}
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ root or './' }}">Almanac Grid</a>
+    <span class="byline">Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}<a class="todo" href="#" title="LinkedIn URL not set yet">Samuel Littlefield</a>{% endif %}</span>
+    <nav class="site" aria-label="Site">
+      {% for key, label, href in nav %}<a href="{{ root }}{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+{% block main %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap">Almanac Grid · Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}Samuel Littlefield{% endif %} · {% block footer_note %}{% endblock %} · <a href="#{% block sources_anchor %}method{% endblock %}">Sources and method</a></div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

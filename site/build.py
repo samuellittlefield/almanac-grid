@@ -1,9 +1,15 @@
-"""Build the public Almanac Grid page from a frozen snapshot (no database).
+"""Build the public Almanac Grid site from frozen inputs (no database).
 
-Reads snapshots/<date>/ (see "Public page" in README.md): checks every
-file against SHA256SUMS, then computes the page's figures from
-s1402_blm.json and the project / agency_action CSVs, and writes
-site/dist/index.html plus site/dist/figures.json (every number the page shows).
+Three pages share one layout (site/templates/base.html):
+
+    dist/index.html          front door: what's at stake
+    dist/grid/index.html     the grid: who plans the transmission
+    dist/solar/index.html    solar on BLM land (the original page)
+
+The solar page reads snapshots/<date>/ (see "Public page" in README.md): every
+file is checked against SHA256SUMS, then the figures are computed from
+s1402_blm.json and the project / agency_action CSVs. Each page writes a
+figures.json beside it with every number it shows.
 
 Run:
     python site/build.py                        # newest snapshot
@@ -16,6 +22,7 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 import statistics
 import sys
 from datetime import date
@@ -26,6 +33,9 @@ from markupsafe import Markup, escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(__file__).resolve().parent
+TEMPLATES = SITE / "templates"
+# (page key, nav label, path from the site root)
+NAV = [("overview", "Overview", ""), ("grid", "The grid", "grid/"), ("solar", "Solar", "solar/")]
 FIRST_YEAR = 2016
 TIMING_LAST_FILING_YEAR = 2023  # every filing through 2023 has had > 34 months
 
@@ -354,28 +364,42 @@ def main(argv: list[str] | None = None) -> None:
     }
     fig["solar_status_36_months"] = solar_status_at_36(snapshot, date.fromisoformat(fig["as_of"]))
 
-    env = Environment(loader=FileSystemLoader(SITE), autoescape=select_autoescape(["html"]))
+    env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]))
     env.filters["pct"] = fmt_pct
     env.filters["num"] = lambda v: f"{v:,}"
     env.filters["isodate"] = lambda v: date.fromisoformat(v).strftime("%B %-d, %Y")
-    html = env.get_template("template.html").render(
+    as_of = date.fromisoformat(fig["as_of"])
+    common = {"linkedin": args.linkedin, "site_url": args.site_url, "nav": NAV}
+
+    def write_page(page: str, template: str, figures: dict | None, **ctx) -> Path:
+        path = dict((k, p) for k, _, p in NAV)[page]
+        out = args.out / path
+        out.mkdir(parents=True, exist_ok=True)
+        root = "../" * path.count("/")
+        html = env.get_template(template).render(page=page, path=path, root=root, **common, **ctx)
+        (out / "index.html").write_text(html, encoding="utf-8")
+        if figures is not None:
+            # UTF-8, not \u escapes: the file is deployed as-is, and escapes don't survive every upload path.
+            (out / "figures.json").write_text(json.dumps(figures, separators=(",", ":"), default=str, ensure_ascii=False), encoding="utf-8")
+        return out / "index.html"
+
+    if args.out.resolve() == (SITE / "dist").resolve() and args.out.exists():
+        shutil.rmtree(args.out)  # no stale files from an earlier layout get uploaded
+    write_page(
+        "solar", "solar.html", fig,
         f=fig,
         solar=solar,
         lead=fig["solar_lead"],
         s36=fig["solar_status_36_months"],
-        as_of=date.fromisoformat(fig["as_of"]),
+        as_of=as_of,
         sums=sums,
-        linkedin=args.linkedin,
-        site_url=args.site_url,
         lead_chart=column_chart(solar["cohorts"], "Solar: share decided within 12 months, by filing year", mark_last=True),
         overdue_chart=line_chart(solar),
         multiples=[(g, column_chart(g["cohorts"], g["label"], height=130, show_n=False, sparse_x=True, mark_last=True)) for g in fig["groups"]],
     )
-    args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "index.html").write_text(html)
-    # UTF-8, not \u escapes: the file is deployed as-is, and escapes don't survive every upload path.
-    (args.out / "figures.json").write_text(json.dumps(fig, separators=(",", ":"), default=str, ensure_ascii=False), encoding="utf-8")
-    print(f"Built {args.out / 'index.html'} from {snapshot} (data as of {fig['as_of']})")
+    write_page("grid", "grid.html", None, as_of=as_of)
+    write_page("overview", "index.html", None, as_of=as_of)
+    print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:
         print(f"  36-month status, filed {p['label']}: {p['applications']} of {p['filed_in_period']} old enough")
