@@ -22,6 +22,7 @@ Then open http://localhost:8765. Tests: `.venv/bin/python -m pytest -q` (178 pas
 | 3. Front door | Headline 221 GW, then the funnel (221 → 43 GW → built 9.7% SW / 12.8% US / 24.3% ERCOT, with the ERCOT caveat), 3 BAAJA bullets with citations, bill status, and 2 cards. Every number is in `/figures.json` with its source, and a test fails if a number on the page isn't. |
 | 4. Solar framing | One draft paragraph at the top linking to The grid. Everything below it is identical to the deployed page. |
 | 5. §225 check | The Senate-passed text **is posted**. §225(b)(2) is unchanged. §225(a)(3) is **wider** (see below). I updated the grid page's citation and the provider notes in `build_grid.py`. No classification changed. |
+| Follow-up: §1402 caveat | At your OK, the solar page now cites the Senate-passed §1402 lookback ("the 10 most recent calendar years", S.Amdt. 6883) and no longer says "reportedly … not yet verified". I changed the paragraph, the chart legend and the method note. Figures unchanged (byte-identical). |
 | 6. QA | All 3 pages checked at 1200 and 400 px, light and dark: no horizontal overflow, no console errors. Map tooltip, toggle and table selection work. 37 internal links and anchors resolve. |
 
 ## §225: introduced (S. 5653) vs Senate-passed (S.Amdt. 6883), compared Nov 26, 2026
@@ -56,10 +57,9 @@ Nothing.
 
 ## Open questions for Samuel
 
-1. **Solar page §1402 caveat is now out of date.** The Senate-passed §1402 says "the 10 most recent calendar years". The solar page still calls the 10-year lookback "reportedly … not yet verified" in the text, the chart legend and the method. Ticket 4 said not to touch methodology text, so I didn't. Update it?
-2. **Deploy will now upload folders** (`grid/`, `solar/`). The README is updated. Check that your Vercel upload includes subfolders. Remember `--linkedin` and `--site-url` at build time.
-3. **Not re-verified this session:**
+1. **Deploy will now upload folders** (`grid/`, `solar/`). The README is updated. Check that your Vercel upload includes subfolders. Remember `--linkedin` and `--site-url` at build time.
+2. **Not re-verified this session:**
    - Planning-region memberships and market dates (EDAM, Markets+, WAPA→SPP), carried over from the draft.
    - The DataLumos and CGEP links return 403 to scripts. CGEP was read through a fetcher, but DataLumos wasn't opened.
-4. **Copy is draft throughout:** front door, grid lede, solar intro, and the ERCOT caveat wording.
-5. **Bill status** was checked on congress.gov on Nov 26, 2026: passed Senate 62–33 on Nov 19, message sent to the House Nov 24, not law. Re-check before publishing.
+3. **Copy is draft throughout:** front door, grid lede, solar intro, and the ERCOT caveat wording.
+4. **Bill status** was checked on congress.gov on Nov 26, 2026: passed Senate 62–33 on Nov 19, message sent to the House Nov 24, not law. Re-check before publishing.

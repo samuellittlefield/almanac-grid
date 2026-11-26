@@ -141,7 +141,7 @@ def baseline_series(by_year: dict) -> dict[int, float | None]:
 
 
 def baseline_10_series(by_year: dict) -> dict[int, dict]:
-    """The lookback reportedly in the Senate-passed text: the previous 10 year ends, pooled.
+    """The lookback in the Senate-passed text (S.Amdt. 6883 §1402, "the 10 most recent calendar years"): the previous 10 year ends, pooled.
 
     The data starts in FIRST_YEAR, so each year uses whichever of its previous 10 year ends
     exist (only the last year has all 10). Shown for the same years as the 5-year baseline.
