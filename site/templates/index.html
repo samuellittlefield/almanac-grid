@@ -2,7 +2,7 @@
 {% set c = o.completion_pct %}
 {% set cgep = ext.cgep %}
 {% block title %}Almanac Grid · New power in the Southwest{% endblock %}
-{% block description %}{{ o.active_gw.value|round|int }} GW of new power is waiting to connect in Arizona, Nevada, New Mexico and Utah. Free, from public records.{% endblock %}
+{% block description %}{{ o.active_gw.value|round|int }} GW of new power is waiting to connect in Arizona, Colorado, Nevada, New Mexico and Utah. Free, from public records.{% endblock %}
 {% block sources_anchor %}sources{% endblock %}
 {% block footer_note %}Queue data through {{ o.queue_as_of|isodate }}{% endblock %}
 {% block head %}
@@ -36,10 +36,10 @@
 {% endblock %}
 {% block main %}
   <p class="draft">Draft</p>
-  <p class="kicker">Grid connection and federal permitting · Arizona, Nevada, New Mexico and Utah</p>
+  <p class="kicker">Grid connection and federal permitting · Arizona, Colorado, Nevada, New Mexico and Utah</p>
   <h1>New power waiting to connect in the Southwest</h1>
   <p class="headline">{{ o.active_gw.value|round|int }}<small>GW</small></p>
-  <p class="lede">of new generation and storage was waiting for a grid connection in Arizona, Nevada, New Mexico and Utah at the end of {{ o.queue_as_of[:4] }}, across {{ o.active_requests.value|num }} requests.</p>
+  <p class="lede">of new generation and storage was waiting for a grid connection in Arizona, Colorado, Nevada, New Mexico and Utah at the end of {{ o.queue_as_of[:4] }}, across {{ o.active_requests.value|num }} requests.</p>
 
   <h2 id="funnel">How much gets built</h2>
   <p>A request in the queue is a proposal, not a power plant. The chart shows how much of today's queue has reached the next step, a signed agreement, and how much of the capacity requested in earlier years was built.</p>
@@ -50,7 +50,7 @@
       <div class="step"><div class="lab"><b>{{ o.ia_executed_gw.value|round|int }} GW</b> of it has a signed interconnection agreement ({{ o.ia_executed_pct.value|pct }})</div><div class="track"><div class="fill" style="width:{{ o.ia_executed_pct.value }}%"></div></div></div>
       <hr>
       <div class="group">Of capacity requested {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }}, share built by the end of {{ o.queue_as_of[:4] }}</div>
-      <div class="step"><div class="lab"><b>{{ c.southwest.value|pct(1) }}</b> Southwest (AZ, NV, NM, UT)</div><div class="track"><div class="fill" style="width:{{ c.southwest.value }}%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ c.southwest.value|pct(1) }}</b> Southwest (AZ, CO, NM, NV, UT)</div><div class="track"><div class="fill" style="width:{{ c.southwest.value }}%"></div></div></div>
       <div class="step"><div class="lab"><b>{{ c.us.value|pct(1) }}</b> United States</div><div class="track"><div class="fill alt" style="width:{{ c.us.value }}%"></div></div></div>
       <div class="step"><div class="lab"><b>{{ c.ercot.value|pct(1) }}</b> ERCOT (most of Texas)</div><div class="track"><div class="fill alt" style="width:{{ c.ercot.value }}%"></div></div></div>
     </div>

@@ -4,7 +4,8 @@
 
 Steps, in order:
   1. check data/external/ inputs against INPUTS.sha256 (see INPUTS.md);
-  2. queue entity totals for AZ, NV, NM and UT (entity_queue_totals.py);
+  2. queue entity totals for AZ, CO, NM, NV and UT (entity_queue_totals.py), and for
+     the earlier four states without CO, kept as a separate series;
   3. simplify HIFLD retail service territories to the Southwest (simplify_retail.py);
   4. color each by the balancing authority HIFLD lists for it (CNTRL_AREA), joined to
      the provider table below, into out/data.json (the map);
@@ -23,7 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from analysis.place_transmission.entity_queue_totals import STATES, entity_totals, load_queue
+from analysis.place_transmission.entity_queue_totals import entity_totals, load_queue
 from analysis.place_transmission.simplify_retail import simplify
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +35,8 @@ RETAIL = EXTERNAL / "hifld_retail_territories_2025" / "electric-retail-service-t
 STATE_OUTLINES = HERE / "sw_states.geojson"  # us-atlas 3.0.1 states-10m (Census), 13 states around the Southwest
 OUT = HERE / "out"
 
+STATES = ["AZ", "CO", "NM", "NV", "UT"]  # the grid page's states since Colorado was added (Nov 26, 2026)
+STATES_4 = ["AZ", "NM", "NV", "UT"]  # the earlier four-state scope, kept as a labeled series
 COMPLETION_COHORT = (2000, 2020)  # LBNL's completion-rate cohort: requests submitted 2000-2020
 
 # Providers by HIFLD balancing authority ID (the provider a territory's CNTRL_AREA code maps to). Planning regions: WestConnect enrolled owners
@@ -47,20 +50,28 @@ COMPLETION_COHORT = (2000, 2020)  # LBNL's completion-rate cohort: requests subm
 #   part of one, exempt unless it opts in (§225(a)(3); SRP, LADWP and IID under either text).
 #   The Senate-passed text also exempts any cooperative with Rural Electrification Act
 #   financing; Tri-State (TSGT, shown with PNM) might qualify. Not checked, so it stays "region".
-# entities: the LBNL queue `entity` values placed in this territory.
+#   exempt_in_region = exempt from §225 unless it opts in, but already in a planning region
+#   (municipal or joint-action members of SPP's RTO).
+# entities: the LBNL queue `entity` values placed with this provider (all states).
+# Keys are HIFLD balancing authority IDs; the Colorado providers that share a balancing
+# authority (Tri-State, Colorado Springs, Platte River, Black Hills) use their own internal keys.
 PROVIDERS = {
     "803":   dict(short="APS", name="Arizona Public Service", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for 2027", baaja="region", entities=["APS"]),
     "24211": dict(short="TEP", name="Tucson Electric Power", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for 2027", baaja="region", entities=["TEP"]),
-    "15473": dict(short="PNM", name="Public Service Co. of New Mexico", plan="westconnect", market="edam", marketNote="EDAM (CAISO), joining 2027", baaja="region", entities=["PNM", "TSGT"]),
+    "15473": dict(short="PNM", name="Public Service Co. of New Mexico", plan="westconnect", market="edam", marketNote="EDAM (CAISO), joining 2027", baaja="region", entities=["PNM"]),
     "5701":  dict(short="EPE", name="El Paso Electric", plan="westconnect", market="none", marketNote="No day-ahead market commitment found", baaja="region", entities=["EPE"]),
-    "15466": dict(short="PSCo", name="Public Service Co. of Colorado (Xcel)", plan="westconnect", market="none", marketNote="Not analyzed", baaja="region", entities=None, context=True),
+    "15466": dict(short="PSCo", name="Public Service Co. of Colorado (Xcel)", plan="westconnect", market="marketsplus", marketNote="Markets+ (SPP), planned for October 2027", baaja="region", entities=["PSCo"]),
+    "56146": dict(short="Black Hills", name="Black Hills Colorado Electric", plan="westconnect", market="none", marketNote="No market yet; agreed Nov 25, 2026 to join SPP's RTO in late 2027, pending approvals", baaja="region", entities=["BHCT"]),
     "13407": dict(short="NV Energy", name="NV Energy", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), joining 2028", baaja="region", entities=["NVE"]),
     "14379": dict(short="PacifiCorp", name="PacifiCorp", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=["PacifiCorp"]),
     "14378": dict(short="PacifiCorp West", name="PacifiCorp (Pacific Power)", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=None, context=True),
     "9191":  dict(short="Idaho Power", name="Idaho Power", plan="northerngrid", market="none", marketNote="Evaluating EDAM", baaja="region", entities=["IP"], context=True),
     "2775":  dict(short="CAISO", name="California ISO", plan="operator", market="edam", marketNote="Runs EDAM", baaja="region", entities=["CAISO"]),
     "59504": dict(short="SPP", name="Southwest Power Pool", plan="operator", market="spprto", marketNote="Full RTO market", baaja="region", entities=["SPP"]),
-    "28503": dict(short="WAPA Rocky Mtn", name="WAPA Rocky Mountain Region", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="region", entities=None, context=True, note="Planning moved into SPP with its April 2026 RTO entry."),
+    "28503": dict(short="WAPA Rocky Mtn", name="WAPA Rocky Mountain Region", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="region", entities=None, note="Planning moved into SPP with its April 2026 RTO entry. No queue entity of its own in these states."),
+    "30151": dict(short="Tri-State", name="Tri-State Generation and Transmission", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="region", entities=["TSGT"]),
+    "3989":  dict(short="Colo. Springs", name="Colorado Springs Utilities", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="exempt_in_region", entities=["CSU"]),
+    "15143": dict(short="Platte River", name="Platte River Power Authority", plan="operator", market="spprto", marketNote="Joined SPP RTO April 1, 2026", baaja="exempt_in_region", entities=["PRPA"]),
     "25471": dict(short="WAPA DSW", name="WAPA Desert Southwest Region", plan="federal", market="none", marketNote="No day-ahead market commitment found", baaja="covered", entities=["WAPA-DSW", "WAPA-MPP"]),
     "16572": dict(short="SRP", name="Salt River Project", plan="exempt", market="marketsplus", marketNote="Announced plans to join Markets+ (2024)", baaja="exempt", entities=["SRP", "SRP_ANPP", "SRP_PV-PC"]),
     "11208": dict(short="LADWP", name="Los Angeles Dept. of Water and Power", plan="exempt", market="edam", marketNote="EDAM (CAISO), joining 2027", baaja="exempt", entities=["LADWP"]),
@@ -73,10 +84,25 @@ UNMAPPED = {"Navajo-Crystal": "N-C"}  # queue entities with no territory on the 
 CODE = {"AZPS": 803, "SRP": 16572, "TEPC": 24211, "WALC": 25471, "PNM": 15473, "EPE": 5701, "NEVP": 13407,
         "PACE": 14379, "PACW": 14379, "LDWP": 11208, "CISO": 2775, "SWPP": 59504, "WACM": 28503, "PSCO": 15466,
         "IPCO": 9191, "IID": 9216}
+# In Colorado the balancing authority codes put SPP RTO members and non-members together
+# (Platte River's owner cities sit in PSCO; Tri-State's and Colorado Springs' areas in WACM).
+# There each territory follows its EIA planning area (HIFLD PLAN_AREA) instead, where it names
+# one of these providers. Black Hills Colorado Electric has its own queue entity, so its
+# territory (planning area PSCo) is assigned by name.
+CO_PLAN_AREA = {"TRI-STATE G & T ASSN., INC.": 30151, "PLATTE RIVER POWER AUTHORITY": 15143, "COLORADO SPRINGS UTILITIES": 3989}
+BY_NAME = {"BLACK HILLS COLORADO ELECTRIC, LLC": 56146}
 REGION_LABELS = {
     "westconnect": "WestConnect", "northerngrid": "NorthernGrid", "operator": "CAISO and SPP (grid operators)",
     "federal": "No region: federal", "exempt": "No region: state or city utility",
 }
+
+
+def provider_for(p: dict) -> int | None:
+    if p["name"] in BY_NAME:
+        return BY_NAME[p["name"]]
+    if p.get("state") == "CO" and p.get("plan_area") in CO_PLAN_AREA:
+        return CO_PLAN_AREA[p["plan_area"]]
+    return CODE.get(p["ca"])
 
 
 # ---------------------------------------------------------------- helpers
@@ -137,27 +163,34 @@ def combine(ent: dict, keys: list[str]) -> dict:
 
 # ---------------------------------------------------------------- map data
 
-def map_data(ent: dict, territories: dict) -> dict:
-    """{states, areas, providers, unmapped}: each area is one utility's service territory."""
-    states = json.loads(STATE_OUTLINES.read_text())["features"]
-    areas = []
-    for f in territories["features"]:
-        p = f["properties"]
-        coords = [[rewind(r, i == 0) for i, r in enumerate(poly)] for poly in f["geometry"]["coordinates"]]
-        areas.append({"type": "Feature", "properties": {"ba": CODE.get(p["ca"]), "ca": p["ca"], "util": p["name"], "utype": p["type"]},
-                      "geometry": {"type": "MultiPolygon", "coordinates": coords}})
-    areas.sort(key=lambda f: -sum(abs(planar_area(poly[0])) for poly in f["geometry"]["coordinates"]))
+def provider_table(ent: dict) -> dict:
     providers = {}
     for pid in sorted(PROVIDERS, key=int):  # JavaScript orders integer keys numerically
         meta = PROVIDERS[pid]
         prov = {"id": int(pid), **{k: v for k, v in meta.items() if k not in ("entities", "context", "note")}}
-        prov["q"] = combine(ent, meta["entities"]) if meta["entities"] else None
+        present = [e for e in (meta["entities"] or []) if e in ent]
+        prov["q"] = combine(ent, present) if present else None
         for k in ("context", "note"):
             if k in meta:
                 prov[k] = meta[k]
         providers[pid] = prov
+    return providers
+
+
+def map_data(ent: dict, territories: dict) -> dict:
+    """{states, areas, providers, unmapped}: each area is one utility's service territory."""
+    states = json.loads(STATE_OUTLINES.read_text())["features"]
+    for f in states:
+        f["properties"]["focus"] = f["properties"]["abbr"] in STATES
+    areas = []
+    for f in territories["features"]:
+        p = f["properties"]
+        coords = [[rewind(r, i == 0) for i, r in enumerate(poly)] for poly in f["geometry"]["coordinates"]]
+        areas.append({"type": "Feature", "properties": {"ba": provider_for(p), "ca": p["ca"], "util": p["name"], "utype": p["type"]},
+                      "geometry": {"type": "MultiPolygon", "coordinates": coords}})
+    areas.sort(key=lambda f: -sum(abs(planar_area(poly[0])) for poly in f["geometry"]["coordinates"]))
     unmapped = {label: ent[key]["gw"] for label, key in UNMAPPED.items()}
-    return jsnum({"states": states, "areas": areas, "providers": providers, "unmapped": unmapped})
+    return jsnum({"states": states, "areas": areas, "providers": provider_table(ent), "unmapped": unmapped})
 
 
 # ---------------------------------------------------------------- figures
@@ -171,23 +204,56 @@ def completion(df: pd.DataFrame, mask) -> dict:
             "requests": int(len(c)), "pct": round(100 * built / requested, 1)}
 
 
-def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
-    """Headline totals sum the per-entity figures (each rounded to 0.1 GW), so they match the
-    map and table to the decimal; the unrounded sums are kept beside them as *_exact."""
-    sw = df.state.isin(STATES)
-    active = df[(df.q_status == "active") & sw]
+def series(df: pd.DataFrame, ent: dict, providers: dict, unmapped: dict, states: list[str]) -> dict:
+    """Headline figures for one set of states. Totals sum the per-entity figures (each rounded
+    to 0.1 GW), so they match the map and table to the decimal; unrounded sums are *_exact."""
+    in_states = df.state.isin(states)
+    active = df[(df.q_status == "active") & in_states]
     total = lambda q: round1(sum(v[q] for v in ent.values()))  # noqa: E731
-    with_q = [p for p in data["providers"].values() if p["q"]]
+    with_q = [p for p in providers.values() if p["q"]]
     regions = []
     for key, label in REGION_LABELS.items():
         members = sorted((p for p in with_q if p["plan"] == key), key=lambda p: -p["q"]["gw"])
         regions.append({"key": key, "label": label, "gw": round1(sum(p["q"]["gw"] for p in members)),
                         "providers": [{"short": p["short"], "gw": p["q"]["gw"]} for p in members]})
-    unplaced = round1(sum(data["unmapped"].values()))
-    map_total = round1(sum(r["gw"] for r in regions) + unplaced)
+    unplaced = round1(sum(unmapped.values()))
     # Planning regions with queue: WestConnect, NorthernGrid, and each grid operator (CAISO, SPP) plans its own.
-    planning_regions = sorted({p["plan"] if p["plan"] != "operator" else p["short"] for p in with_q if p["plan"] in ("westconnect", "northerngrid", "operator")})
+    operators = {"30151": "SPP", "3989": "SPP", "15143": "SPP", "28503": "SPP"}
+    planning_regions = sorted({p["plan"] if p["plan"] != "operator" else operators.get(str(p["id"]), p["short"])
+                               for p in with_q if p["plan"] in ("westconnect", "northerngrid", "operator")})
     first, last = COMPLETION_COHORT
+    return {
+        "states": states,
+        "active_gw": total("gw"),
+        "active_gw_exact": round(active.mw.sum() / 1000, 1),
+        "active_requests": int(len(active)),
+        "ia_executed_gw": total("ia"),
+        "ia_executed_gw_exact": round(active[active.IA_phase_clean == "IA Executed"].mw.sum() / 1000, 1),
+        "ia_executed_pct": round(100 * total("ia") / total("gw"), 1),
+        "active_solar_gw": total("solar"),
+        "active_gw_by_state": {s: round(active[active.state == s].mw.sum() / 1000, 1) for s in states},
+        "operational_gw_all_years": round(df[in_states & (df.q_status == "operational")].mw.sum() / 1000, 1),
+        "map_total_gw": round1(sum(r["gw"] for r in regions) + unplaced),
+        "regions": regions,
+        "unplaced_gw": unplaced,
+        "unplaced": unmapped,
+        "in_a_region_gw": round1(sum(r["gw"] for r in regions if r["key"] in ("westconnect", "northerngrid", "operator"))),
+        "outside_any_region_gw": round1(sum(r["gw"] for r in regions if r["key"] in ("federal", "exempt"))),
+        "providers_with_queue": len(with_q),
+        "planning_regions_with_queue": planning_regions,
+        "completion": {
+            "cohort": [first, last],
+            "measure": "share of requested capacity (MW) that was operational by the end of 2025",
+            "southwest": completion(df, in_states),
+            "ercot": completion(df, df.region == "ERCOT"),
+            "us": completion(df, df.region.notna()),
+        },
+    }
+
+
+def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
+    ent4 = entity_totals(df, STATES_4)
+    four = series(df, ent4, provider_table(ent4), data["unmapped"], STATES_4)
     out = {
         "source": {
             "queue": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, project-level data through 2025 (CC BY 4.0)",
@@ -197,30 +263,11 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
             "input_sha256": sums,
         },
         "queue_as_of": "2025-12-31",
-        "states": STATES,
-        "active_gw": total("gw"),
-        "active_gw_exact": round(active.mw.sum() / 1000, 1),
-        "active_requests": int(len(active)),
-        "ia_executed_gw": total("ia"),
-        "ia_executed_gw_exact": round(active[active.IA_phase_clean == "IA Executed"].mw.sum() / 1000, 1),
-        "ia_executed_pct": round(100 * total("ia") / total("gw"), 1),
-        "active_solar_gw": total("solar"),
-        "operational_gw_all_years": round(df[sw & (df.q_status == "operational")].mw.sum() / 1000, 1),
-        "map_total_gw": map_total,
-        "regions": regions,
-        "unplaced_gw": unplaced,
-        "unplaced": data["unmapped"],
-        "in_a_region_gw": round1(sum(r["gw"] for r in regions if r["key"] in ("westconnect", "northerngrid", "operator"))),
-        "outside_any_region_gw": round1(sum(r["gw"] for r in regions if r["key"] in ("federal", "exempt"))),
-        "territories_with_queue": len(with_q),
-        "territories_on_map": sum(1 for p in with_q if not p.get("context")),
-        "planning_regions_with_queue": planning_regions,
-        "completion": {
-            "cohort": [first, last],
-            "measure": "share of requested capacity (MW) that was operational by the end of 2025",
-            "southwest": completion(df, sw),
-            "ercot": completion(df, df.region == "ERCOT"),
-            "us": completion(df, df.region.notna()),
+        **series(df, ent, data["providers"], data["unmapped"], STATES),
+        "four_state": {
+            "label": "Arizona, Nevada, New Mexico and Utah only: the grid page's scope before Colorado was added on Nov 26, 2026. "
+                     "Classifications are current, so Tri-State's 0.5 GW in New Mexico counts with SPP, not WestConnect.",
+            **four,
         },
     }
     return jsnum(out)
@@ -229,7 +276,7 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
 def main() -> None:
     sums = verify_inputs()
     df = load_queue(QUEUE)
-    ent = entity_totals(df)
+    ent = entity_totals(df, STATES)
     data = map_data(ent, simplify(RETAIL)[0])
     fig = figures(df, ent, data, sums)
     if abs(fig["map_total_gw"] - fig["active_gw"]) > 0.05:
@@ -242,7 +289,9 @@ def main() -> None:
     (OUT / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256((OUT / n).read_bytes()).hexdigest()}  {n}\n" for n in ("data.json", "figures.json")))
     print(f"Wrote {OUT}/data.json, figures.json, entity_queue_totals.json")
-    print(f"  active {fig['active_gw']} GW, {fig['active_requests']} requests, IA executed {fig['ia_executed_gw']} GW")
+    print(f"  {'/'.join(STATES)}: active {fig['active_gw']} GW, {fig['active_requests']} requests, IA executed {fig['ia_executed_gw']} GW")
+    f4 = fig["four_state"]
+    print(f"  {'/'.join(STATES_4)}: active {f4['active_gw']} GW, {f4['active_requests']} requests, IA executed {f4['ia_executed_gw']} GW, built {f4['completion']['southwest']['pct']}%")
     for r in fig["regions"]:
         print(f"  {r['label']:36} {r['gw']:6.1f}")
     print(f"  {'No territory on map':36} {fig['unplaced_gw']:6.1f}")

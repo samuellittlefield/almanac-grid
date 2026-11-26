@@ -2,7 +2,7 @@
 {% set inside = g.regions[:3]|sum(attribute='providers', start=[])|length %}
 {% set outside = g.regions[3:]|sum(attribute='providers', start=[])|length %}
 {% block title %}Almanac Grid · Who plans the Southwest's transmission{% endblock %}
-{% block description %}{{ g.active_gw|round|int }} GW of new power is waiting to connect in Arizona, Nevada, New Mexico and Utah. A map of who plans the transmission it needs.{% endblock %}
+{% block description %}{{ g.active_gw|round|int }} GW of new power is waiting to connect in Arizona, Colorado, Nevada, New Mexico and Utah. A map of who plans the transmission it needs.{% endblock %}
 {% block footer_note %}Queue data through {{ g.queue_as_of|isodate }}{% endblock %}
 {% block css %}
 /* Map category colors come from the draft map and passed a colorblind check; keep them. */
@@ -68,10 +68,10 @@ svg.map { width: 100%; height: auto; display: block; }
 {% endblock %}
 {% block main %}
   <p class="draft">Draft</p>
-  <p class="kicker">Interconnection queues · Arizona, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+  <p class="kicker">Interconnection queues · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
   <h1>Who plans the Southwest's transmission</h1>
-  <p class="lede">New power plants in Arizona, Nevada, New Mexico and Utah have {{ g.active_requests|num }} requests waiting for a grid connection, totaling {{ g.active_gw|round|int }} GW. Each request waits on the utility or grid operator whose lines it would join, and that territory's planning region decides which new lines get built.</p>
-  <p class="sub">The requests sit in {{ g.territories_with_queue }} grid territories. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
+  <p class="lede">New power plants in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} requests waiting for a grid connection, totaling {{ g.active_gw|round|int }} GW. Each request waits on the utility or grid operator whose lines it would join, and that territory's planning region decides which new lines get built.</p>
+  <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
 
   <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
     <div class="stat"><div class="label">Waiting to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests</div></div>
@@ -95,7 +95,7 @@ svg.map { width: 100%; height: auto; display: block; }
   </figure>
 
   <h2 id="table"><span id="tbl-h">Queue by planning region</span></h2>
-  <p class="sub" id="tbl-sub">Active capacity located in AZ, NV, NM and UT, by the region that plans the provider's transmission.</p>
+  <p class="sub" id="tbl-sub">Active capacity located in AZ, CO, NM, NV and UT, by the region that plans the provider's transmission.</p>
   <div class="tablewrap"><table id="tbl"></table></div>
 
   <h2 id="baaja">What BAAJA would change</h2>
@@ -104,7 +104,7 @@ svg.map { width: 100%; height: auto; display: block; }
     <ul>
       <li><strong>In a region today ({{ g.in_a_region_gw }} GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
       <li><strong>Federal ({{ g.regions[3].gw }} GW):</strong> FERC's planning authority would reach federal utilities like WAPA, which sit outside any region today.</li>
-      <li><strong>State and municipal ({{ g.regions[4].gw }} GW):</strong> SRP and LADWP are exempt unless they choose to opt in.</li>
+      <li><strong>State and municipal ({{ g.regions[4].gw }} GW):</strong> SRP and LADWP are exempt unless they choose to opt in. Colorado Springs Utilities and Platte River would be exempt too, but they already plan with SPP as members of its RTO.</li>
     </ul>
     <p class="small">Bill text: new Federal Power Act §225, added by §2103 of both <a href="{{ b.introduced_text_url }}">S. 5653 as introduced</a> and the <a href="{{ b.amendment_text_url }}">Senate-passed text, S.Amdt. 6883</a> (compared {{ b.checked|isodate }}). Under §225(b)(2), FERC's planning jurisdiction reaches all transmitting utilities, including federal ones such as WAPA, except ERCOT utilities and "exempt transmitting utilities" that do not opt in. The Senate-passed text widens that exemption (§225(a)(3)): the introduced text covered a State or political subdivision and electric cooperatives selling less than 4,000,000 MWh a year; the passed text adds any cooperative with Rural Electrification Act financing, whatever its size, and agencies and wholly owned corporations of exempt entities. That does not change how the providers on this map are classified: SRP, LADWP and IID are political subdivisions or parts of one under either text. Tri-State, a cooperative whose 0.5 GW is shown with PNM, could be exempt under the passed text if it has that financing; this page does not check.</p>
   </div>
@@ -139,32 +139,33 @@ svg.map { width: 100%; height: auto; display: block; }
         { id: 'federal', label: 'No region: federal', color: 'url(#hatch)', sw: 'hatch' },
         { id: 'exempt', label: 'No region: state or city utility', color: 'var(--c-outside)' }
       ],
-      note: 'Circles show each provider’s active queue in AZ, NV, NM and UT, in gigawatts. Each shape is a local utility’s service area, colored by the grid territory it belongs to. Blank areas have no listed utility. Muted areas are outside this analysis.',
+      note: 'Circles show each provider’s active queue in AZ, CO, NM, NV and UT, in gigawatts. Each shape is a local utility’s service area, colored by the grid territory it belongs to. Blank areas have no listed utility. Muted areas are outside this analysis.',
       tblH: 'Queue by planning region',
-      tblSub: 'Active capacity located in AZ, NV, NM and UT, by the region that plans the provider’s transmission.'
+      tblSub: 'Active capacity located in AZ, CO, NM, NV and UT, by the region that plans the provider’s transmission.'
     },
     market: {
       q: 'Which power market each provider is joining', key: 'market',
       cats: [
         { id: 'edam', label: 'EDAM (run by CAISO)', color: 'var(--c-edam)' },
         { id: 'marketsplus', label: 'Markets+ (run by SPP)', color: 'var(--c-marketsplus)' },
-        { id: 'spprto', label: 'SPP regional grid operator', color: 'var(--c-spprto)' },
+        { id: 'spprto', label: 'SPP RTO, including RTO West (since April 1, 2026)', color: 'var(--c-spprto)' },
         { id: 'none', label: 'No commitment found', color: 'var(--c-outside)' }
       ],
       note: 'Markets set how power is traded a day ahead. They do not plan new lines. Several memberships start in 2027 or 2028.',
       tblH: 'Queue by power market',
-      tblSub: 'Active capacity located in AZ, NV, NM and UT, by the day-ahead market its provider has joined or committed to.'
+      tblSub: 'Active capacity located in AZ, CO, NM, NV and UT, by the day-ahead market its provider has joined or committed to.'
     }
   };
   // hand-placed circle positions (lon, lat), chosen to sit inside each territory and avoid collisions
   const SPOT = {
     803: [-111.75, 34.75], 16572: [-111.45, 33.2], 24211: [-110.55, 32.0], 25471: [-114.05, 34.0],
     15473: [-106.2, 35.15], 5701: [-106.45, 32.25], 13407: [-116.9, 38.9], 14379: [-111.55, 39.85],
-    11208: [-118.15, 36.8], 2775: [-120.0, 36.6], 59504: [-103.55, 34.3]
+    11208: [-118.15, 36.8], 2775: [-120.0, 36.6], 59504: [-103.55, 34.3],
+    15466: [-104.6, 39.75], 30151: [-102.85, 39.2], 3989: [-105.8, 38.7], 15143: [-105.55, 40.85], 56146: [-104.3, 37.85]
   };
-  const STLAB = { AZ: [-112.6, 36.65], NV: [-118.6, 40.95], NM: [-108.6, 33.05], UT: [-113.6, 41.75] };
+  const STLAB = { AZ: [-112.6, 36.65], CO: [-106.9, 40.75], NV: [-118.6, 40.95], NM: [-108.6, 33.05], UT: [-113.6, 41.75] };
   const REGION_NAME = { westconnect: 'WestConnect', northerngrid: 'NorthernGrid', operator: 'Grid operator (own planning region)', federal: 'None (federal utility)', exempt: 'None (state or city utility)', other: 'Outside this analysis' };
-  const BAAJA = { region: 'Already in a region; joint planning with neighbors would apply', covered: 'Would come under FERC planning rules', exempt: 'Exempt unless it opts in', other: '' };
+  const BAAJA = { region: 'Already in a region; joint planning with neighbors would apply', covered: 'Would come under FERC planning rules', exempt: 'Exempt unless it opts in', exempt_in_region: 'Exempt from the new planning rules unless it opts in; already in SPP’s planning region', other: '' };
 
   let view = 'plan', data, proj, W = 0, H = 0, selected = null, selCat = null;
   const svg = d3.select('#map'), card = document.getElementById('mapcard'), box = document.getElementById('mapbox'), tip = document.getElementById('gtip');
@@ -179,8 +180,8 @@ svg.map { width: 100%; height: auto; display: block; }
     const narrow = W < 520;
     svg.selectAll('*').remove();
     svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
-    const frame = { type: 'MultiPoint', coordinates: [[-120.6, 31.2], [-102.6, 42.2], [-120.6, 42.2], [-102.6, 31.2]] };
-    proj = d3.geoConicEqualArea().parallels([31, 41]).rotate([111.5, 0]).fitExtent([[4, 4], [W - 4, H - 4]], frame);
+    const frame = { type: 'MultiPoint', coordinates: [[-120.6, 31.2], [-101.6, 42.2], [-120.6, 42.2], [-101.6, 31.2]] };
+    proj = d3.geoConicEqualArea().parallels([31, 41]).rotate([111.1, 0]).fitExtent([[4, 4], [W - 4, H - 4]], frame);
     const path = d3.geoPath(proj);
     const defs = svg.append('defs');
     defs.append('clipPath').attr('id', 'clip').append('rect').attr('width', W).attr('height', H);
@@ -292,7 +293,7 @@ svg.map { width: 100%; height: auto; display: block; }
     } else if (p.note) {
       h += `<p class="tnote">${p.note}</p>`;
     } else {
-      h += `<p class="tnote">No active queue in AZ, NV, NM or UT is assigned here.</p>`;
+      h += `<p class="tnote">No active queue in AZ, CO, NM, NV or UT is assigned here.</p>`;
     }
     return h;
   }

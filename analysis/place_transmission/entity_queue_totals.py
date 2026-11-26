@@ -22,8 +22,8 @@ def load_queue(path) -> pd.DataFrame:
     return df
 
 
-def entity_totals(df: pd.DataFrame) -> dict:
-    a = df[(df.q_status == "active") & (df.state.isin(STATES))].copy()
+def entity_totals(df: pd.DataFrame, states: list[str] = STATES) -> dict:
+    a = df[(df.q_status == "active") & (df.state.isin(states))].copy()
 
     def solar(r):
         return sum(m for t, m in [(r.type_1, r.mw_1), (r.type_2, r.mw_2), (r.type_3, r.mw_3)] if t == "Solar")

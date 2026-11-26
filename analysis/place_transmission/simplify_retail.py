@@ -35,7 +35,7 @@ def simplify(src_path):
         if np_:
             p=f['properties']; ca=(p.get('CNTRL_AREA') or 'NOT AVAILABLE').split(',')[0].strip()
             cnt[ca]+=1
-            out.append({"type":"Feature","properties":{"name":p['NAME'],"state":p.get('STATE'),"type":p.get('TYPE'),"ca":ca,"customers":p.get('CUSTOMERS')},"geometry":{"type":"MultiPolygon","coordinates":np_}})
+            out.append({"type":"Feature","properties":{"name":p['NAME'],"state":p.get('STATE'),"type":p.get('TYPE'),"ca":ca,"plan_area":p.get('PLAN_AREA'),"customers":p.get('CUSTOMERS')},"geometry":{"type":"MultiPolygon","coordinates":np_}})
     return {"type":"FeatureCollection","features":out}, cnt
 
 

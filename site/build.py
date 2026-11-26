@@ -309,24 +309,32 @@ OUTSIDE = {
 }
 
 
-def overview_figures(grid: dict) -> dict:
-    """Every number on the front door, each with where it comes from."""
-    c = grid["completion"]
-    from_grid = "grid/figures.json (Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, data through 2025)"
+def _headline(g: dict, from_grid: str) -> dict:
+    c = g["completion"]
     return {
-        "queue_as_of": grid["queue_as_of"],
-        "queue_source": {"name": grid["source"]["queue"], "url": grid["source"]["queue_url"], "license": "CC BY 4.0"},
-        "states": grid["states"],
-        "active_gw": {"value": grid["active_gw"], "source": from_grid},
-        "active_requests": {"value": grid["active_requests"], "source": from_grid},
-        "ia_executed_gw": {"value": grid["ia_executed_gw"], "source": from_grid},
-        "ia_executed_pct": {"value": grid["ia_executed_pct"], "source": from_grid},
+        "states": g["states"],
+        "active_gw": {"value": g["active_gw"], "source": from_grid},
+        "active_requests": {"value": g["active_requests"], "source": from_grid},
+        "ia_executed_gw": {"value": g["ia_executed_gw"], "source": from_grid},
+        "ia_executed_pct": {"value": g["ia_executed_pct"], "source": from_grid},
         "completion_cohort": c["cohort"],
         "completion_pct": {
             "southwest": {"value": c["southwest"]["pct"], "source": from_grid},
             "ercot": {"value": c["ercot"]["pct"], "source": from_grid},
             "us": {"value": c["us"]["pct"], "source": from_grid},
         },
+    }
+
+
+def overview_figures(grid: dict) -> dict:
+    """Every number on the front door, each with where it comes from. The page shows the five
+    states; the earlier four-state figures stay citable under four_state."""
+    from_grid = "grid/figures.json (Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, data through 2025)"
+    return {
+        "queue_as_of": grid["queue_as_of"],
+        "queue_source": {"name": grid["source"]["queue"], "url": grid["source"]["queue_url"], "license": "CC BY 4.0"},
+        **_headline(grid, from_grid),
+        "four_state": {"label": grid["four_state"]["label"], **_headline(grid["four_state"], from_grid + ", four_state")},
         "bill": BILL,
         "outside_sources": OUTSIDE,
     }

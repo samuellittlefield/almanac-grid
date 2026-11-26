@@ -23,26 +23,38 @@ def data():
     return json.loads((OUT / "data.json").read_text())
 
 
-def test_headline_totals(fig):
-    assert fig["states"] == ["AZ", "NV", "NM", "UT"]
-    assert fig["active_gw"] == 221.2
-    assert fig["ia_executed_gw"] == 43.2
-    assert fig["active_requests"] == 731
+def test_headline_totals_five_states(fig):
+    assert fig["states"] == ["AZ", "CO", "NM", "NV", "UT"]
+    assert fig["active_gw"] == 260.1
+    assert fig["ia_executed_gw"] == 54.1
+    assert fig["active_requests"] == 918
+    assert fig["active_gw_by_state"]["CO"] == 38.9
 
 
-def test_region_split(fig):
+def test_region_split_five_states(fig):
     gw = {r["key"]: r["gw"] for r in fig["regions"]}
-    assert gw == {"westconnect": 75.1, "northerngrid": 55.1, "operator": 50.0, "federal": 10.4, "exempt": 27.9}
+    assert gw == {"westconnect": 99.7, "northerngrid": 55.1, "operator": 64.3, "federal": 10.4, "exempt": 27.9}
     assert fig["unplaced_gw"] == 2.7
     assert round(sum(gw.values()) + fig["unplaced_gw"], 1) == fig["active_gw"]
 
 
-def test_completion_rate(fig):
+def test_completion_rate_five_states(fig):
     c = fig["completion"]
     assert c["cohort"] == [2000, 2020]
-    assert c["southwest"]["pct"] == 9.7
+    assert c["southwest"]["pct"] == 8.3
     assert round(c["ercot"]["pct"]) == 24
     assert round(c["us"]["pct"]) == 13
+
+
+def test_four_state_series_is_kept(fig):
+    """The figures published before Colorado was added stay citable."""
+    f4 = fig["four_state"]
+    assert f4["states"] == ["AZ", "NM", "NV", "UT"]
+    assert (f4["active_gw"], f4["ia_executed_gw"], f4["active_requests"]) == (221.2, 43.2, 731)
+    assert f4["completion"]["southwest"]["pct"] == 9.7
+    gw = {r["key"]: r["gw"] for r in f4["regions"]}
+    # Tri-State's 0.5 GW in NM moved from WestConnect (shown with PNM) to SPP when it joined SPP's RTO.
+    assert gw == {"westconnect": 74.6, "northerngrid": 55.1, "operator": 50.5, "federal": 10.4, "exempt": 27.9}
 
 
 def test_map_data_matches_figures(data, fig):
@@ -51,7 +63,7 @@ def test_map_data_matches_figures(data, fig):
     assert round(sum(x["gw"] for x in q) + sum(data["unmapped"].values()), 1) == fig["active_gw"]
     assert round(sum(x["ia"] for x in q), 1) == fig["ia_executed_gw"]
     assert sum(x["n"] for x in q) + 7 == fig["active_requests"]  # Navajo-Crystal's 7 requests are unplaced
-    assert len(q) == fig["territories_with_queue"]
+    assert len(q) == fig["providers_with_queue"]
 
 
 def test_rebuild_matches_committed_outputs(tmp_path, monkeypatch):
