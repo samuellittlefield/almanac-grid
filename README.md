@@ -373,6 +373,15 @@ python3 -m http.server 8765 --directory site/dist           # preview
 
 The build refuses to run if any snapshot file no longer matches `SHA256SUMS`.
 
+The grid page's map data and figures are committed in
+`analysis/place_transmission/out/` (with their own `SHA256SUMS`, also checked by
+the build). To rebuild them from the raw inputs listed in
+`analysis/place_transmission/INPUTS.md`:
+
+```bash
+.venv/bin/python -m analysis.place_transmission.build_grid
+```
+
 The site is served by the Vercel project `almanac-grid` (no build step; the
 contents of `site/dist`, folders included, are uploaded as a production deployment) at
 https://almanac.samuellittlefield.com. The domain's DNS is at GoDaddy, where

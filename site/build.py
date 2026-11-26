@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(__file__).resolve().parent
 TEMPLATES = SITE / "templates"
 # (page key, nav label, path from the site root)
+GRID_OUT = ROOT / "analysis" / "place_transmission" / "out"  # written by analysis.place_transmission.build_grid
 NAV = [("overview", "Overview", ""), ("grid", "The grid", "grid/"), ("solar", "Solar", "solar/")]
 FIRST_YEAR = 2016
 TIMING_LAST_FILING_YEAR = 2023  # every filing through 2023 has had > 34 months
@@ -63,7 +64,7 @@ def verify(snapshot: Path) -> dict[str, str]:
         digest, name = line.split(maxsplit=1)
         actual = hashlib.sha256((snapshot / name).read_bytes()).hexdigest()
         if actual != digest:
-            sys.exit(f"{name}: checksum mismatch; the snapshot has changed since SHA256SUMS was written")
+            sys.exit(f"{snapshot.name}/{name}: checksum mismatch; the files have changed since SHA256SUMS was written")
         sums[name] = digest
     return sums
 
@@ -397,7 +398,10 @@ def main(argv: list[str] | None = None) -> None:
         overdue_chart=line_chart(solar),
         multiples=[(g, column_chart(g["cohorts"], g["label"], height=130, show_n=False, sparse_x=True, mark_last=True)) for g in fig["groups"]],
     )
-    write_page("grid", "grid.html", None, as_of=as_of)
+    verify(GRID_OUT)
+    grid = json.loads((GRID_OUT / "figures.json").read_text())
+    write_page("grid", "grid.html", grid, g=grid)
+    shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     write_page("overview", "index.html", None, as_of=as_of)
     print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")

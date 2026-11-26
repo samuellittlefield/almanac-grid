@@ -1,9 +1,321 @@
 {% extends "base.html" %}
-{% block title %}Almanac Grid · Who plans the transmission{% endblock %}
-{% block description %}Placeholder.{% endblock %}
-{% block footer_note %}Draft{% endblock %}
+{% set inside = g.regions[:3]|sum(attribute='providers', start=[])|length %}
+{% set outside = g.regions[3:]|sum(attribute='providers', start=[])|length %}
+{% block title %}Almanac Grid · Who plans the Southwest's transmission{% endblock %}
+{% block description %}{{ g.active_gw|round|int }} GW of new power is waiting to connect in Arizona, Nevada, New Mexico and Utah. A map of who plans the transmission it needs.{% endblock %}
+{% block footer_note %}Queue data through {{ g.queue_as_of|isodate }}{% endblock %}
+{% block css %}
+/* Map category colors come from the draft map and passed a colorblind check; keep them. */
+:root {
+  --c-westconnect: #257de0; --c-northerngrid: #f47230; --c-operator: #00b894; --c-edam: #00b894;
+  --c-marketsplus: #6a4ce2; --c-spprto: #f2a600; --c-outside: #aeb8bf; --c-outside-ink: #6f7c85;
+  --c-context: #e7e6e1; --state-line: #8f8d86; --disc: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-westconnect: #338ced; --c-northerngrid: #e76624; --c-operator: #00a888; --c-edam: #00a888;
+    --c-marketsplus: #9887ef; --c-spprto: #d28e05; --c-outside: #4c565d; --c-outside-ink: #8d9aa3;
+    --c-context: #222220; --state-line: #77756e; --disc: #0d0d0d;
+  }
+}
+:root[data-theme="dark"] {
+  --c-westconnect: #338ced; --c-northerngrid: #e76624; --c-operator: #00a888; --c-edam: #00a888;
+  --c-marketsplus: #9887ef; --c-spprto: #d28e05; --c-outside: #4c565d; --c-outside-ink: #8d9aa3;
+  --c-context: #222220; --state-line: #77756e; --disc: #0d0d0d;
+}
+.stats.q4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.mapcard { position: relative; }
+.mapbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.mapbar .t { font-weight: 600; margin: 0; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; background: var(--page); }
+.seg button { font: 500 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink-2); background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.seg button:focus-visible, .row:focus-visible, .disc:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+ul.legend { list-style: none; padding: 0; margin: 0 0 10px; }
+ul.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.sw.hatch { background-image: repeating-linear-gradient(45deg, var(--c-outside-ink) 0 1.5px, transparent 1.5px 5px); background-color: var(--c-outside); }
+.mapbox { width: 100%; }
+svg.map { width: 100%; height: auto; display: block; }
+.ba { stroke: var(--surface); stroke-width: 1; transition: opacity .15s; }
+.states path { fill: none; stroke: var(--state-line); stroke-width: .7; stroke-dasharray: 2 2.5; pointer-events: none; }
+.states path.focus { stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: none; opacity: .55; }
+.stlab { font: 500 11px ui-monospace, "SFMono-Regular", Menlo, monospace; fill: var(--ink-2); letter-spacing: .06em; pointer-events: none; }
+.disc circle { fill: var(--disc); stroke: var(--ink); stroke-width: 1.25; }
+.disc .num { font-weight: 650; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; font-variant-numeric: tabular-nums; }
+.disc .lab { font-size: 12px; font-weight: 500; fill: var(--ink); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.disc { cursor: pointer; }
+.disc:hover circle, .disc.on circle { stroke-width: 2.5; }
+.dim .ba:not(.hl) { opacity: .35; }
+.dim .disc:not(.hl) { opacity: .45; }
+.gtip { position: absolute; pointer-events: none; background: var(--ink); color: var(--page); border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.45; width: 250px; max-width: calc(100% - 16px); box-shadow: 0 6px 20px rgba(0,0,0,.18); z-index: 5; }
+.gtip h3 { font-size: 15px; margin: 0 0 4px; }
+.gtip dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 6px 0 0; }
+.gtip dt { opacity: .7; }
+.gtip dd { margin: 0; font-variant-numeric: tabular-nums; }
+.gtip .tnote { margin: 6px 0 0; opacity: .85; }
+#tbl td .who { color: var(--ink-2); font-size: 13px; display: block; white-space: normal; }
+#tbl td:first-child { white-space: normal; }
+.row { cursor: pointer; }
+.row:hover td, .row.on td { background: color-mix(in srgb, var(--s1) 8%, transparent); }
+.gbar { display: block; height: 4px; background: var(--grid); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.gbar i { display: block; height: 100%; border-radius: 2px; }
+#tbl tfoot td { border-bottom: 0; font-weight: 600; }
+.bill { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; }
+.bill ul { padding-left: 18px; }
+.bill li { margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .ba { transition: none; } }
+{% endblock %}
 {% block main %}
   <p class="draft">Draft</p>
-  <h1>Who plans the transmission</h1>
-  <section class="method" id="method"><h2>Sources and method</h2><p class="small">Placeholder.</p></section>
+  <p class="kicker">Interconnection queues · Arizona, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+  <h1>Who plans the Southwest's transmission</h1>
+  <p class="lede">New power plants in Arizona, Nevada, New Mexico and Utah have {{ g.active_requests|num }} requests waiting for a grid connection, totaling {{ g.active_gw|round|int }} GW. Each request waits on the utility or grid operator whose lines it would join, and that territory's planning region decides which new lines get built.</p>
+  <p class="sub">The requests sit in {{ g.territories_with_queue }} grid territories. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
+
+  <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
+    <div class="stat"><div class="label">Waiting to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests</div></div>
+    <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ g.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ g.ia_executed_pct|pct }} of the queue has an executed interconnection agreement</div></div>
+    <div class="stat"><div class="label">Built through these queues</div><div class="value">{{ g.operational_gw_all_years }} GW</div><div class="ctx">requests of any year that reached operation</div></div>
+    <div class="stat"><div class="label">Requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, built</div><div class="value">{{ g.completion.southwest.pct|pct }}</div><div class="ctx">{{ g.completion.southwest.operational_gw }} of {{ g.completion.southwest.requested_gw }} GW requested</div></div>
+  </div>
+
+  <figure class="mapcard" id="mapcard" aria-label="Map of grid territories">
+    <div class="mapbar">
+      <p class="t" id="mapq">Who plans the transmission</p>
+      <div class="seg" role="group" aria-label="Map view">
+        <button type="button" id="v-plan" aria-pressed="true">Planning regions</button>
+        <button type="button" id="v-market" aria-pressed="false">Power markets</button>
+      </div>
+    </div>
+    <ul class="legend" id="legend"></ul>
+    <div class="mapbox" id="mapbox"><svg class="map" id="map" role="img" aria-labelledby="mapq"></svg></div>
+    <p class="fnote" id="mapnote"></p>
+    <div class="gtip" id="gtip" hidden></div>
+  </figure>
+
+  <h2 id="table"><span id="tbl-h">Queue by planning region</span></h2>
+  <p class="sub" id="tbl-sub">Active capacity located in AZ, NV, NM and UT, by the region that plans the provider's transmission.</p>
+  <div class="tablewrap"><table id="tbl"></table></div>
+
+  <h2 id="baaja">What BAAJA would change</h2>
+  <div class="bill">
+    <p>BAAJA (the Bipartisan American Affordability and Jobs Act) would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines. It passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</p>
+    <ul>
+      <li><strong>In a region today ({{ (g.regions[:3]|sum(attribute='gw'))|round(1) }} GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
+      <li><strong>Federal ({{ g.regions[3].gw }} GW):</strong> FERC's planning authority would reach federal utilities like WAPA, which sit outside any region today.</li>
+      <li><strong>State and municipal ({{ g.regions[4].gw }} GW):</strong> SRP and LADWP are exempt unless they choose to opt in.</li>
+    </ul>
+    <p class="small">S. 5653 as introduced, §2103 (new FPA §225(a)(3), (b)(2), (c)). Not yet checked against the Senate-passed text, S.Amdt. 6883.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="{{ root }}solar/"><div class="t">Solar</div><div class="d">How BLM decides solar applications on federal land.</div></a>
+    <a class="card" href="{{ root }}"><div class="t">Overview</div><div class="d">What's at stake, in four numbers.</div></a>
+  </div>
+
+  <section class="method" id="method">
+    <h2>Sources and method</h2>
+    <ul>
+      <li><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, <a href="{{ g.source.queue_url }}">Queued Up: 2026 Edition</a>, project-level data through the end of {{ g.queue_as_of[:4] }} (CC BY 4.0). Capacity sums each request's listed generation and storage; it excludes the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures. Each provider's total is rounded to 0.1 GW and the headline totals add those up, so they match the table; summed before rounding they are {{ g.active_gw_exact }} GW active and {{ g.ia_executed_gw_exact }} GW with an agreement.</li>
+      <li><strong>Built:</strong> the completion rate is capacity-weighted: of the capacity requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, the share operational by the end of {{ g.queue_as_of[:4] }}. "Built through these queues" counts operational requests of any year.</li>
+      <li><strong>Territories:</strong> HIFLD Open, Control Areas (balancing authority areas), 2021 boundaries, <a href="{{ g.source.territories_url }}">archived on DataLumos</a> after HIFLD Open shut down in August 2025. Each queue entity is placed in its balancing authority. Salt River Project's three queue entities are combined, as are WAPA's two. Tri-State's 0.5 GW in New Mexico is shown with PNM; both are in WestConnect. {% for k, v in g.unplaced.items() %}{{ k }}'s {{ v }} GW has no territory on this map.{% endfor %}</li>
+      <li><strong>Planning regions:</strong> WestConnect enrolled owners per its March 26, 2026 interregional meeting; NorthernGrid enrolled parties per state regulators' March 25, 2026 letter. WAPA Rocky Mountain joined SPP's RTO on April 1, 2026. <strong>Markets:</strong> EDAM launched May 1, 2026; Markets+ begins in 2027. Market dates are announced plans and can change.</li>
+      <li><strong>Reproduce:</strong> <code>python -m analysis.place_transmission.build_grid</code> rebuilds the map data from the inputs above. Every number on this page is in <a href="figures.json">figures.json</a>; the map and table read <a href="data.json">data.json</a>.</li>
+    </ul>
+  </section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function () {
+  const VIEWS = {
+    plan: {
+      q: 'Who plans the transmission', key: 'plan',
+      cats: [
+        { id: 'westconnect', label: 'WestConnect', color: 'var(--c-westconnect)' },
+        { id: 'northerngrid', label: 'NorthernGrid', color: 'var(--c-northerngrid)' },
+        { id: 'operator', label: 'Grid operator plans it (CAISO, SPP)', color: 'var(--c-operator)' },
+        { id: 'federal', label: 'No region: federal', color: 'url(#hatch)', sw: 'hatch' },
+        { id: 'exempt', label: 'No region: state or city utility', color: 'var(--c-outside)' }
+      ],
+      note: 'Circles show each provider’s active queue in AZ, NV, NM and UT, in gigawatts. Muted areas are outside this analysis. Boundaries are approximate 2021 balancing authority areas, not exact service territories.',
+      tblH: 'Queue by planning region',
+      tblSub: 'Active capacity located in AZ, NV, NM and UT, by the region that plans the provider’s transmission.'
+    },
+    market: {
+      q: 'Which power market each provider is joining', key: 'market',
+      cats: [
+        { id: 'edam', label: 'EDAM (run by CAISO)', color: 'var(--c-edam)' },
+        { id: 'marketsplus', label: 'Markets+ (run by SPP)', color: 'var(--c-marketsplus)' },
+        { id: 'spprto', label: 'SPP regional grid operator', color: 'var(--c-spprto)' },
+        { id: 'none', label: 'No commitment found', color: 'var(--c-outside)' }
+      ],
+      note: 'Markets set how power is traded a day ahead. They do not plan new lines. Several memberships start in 2027 or 2028.',
+      tblH: 'Queue by power market',
+      tblSub: 'Active capacity located in AZ, NV, NM and UT, by the day-ahead market its provider has joined or committed to.'
+    }
+  };
+  // hand-placed circle positions (lon, lat), chosen to sit inside each territory and avoid collisions
+  const SPOT = {
+    803: [-111.75, 34.75], 16572: [-111.45, 33.2], 24211: [-110.55, 32.0], 25471: [-114.05, 34.0],
+    15473: [-106.2, 35.15], 5701: [-106.45, 32.25], 13407: [-116.9, 38.9], 14379: [-111.55, 39.85],
+    11208: [-118.15, 36.8], 2775: [-120.0, 36.6], 59504: [-103.55, 34.3]
+  };
+  const STLAB = { AZ: [-112.6, 36.65], NV: [-118.6, 40.95], NM: [-108.6, 33.05], UT: [-113.6, 41.75] };
+  const REGION_NAME = { westconnect: 'WestConnect', northerngrid: 'NorthernGrid', operator: 'Grid operator (own planning region)', federal: 'None (federal utility)', exempt: 'None (state or city utility)', other: 'Outside this analysis' };
+  const BAAJA = { region: 'Already in a region; joint planning with neighbors would apply', covered: 'Would come under FERC planning rules', exempt: 'Exempt unless it opts in', other: '' };
+
+  let view = 'plan', data, proj, W = 0, H = 0, selected = null, selCat = null;
+  const svg = d3.select('#map'), card = document.getElementById('mapcard'), box = document.getElementById('mapbox'), tip = document.getElementById('gtip');
+
+  fetch('data.json').then(r => r.json()).then(d => { data = d; draw(); render(); }).catch(() => {
+    document.getElementById('mapnote').textContent = 'The map data could not be loaded. Reload the page to try again.';
+  });
+
+  // Drawn at the box's real pixel width, so labels keep their size on a phone.
+  function draw() {
+    W = Math.round(box.clientWidth); H = Math.round(W * 2 / 3);
+    const narrow = W < 520;
+    svg.selectAll('*').remove();
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
+    const frame = { type: 'MultiPoint', coordinates: [[-120.6, 31.2], [-102.6, 42.2], [-120.6, 42.2], [-102.6, 31.2]] };
+    proj = d3.geoConicEqualArea().parallels([31, 41]).rotate([111.5, 0]).fitExtent([[4, 4], [W - 4, H - 4]], frame);
+    const path = d3.geoPath(proj);
+    const defs = svg.append('defs');
+    defs.append('clipPath').attr('id', 'clip').append('rect').attr('width', W).attr('height', H);
+    const pat = defs.append('pattern').attr('id', 'hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
+    pat.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--c-outside)');
+    pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).style('stroke', 'var(--c-outside-ink)').attr('stroke-width', 2);
+
+    const g = svg.append('g').attr('clip-path', 'url(#clip)').attr('id', 'mapg');
+    g.append('rect').attr('class', 'bg').attr('width', W).attr('height', H).style('fill', 'var(--surface)');
+    g.append('g').attr('class', 'bas').selectAll('path').data(data.ba).join('path')
+      .attr('class', d => 'ba' + (d.properties.context || !d.properties.short ? ' context' : ''))
+      .attr('d', path)
+      .on('pointermove', (e, d) => showTip(e, d.properties))
+      .on('pointerleave', hideTip)
+      .on('click', (e, d) => d.properties.q && select(d.properties.id));
+    g.append('g').attr('class', 'states').selectAll('path').data(data.states).join('path')
+      .attr('class', d => d.properties.focus ? 'focus' : '').attr('d', path);
+    g.append('g').selectAll('text').data(Object.entries(STLAB)).join('text').attr('class', 'stlab')
+      .attr('x', d => proj(d[1])[0]).attr('y', d => proj(d[1])[1]).text(d => d[0]);
+
+    const withQ = data.ba.filter(d => d.properties.q && SPOT[d.properties.id]);
+    const rmax = Math.max(17, Math.min(34, W * 0.045)), rmin = narrow ? 10 : 11;
+    const r = d3.scaleSqrt().domain([0, 47]).range([0, rmax]);
+    const rad = d => Math.max(rmin, r(d.properties.q.gw));
+    const discs = g.append('g').selectAll('g').data(withQ).join('g').attr('class', 'disc')
+      .attr('tabindex', 0).attr('role', 'button')
+      .attr('aria-label', d => `${d.properties.name}: ${d.properties.q.gw} gigawatts in the queue`)
+      .attr('transform', d => `translate(${proj(SPOT[d.properties.id])})`)
+      .on('pointermove', (e, d) => showTip(e, d.properties))
+      .on('pointerleave', hideTip)
+      .on('click', (e, d) => select(d.properties.id))
+      .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d.properties.id); showTipAt(d.properties, proj(SPOT[d.properties.id])); } });
+    discs.append('circle').attr('r', rad);
+    discs.append('text').attr('class', 'num').style('font-size', narrow ? '11px' : '15px').text(d => Math.round(d.properties.q.gw));
+    if (!narrow) discs.append('text').attr('class', 'lab').attr('y', d => rad(d) + 13).text(d => d.properties.short);
+    svg.on('click', e => { if (e.target.classList.contains('bg')) { select(null); hideTip(); } });
+  }
+
+  function colorFor(p) {
+    const v = VIEWS[view], c = v.cats.find(c => c.id === p[v.key]);
+    if (p.context && !p.q) return c ? `color-mix(in srgb, ${c.color.startsWith('url') ? 'var(--c-outside)' : c.color} 35%, var(--c-context))` : 'var(--c-context)';
+    return c ? c.color : 'var(--c-context)';
+  }
+
+  function render() {
+    const v = VIEWS[view];
+    document.getElementById('mapq').textContent = v.q;
+    document.getElementById('mapnote').textContent = v.note + (W < 520 ? ' Tap a circle for its provider; the table below lists them all.' : '');
+    document.getElementById('tbl-h').textContent = v.tblH;
+    document.getElementById('tbl-sub').textContent = v.tblSub;
+    document.getElementById('v-plan').setAttribute('aria-pressed', view === 'plan');
+    document.getElementById('v-market').setAttribute('aria-pressed', view === 'market');
+    document.getElementById('legend').innerHTML = v.cats.map(c =>
+      `<li><span class="sw ${c.sw || ''}" style="${c.sw ? '' : 'background:' + c.color}"></span>${c.label}</li>`).join('');
+    svg.selectAll('.ba').style('fill', d => colorFor(d.properties));
+    renderTable();
+    applySelection();
+  }
+
+  function renderTable() {
+    const v = VIEWS[view];
+    const rows = v.cats.map(c => {
+      const members = data.ba.filter(d => d.properties.q && d.properties[v.key] === c.id).map(d => d.properties).sort((a, b) => b.q.gw - a.q.gw);
+      return { c, members, gw: members.reduce((s, p) => s + p.q.gw, 0) };
+    }).filter(r => r.members.length);
+    const un = Object.entries(data.unmapped);
+    const total = rows.reduce((s, r) => s + r.gw, 0) + un.reduce((s, u) => s + u[1], 0);
+    const max = Math.max(...rows.map(r => r.gw));
+    const fmt = x => x.toFixed(1);
+    let html = '<thead><tr><th>' + (view === 'plan' ? 'Region' : 'Market') + '</th><th>GW</th><th>Share</th></tr></thead><tbody>';
+    rows.forEach(r => {
+      const bar = r.c.sw ? 'background-image:repeating-linear-gradient(45deg,var(--c-outside-ink) 0 1.5px,var(--c-outside) 1.5px 4px)' : 'background:' + r.c.color;
+      html += `<tr class="row" tabindex="0" data-cat="${r.c.id}"><td>${r.c.label}<span class="who">${r.members.map(p => p.short + ' ' + fmt(p.q.gw)).join(' · ')}</span><span class="gbar"><i style="width:${(r.gw / max * 100).toFixed(1)}%;${bar}"></i></span></td><td>${fmt(r.gw)}</td><td>${Math.round(r.gw / total * 100)}%</td></tr>`;
+    });
+    un.forEach(([k, gw]) => { html += `<tr><td>No territory on map<span class="who">${k} ${fmt(gw)}</span></td><td>${fmt(gw)}</td><td>${Math.round(gw / total * 100)}%</td></tr>`; });
+    html += `</tbody><tfoot><tr><td>Total</td><td>${fmt(total)}</td><td>100%</td></tr></tfoot>`;
+    const t = document.getElementById('tbl'); t.innerHTML = html;
+    t.querySelectorAll('.row').forEach(tr => {
+      const act = () => selectCat(tr.dataset.cat);
+      tr.addEventListener('click', act);
+      tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+  }
+
+  function select(id) { selected = (selected === id) ? null : id; selCat = null; applySelection(); }
+  function selectCat(cat) { selCat = (selCat === cat) ? null : cat; selected = null; applySelection(); }
+  function applySelection() {
+    const v = VIEWS[view];
+    const on = p => (selected && p.id === selected) || (selCat && p[v.key] === selCat);
+    const any = selected || selCat;
+    d3.select('#mapg').classed('dim', !!any);
+    svg.selectAll('.ba').classed('hl', d => !!any && on(d.properties));
+    svg.selectAll('.disc').classed('hl', d => !!any && on(d.properties)).classed('on', d => selected === d.properties.id);
+    document.querySelectorAll('#tbl .row').forEach(tr => tr.classList.toggle('on', tr.dataset.cat === selCat));
+  }
+
+  function tipHTML(p) {
+    let h = `<h3>${p.name}</h3>`;
+    if (view === 'plan') h += `<div>Planning region: ${REGION_NAME[p.plan] || 'Outside this analysis'}</div>`;
+    else h += `<div>${p.marketNote || 'Outside this analysis'}</div>`;
+    if (p.q) {
+      const st = Object.entries(p.q.states).sort((a, b) => b[1] - a[1]).map(([s, g]) => `${s} ${g}`).join(', ');
+      h += `<dl><dt>In queue</dt><dd>${p.q.gw} GW · ${p.q.n} requests</dd><dt>Agreement signed</dt><dd>${p.q.ia} GW</dd><dt>Solar</dt><dd>${p.q.solar} GW</dd><dt>By state</dt><dd>${st}</dd></dl>`;
+      if (view === 'plan' && BAAJA[p.baaja]) h += `<p class="tnote">Under BAAJA: ${BAAJA[p.baaja]}.</p>`;
+    } else if (p.note) {
+      h += `<p class="tnote">${p.note}</p>`;
+    } else {
+      h += `<p class="tnote">No active queue in AZ, NV, NM or UT is assigned here.</p>`;
+    }
+    return h;
+  }
+  function showTip(e, p) {
+    const b = card.getBoundingClientRect();
+    showTipAt(p, null, e.clientX - b.left, e.clientY - b.top);
+  }
+  function showTipAt(p, pt, x, y) {
+    tip.innerHTML = tipHTML(p); tip.hidden = false;
+    const b = card.getBoundingClientRect(), s = document.getElementById('map').getBoundingClientRect();
+    if (pt) { x = s.left - b.left + pt[0]; y = s.top - b.top + pt[1]; }
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = x + 14, top = y + 14;
+    if (left + tw > b.width - 8) left = x - tw - 14;
+    if (left < 8) left = 8;
+    if (top + th > b.height - 8) top = y - th - 14;
+    tip.style.left = left + 'px'; tip.style.top = Math.max(8, top) + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+
+  document.getElementById('v-plan').addEventListener('click', () => { view = 'plan'; selCat = null; render(); });
+  document.getElementById('v-market').addEventListener('click', () => { view = 'market'; selCat = null; render(); });
+  let lastW = 0, timer;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (data && Math.round(box.clientWidth) !== lastW) { lastW = Math.round(box.clientWidth); hideTip(); draw(); render(); } }, 120);
+  });
+})();
+</script>
 {% endblock %}

@@ -25,7 +25,7 @@ def dist(tmp_path_factory):
 
 
 def test_builds_every_page(dist):
-    for page in ("index.html", "grid/index.html", "solar/index.html"):
+    for page in ("index.html", "grid/index.html", "grid/data.json", "grid/figures.json", "solar/index.html"):
         assert (dist / page).is_file(), page
 
 
