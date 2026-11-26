@@ -1,0 +1,153 @@
+# Featured-project leads: Esmeralda 7 and the Arizona denials
+
+Internal research, Nov 26, 2026. Not on any page. **Partial:** the Esmeralda 7 section is
+done. The Arizona section has not been researched yet (the session hit its usage limit).
+
+## Esmeralda 7
+
+### The seven filings (snapshot 2026-11-19, data as of Nov 17, 2026)
+
+BLM's Nov 6, 2023 release names the seven projects and their applicants. Each matches one
+snapshot case by applicant and by acreage: BLM's Aug 30, 2021 release gives the same acreage as
+the case's recorded acres.
+
+| Project (BLM name) | Developer | Case (legacy serial) | Filed | Status | §1402 measure (overdue?) |
+|---|---|---|---|---|---|
+| Lone Mountain Solar | Leeward ("Esmeralda Solar Project" in 2021) | NVNV105848463 (NVN-100222) | 2021-01-21 | Pending | Overdue since 2022 |
+| Smoky Valley Solar | ConnectGen (CG Western Renewables III LLC) | NVNV105848465 (NVN-100223) | 2021-01-25 | Pending | Overdue since 2022 |
+| Nivloc Solar | Invenergy | NVNV105851658 (NVN-100358) | 2021-04-05 | Pending | Overdue since 2022 |
+| Gold Dust Solar | Arevia Power | NVNV105851657 (NVN-100357) | 2021-04-06 | Pending | Overdue since 2022 |
+| Esmeralda Energy Center | NextEra (Boulevard Associates LLC) | NVNV105851682 (NVN-100361) | 2021-04-14 | Pending | Overdue since 2022 |
+| Red Ridge 1 (Rhyolite Ridge I in 2021) | 8minute (335ES 8me LLC) | NVNV105852204 (NVN-100397) | 2021-04-28 | Pending | Overdue since 2022 |
+| Red Ridge 2 (Rhyolite Ridge II in 2021) | 8minute (336SP 8me LLC) | NVNV105852205 (NVN-100398) | 2021-04-28 | Pending | Overdue since 2022 |
+
+- **Overdue:** the snapshot records no review tier for these cases. The solar page's measure
+  therefore uses a 1-year deadline plus 60 days. All seven passed it in 2022. They would be
+  overdue even under the 2-year EIS deadline.
+- **Placement:** all seven case polygons sit in NV Energy's territory (NorthernGrid), about
+  30 miles west of Tonopah.
+- **Correction:** `docs/place-blm-by-territory.md` listed Copper Rays, Esmeralda North, Goldfield
+  and American Glory as part of the group. They are not, and that list is corrected there.
+
+### Every filing's link to Greenlink West (documented)
+
+- **BLM, Aug 30, 2021:** BLM's release announcing virtual meetings says the projects "would be
+  located in the vicinity of the Esmeralda Substation and the proposed 525-kilovolt GreenLink
+  West transmission line." It lists all seven. ([release](https://www.blm.gov/press-release/blm-host-virtual-public-meetings-proposed-solar-projects-near-esmeralda-substation))
+- **Applicants' 2021 plans of development,** posted by BLM, each tie the project to Greenlink
+  West's planned Esmeralda substation:
+  - **Esmeralda Energy Center** (Apr 2021): "proposes to interconnect to NV Energy's proposed
+    Esmeralda 525 kV substation, which is part of its Greenlink West transmission project."
+  - **Nivloc** (Apr 2021): it would connect "on the NV Energy Ft. Churchill to Harry Allen Greenlink line".
+    - Schedule: interconnect agreement in fall 2022; operation in fall 2026.
+  - **Gold Dust** (Jul 2021): it plans to apply "for 1.5 GW at the planned 525kV/345 kV Esmeralda
+    Substation, part of the Greenlink West transmission line."
+    - Operation was targeted for Dec 31, 2026.
+  - **Smoky Valley** (Apr 2021): it would interconnect "to either existing electric facilities or the
+    planned Greenlink West transmission project."
+  - **Rhyolite Ridge I and II** (Jun 2021): gen-ties run to "the proposed Esmeralda Substation".
+  - **Leeward "Esmeralda Solar Project"** (Aug 2021): a 0.4-mile 230 kV gen-tie "along the
+    proposed Greenlink West project".
+    - The plan says an interconnection application to NV Energy "is in process".
+    - Operation was targeted for December 2026.
+    - This plan is matched to Lone Mountain by BLM's 2021 acreage (about 8,700 acres) and by Reuters.
+- **Press only:** a search summary says the draft PEIS has the projects connecting to the 525 kV
+  Esmeralda substation. I could not open the draft PEIS: ePlanning serves its files through a
+  scripted download, and I did not start one without asking.
+
+### Timeline
+
+| Date | Event | Source |
+|---|---|---|
+| Jul 20, 2020 | NV Energy announces Greenlink West | Smoky Valley plan (citing NV Energy) |
+| Jan–Apr 2021 | Seven right-of-way applications filed | MLRS case actions (snapshot cache) |
+| Aug 30, 2021 | BLM takes public input on solar variances for the seven projects; virtual meetings Sept 8–9 | BLM release |
+| Dec 14, 2021 | BLM notifies each applicant of processing time | MLRS action 182, all seven |
+| 2021 (month not confirmed) | PUCN approves Greenlink West | NV Energy WECC progress reports |
+| Jul 27, 2022 | Two-year segregation of 118,630.9 acres takes effect | BLM release Jul 26, 2022; MLRS |
+| Nov 6, 2023 | BLM names the seven projects and puts their total at 5.3 GW | BLM release |
+| Nov 13, 2023 | Notice of intent for RMP amendment and programmatic EIS | Fed. Reg. 2023-24884 |
+| Jul 26, 2024 | Draft PEIS published; BLM's release says 6.2 GW | Fed. Reg. 2024-16280; BLM release Jul 25, 2024; ePlanning |
+| Jul 26, 2024 | Segregation terminated (recorded on Lone Mountain) | MLRS action 372 |
+| Sep 9, 2024 | Greenlink West record of decision signed | Fed. Reg. 2024-20864 |
+| Jan 22, 2025 | Interior suspends BLM's delegated right-of-way authority for 60 days; NV Energy says this may delay the notice to proceed for Greenlink West Segment 2 | NV Energy WECC progress reports (Feb 2025, Mar 2026) |
+| Apr 25 / Jul 18, 2025 | Scheduled final EIS and ROD dates, not met | ePlanning project page |
+| Oct 9, 2025 | BLM, "in agreement with the project developers, cancelled the EIS process" | ePlanning project page |
+| Oct 14, 2025 | Interior says "the BLM did not cancel the project"; the applicants will file individual proposals | Interior statement, quoted by *Nevada Independent* and RTO Insider |
+| Mar 4, 2026 | NV Energy still gives Greenlink West an in-service date of May 2027 | NV Energy 2026 WECC progress report |
+| Apr 8, 2026 | NV Energy expects Greenlink West online "after the summer of 2027"; it describes Esmeralda as a collector substation | NNBW interview |
+| Oct 19, 2026 | BLM geothermal lease sale overlaps Lone Mountain; Nivloc and Gold Dust are shown in the sale maps | Reuters |
+| Nov 17, 2026 | All seven cases still pending; no MLRS action since mid-2024 | Snapshot |
+
+### Documented facts vs press claims
+
+- **Documented (BLM, Interior, NV Energy, MLRS):**
+  - The filing dates and pending status.
+  - The planned Greenlink West interconnection, from the 2021 plans and BLM's 2021 release.
+  - The PEIS dates and the Oct 9, 2025 cancellation.
+  - Greenlink West's approvals and its May 2027 target.
+- **Press only:**
+  - Interior's denial that it cancelled the project (an emailed statement; I found no Interior release).
+  - The mid-2027 slip and the military-airspace delay on Segment 2 (E&E News, *Review-Journal*; not fetched).
+  - Developers' continued commitment (Reuters, *Nevada Independent*).
+  - Leeward as the Lone Mountain developer.
+- **Not found:**
+  - Any NV Energy or PUCN filing that names these projects' interconnection requests.
+  - Any BLM document giving Greenlink timing as a reason for the delay.
+  - BLM's stated reason for the cancellation.
+
+### Verdict
+
+**Esmeralda 7 can support a neutral featured case about BLM process, not about transmission.**
+
+- **What's documented:**
+  - Seven applications, all filed in 2021, built around a planned transmission line.
+  - Every one is still pending and past the §1402 measure's deadline.
+  - Their joint review ended in October 2025 after the draft stage, with no BLM decision on any filing.
+- **What's not:** no record shows that transmission held them back.
+  - BLM moved slowly through 2022–24 while Greenlink West was itself being permitted.
+  - The documented break is Interior's 2025 change of review approach.
+- **A fair framing:** "seven solar applications planned around Greenlink West's Esmeralda
+  substation, filed in 2021, still pending in 2026; the line is due mid-2027."
+  Avoid any causal claim in either direction.
+- **Before featuring it:**
+  - Open the draft PEIS.
+  - Check PUCN dockets for the interconnection queue positions.
+
+## Arizona denials (Mineral Park, Fragrant Sage, Sevenmile)
+
+**Not yet researched.** What the snapshot cache already shows:
+
+| Filing | Case | Filed | Denied (MLRS) | Closed |
+|---|---|---|---|---|
+| Mineral Park Solar (RENRG Partners) | AZAZ105860026 (AZA-038532) | 2022-05-04 | 2024-02-20 | 2024-03-25 |
+| Fragrant Sage (Fragrant Sage Energy LLC) | AZAZ106240210 (AZA-038854) | 2023-05-23 | 2025-06-30 | 2025-06-30 |
+| Sevenmile (Sevenmile Solar-Storage LLC) | AZAZ106329830 | 2023-10-30 | 2025-04-22 | 2025-04-22 |
+
+MLRS gives no reason for any of the three. Fragrant Sage and Sevenmile have "Additional
+Information" actions in 2024–25. The decision records and variance reports still need to be found.
+
+## Sources
+
+- **BLM releases:**
+  - [Aug 30, 2021](https://www.blm.gov/press-release/blm-host-virtual-public-meetings-proposed-solar-projects-near-esmeralda-substation)
+  - [Jul 26, 2022](https://www.blm.gov/press-release/land-segregation-announced-esmeralda-solar-projects)
+  - [Nov 6, 2023](https://www.blm.gov/press-release/blm-seeks-public-comment-proposed-esmeralda-7-solar-projects-nevada)
+  - [Jul 25, 2024](https://www.blm.gov/press-release/blm-seeks-public-input-seven-solar-projects-nevada)
+- **ePlanning project page:** [DOI-BLM-NV-B000-2022-0002-RMP-EIS](https://eplanning.blm.gov/eplanning-ui/project/2020804/510), read Nov 26, 2026.
+- **Federal Register:** 2023-24884 (NOI), 2024-16280 (draft NOA), 2024-20864 (Greenlink West ROD).
+- **Plans of development** (blm.gov, 2021):
+  - [Esmeralda Energy Center](https://www.blm.gov/sites/default/files/docs/2021-09/nv-Esmeralda-Solar-Project-Description-04212021_0.pdf)
+  - [Nivloc](https://www.blm.gov/sites/default/files/docs/2021-09/nv-Nivloc%20Solar%20Energy-BLM%20Application%2020210414%28PPOD-REVISED%29.pdf)
+  - [Gold Dust](https://www.blm.gov/sites/default/files/docs/2021-09/nv-Gold-Dust-Solar-POD-2021.07.28.pdf)
+  - [Smoky Valley](https://www.blm.gov/sites/default/files/docs/2021-09/nv-CG-Western-Renewables-III-LLC-POD-Solar%20Production.pdf)
+  - [Rhyolite Ridge 1](https://www.blm.gov/sites/default/files/docs/2021-09/nv-POD_Rhyolite%20Ridge%201_FINAL_20210611.pdf)
+  - [Rhyolite Ridge 2](https://www.blm.gov/sites/blm.gov/files/docs/2021-09/nv-POD_Rhyolite%20Ridge%202_FINAL_20210611.pdf)
+  - [Leeward Esmeralda](https://www.blm.gov/sites/blm.gov/files/docs/2021-09/NV%20Leeward-Esmeralda%20-%20POD%20-%20AUG%2025%202021.pdf)
+- **NV Energy WECC annual progress reports:** [2025](https://www.wecc.org/sites/default/files/documents/progress_report/2025/NVE%202025%20APR.pdf) and [2026](https://www.wecc.org/sites/default/files/documents/progress_report/2026/NVE%202026%20APR.pdf).
+- **Press:**
+  - [*Nevada Independent*, Oct 14, 2025](https://thenevadaindependent.com/article/feds-massive-nevada-solar-project-could-still-move-forward-with-different-approach)
+  - [RTO Insider, Oct 14, 2025](https://www.rtoinsider.com/117067-interior-curveball-esmeralda-solar-projects-denies-cancellation/)
+  - [NNBW, Apr 8, 2026](https://www.nnbw.com/news/2026/apr/08/nv-energys-greenlink-west-expected-to-come-online-in-mid-2027/)
+  - [Reuters via KELO, Oct 19, 2026](https://kelo.com/2026/10/19/trump-geothermal-lease-sale-collides-with-planned-nevada-solar-farms/)
+- **MLRS case actions:** `blm_case_cache` in the local database, fetched Nov 17, 2026.

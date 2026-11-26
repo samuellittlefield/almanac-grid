@@ -60,6 +60,19 @@ Draft tag. No figures changed; the ERCOT comparison and its caveat are untouched
   > the starting point: how the Southwest plans transmission and connects new power today,
   > before the bill."
 
+## Follow-up: featured-project leads (internal, partial)
+
+`docs/place-featured-leads.md`. **Esmeralda 7 is done; the Arizona denials are not researched yet**
+(the session hit its usage limit).
+- **Esmeralda 7:** all seven filings are identified in the snapshot. All were filed in 2021, all
+  are pending, and all have been past the §1402 measure's deadline since 2022.
+  - BLM's 2021 release and each applicant's 2021 plan tie them to Greenlink West's Esmeralda substation.
+  - BLM cancelled the joint EIS on Oct 9, 2025. Greenlink West is due mid-2027.
+- **Verdict:** usable as a neutral BLM-process case. No record shows that transmission held
+  them back, so the write-up makes no causal claim.
+- **Correction:** the earlier BLM-by-territory doc named the wrong four filings as part of
+  Esmeralda 7. That list is fixed.
+
 ## Ticket 4: the §225(g)(2) wording for you to judge
 
 Passed text (S.Amdt. 6883), identical in S. 5653:
