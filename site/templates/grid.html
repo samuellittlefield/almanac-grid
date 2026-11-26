@@ -119,7 +119,7 @@ svg.map { width: 100%; height: auto; display: block; }
     <ul>
       <li><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, <a href="{{ g.source.queue_url }}">Queued Up: 2026 Edition</a>, project-level data through the end of {{ g.queue_as_of[:4] }} (CC BY 4.0). Capacity sums each request's listed generation and storage; it excludes the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures. Each provider's total is rounded to 0.1 GW and the headline totals add those up, so they match the table; summed before rounding they are {{ g.active_gw_exact }} GW active and {{ g.ia_executed_gw_exact }} GW with an agreement.</li>
       <li><strong>Built:</strong> the completion rate is capacity-weighted: of the capacity requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, the share operational by the end of {{ g.queue_as_of[:4] }}. "Built through these queues" counts operational requests of any year.</li>
-      <li><strong>Territories:</strong> HIFLD Open, Control Areas (balancing authority areas), 2021 boundaries, <a href="{{ g.source.territories_url }}">archived on DataLumos</a> after HIFLD Open shut down in August 2025. Each queue entity is placed in its balancing authority. Salt River Project's three queue entities are combined, as are WAPA's two. Tri-State's 0.5 GW in New Mexico is shown with PNM; both are in WestConnect. {% for k, v in g.unplaced.items() %}{{ k }}'s {{ v }} GW has no territory on this map.{% endfor %}</li>
+      <li><strong>Territories:</strong> HIFLD Open, Electric Retail Service Territories, <a href="{{ g.source.territories_url }}">archived on DataLumos</a> after HIFLD Open shut down in August 2025. Each local utility's service area is colored by the balancing authority HIFLD lists for it (where it lists two, the first), so a co-op or tribal utility takes the color of the grid territory it operates in. The Navajo Tribal Utility Authority, for example, is listed in PacifiCorp's balancing authority, which is why much of northern Arizona shows as NorthernGrid. Areas with no listed utility are blank. Each queue entity is placed in its balancing authority. Salt River Project's three queue entities are combined, as are WAPA's two. Tri-State's 0.5 GW in New Mexico is shown with PNM; both are in WestConnect. {% for k, v in g.unplaced.items() %}{{ k }}'s {{ v }} GW has no territory on this map.{% endfor %}</li>
       <li><strong>Planning regions:</strong> WestConnect enrolled owners per its March 26, 2026 interregional meeting; NorthernGrid enrolled parties per state regulators' March 25, 2026 letter. WAPA Rocky Mountain joined SPP's RTO on April 1, 2026. <strong>Markets:</strong> EDAM launched May 1, 2026; Markets+ begins in 2027. Market dates are announced plans and can change.</li>
       <li><strong>Reproduce:</strong> <code>python -m analysis.place_transmission.build_grid</code> rebuilds the map data from the inputs above. Every number on this page is in <a href="figures.json">figures.json</a>; the map and table read <a href="data.json">data.json</a>.</li>
     </ul>
@@ -139,7 +139,7 @@ svg.map { width: 100%; height: auto; display: block; }
         { id: 'federal', label: 'No region: federal', color: 'url(#hatch)', sw: 'hatch' },
         { id: 'exempt', label: 'No region: state or city utility', color: 'var(--c-outside)' }
       ],
-      note: 'Circles show each provider’s active queue in AZ, NV, NM and UT, in gigawatts. Muted areas are outside this analysis. Boundaries are approximate 2021 balancing authority areas, not exact service territories.',
+      note: 'Circles show each provider’s active queue in AZ, NV, NM and UT, in gigawatts. Each shape is a local utility’s service area, colored by the grid territory it belongs to. Blank areas have no listed utility. Muted areas are outside this analysis.',
       tblH: 'Queue by planning region',
       tblSub: 'Active capacity located in AZ, NV, NM and UT, by the region that plans the provider’s transmission.'
     },
@@ -190,18 +190,18 @@ svg.map { width: 100%; height: auto; display: block; }
 
     const g = svg.append('g').attr('clip-path', 'url(#clip)').attr('id', 'mapg');
     g.append('rect').attr('class', 'bg').attr('width', W).attr('height', H).style('fill', 'var(--surface)');
-    g.append('g').attr('class', 'bas').selectAll('path').data(data.ba).join('path')
-      .attr('class', d => 'ba' + (d.properties.context || !d.properties.short ? ' context' : ''))
+    g.append('g').attr('class', 'bas').selectAll('path').data(data.areas).join('path')
+      .attr('class', d => { const p = prov(d); return 'ba' + (!p || p.context ? ' context' : ''); })
       .attr('d', path)
-      .on('pointermove', (e, d) => showTip(e, d.properties))
+      .on('pointermove', (e, d) => showTip(e, prov(d) || { name: 'Outside this analysis', plan: 'other', market: 'other' }, d.properties.util))
       .on('pointerleave', hideTip)
-      .on('click', (e, d) => d.properties.q && select(d.properties.id));
+      .on('click', (e, d) => { const p = prov(d); if (p && p.q) select(p.id); });
     g.append('g').attr('class', 'states').selectAll('path').data(data.states).join('path')
       .attr('class', d => d.properties.focus ? 'focus' : '').attr('d', path);
     g.append('g').selectAll('text').data(Object.entries(STLAB)).join('text').attr('class', 'stlab')
       .attr('x', d => proj(d[1])[0]).attr('y', d => proj(d[1])[1]).text(d => d[0]);
 
-    const withQ = data.ba.filter(d => d.properties.q && SPOT[d.properties.id]);
+    const withQ = Object.values(data.providers).filter(p => p.q && SPOT[p.id]).map(p => ({ properties: p }));
     const rmax = Math.max(17, Math.min(34, W * 0.045)), rmin = narrow ? 10 : 11;
     const r = d3.scaleSqrt().domain([0, 47]).range([0, rmax]);
     const rad = d => Math.max(rmin, r(d.properties.q.gw));
@@ -219,7 +219,9 @@ svg.map { width: 100%; height: auto; display: block; }
     svg.on('click', e => { if (e.target.classList.contains('bg')) { select(null); hideTip(); } });
   }
 
+  function prov(d) { return d.properties.ba ? data.providers[d.properties.ba] : null; }
   function colorFor(p) {
+    if (!p) return 'var(--c-context)';
     const v = VIEWS[view], c = v.cats.find(c => c.id === p[v.key]);
     if (p.context && !p.q) return c ? `color-mix(in srgb, ${c.color.startsWith('url') ? 'var(--c-outside)' : c.color} 35%, var(--c-context))` : 'var(--c-context)';
     return c ? c.color : 'var(--c-context)';
@@ -235,7 +237,7 @@ svg.map { width: 100%; height: auto; display: block; }
     document.getElementById('v-market').setAttribute('aria-pressed', view === 'market');
     document.getElementById('legend').innerHTML = v.cats.map(c =>
       `<li><span class="sw ${c.sw || ''}" style="${c.sw ? '' : 'background:' + c.color}"></span>${c.label}</li>`).join('');
-    svg.selectAll('.ba').style('fill', d => colorFor(d.properties));
+    svg.selectAll('.ba').style('fill', d => colorFor(prov(d)));
     renderTable();
     applySelection();
   }
@@ -243,7 +245,7 @@ svg.map { width: 100%; height: auto; display: block; }
   function renderTable() {
     const v = VIEWS[view];
     const rows = v.cats.map(c => {
-      const members = data.ba.filter(d => d.properties.q && d.properties[v.key] === c.id).map(d => d.properties).sort((a, b) => b.q.gw - a.q.gw);
+      const members = Object.values(data.providers).filter(p => p.q && p[v.key] === c.id).sort((a, b) => b.q.gw - a.q.gw);
       return { c, members, gw: members.reduce((s, p) => s + p.q.gw, 0) };
     }).filter(r => r.members.length);
     const un = Object.entries(data.unmapped);
@@ -269,16 +271,18 @@ svg.map { width: 100%; height: auto; display: block; }
   function selectCat(cat) { selCat = (selCat === cat) ? null : cat; selected = null; applySelection(); }
   function applySelection() {
     const v = VIEWS[view];
-    const on = p => (selected && p.id === selected) || (selCat && p[v.key] === selCat);
+    const on = p => !!p && ((selected && p.id === selected) || (selCat && p[v.key] === selCat));
     const any = selected || selCat;
     d3.select('#mapg').classed('dim', !!any);
-    svg.selectAll('.ba').classed('hl', d => !!any && on(d.properties));
+    svg.selectAll('.ba').classed('hl', d => !!any && on(prov(d)));
     svg.selectAll('.disc').classed('hl', d => !!any && on(d.properties)).classed('on', d => selected === d.properties.id);
     document.querySelectorAll('#tbl .row').forEach(tr => tr.classList.toggle('on', tr.dataset.cat === selCat));
   }
 
-  function tipHTML(p) {
+  const titleCase = t => t.replace(/\b([A-Z])([A-Z&'.]*)\b/g, (m, a, b) => a + b.toLowerCase());
+  function tipHTML(p, util) {
     let h = `<h3>${p.name}</h3>`;
+    if (util) h += `<div class="tnote" style="margin:0 0 4px">Local utility: ${titleCase(util)}</div>`;
     if (view === 'plan') h += `<div>Planning region: ${REGION_NAME[p.plan] || 'Outside this analysis'}</div>`;
     else h += `<div>${p.marketNote || 'Outside this analysis'}</div>`;
     if (p.q) {
@@ -292,12 +296,12 @@ svg.map { width: 100%; height: auto; display: block; }
     }
     return h;
   }
-  function showTip(e, p) {
+  function showTip(e, p, util) {
     const b = card.getBoundingClientRect();
-    showTipAt(p, null, e.clientX - b.left, e.clientY - b.top);
+    showTipAt(p, null, e.clientX - b.left, e.clientY - b.top, util);
   }
-  function showTipAt(p, pt, x, y) {
-    tip.innerHTML = tipHTML(p); tip.hidden = false;
+  function showTipAt(p, pt, x, y, util) {
+    tip.innerHTML = tipHTML(p, util); tip.hidden = false;
     const b = card.getBoundingClientRect(), s = document.getElementById('map').getBoundingClientRect();
     if (pt) { x = s.left - b.left + pt[0]; y = s.top - b.top + pt[1]; }
     const tw = tip.offsetWidth, th = tip.offsetHeight;

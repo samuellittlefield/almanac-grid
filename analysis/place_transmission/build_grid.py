@@ -5,8 +5,9 @@
 Steps, in order:
   1. check data/external/ inputs against INPUTS.sha256 (see INPUTS.md);
   2. queue entity totals for AZ, NV, NM and UT (entity_queue_totals.py);
-  3. simplify HIFLD balancing authority areas to the Southwest (simplify_ba.py);
-  4. join them with the provider table below into out/data.json (the map);
+  3. simplify HIFLD retail service territories to the Southwest (simplify_retail.py);
+  4. color each by the balancing authority HIFLD lists for it (CNTRL_AREA), joined to
+     the provider table below, into out/data.json (the map);
   5. compute the page's headline figures into out/figures.json.
 
 out/ is committed, so site/build.py never needs the 80 MB of inputs.
@@ -23,19 +24,19 @@ from pathlib import Path
 import pandas as pd
 
 from analysis.place_transmission.entity_queue_totals import STATES, entity_totals, load_queue
-from analysis.place_transmission.simplify_ba import simplify
+from analysis.place_transmission.simplify_retail import simplify
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 EXTERNAL = ROOT / "data" / "external"
 QUEUE = EXTERNAL / "lbnl_queued_up_2026" / "lbnl_ix_queue_data_file_thru2025.xlsx"
-CONTROL_AREAS = EXTERNAL / "hifld_control_areas_2025" / "control-areas-geojson.geojson"
+RETAIL = EXTERNAL / "hifld_retail_territories_2025" / "electric-retail-service-territories-geojson.geojson"
 STATE_OUTLINES = HERE / "sw_states.geojson"  # us-atlas 3.0.1 states-10m (Census), 13 states around the Southwest
 OUT = HERE / "out"
 
 COMPLETION_COHORT = (2000, 2020)  # LBNL's completion-rate cohort: requests submitted 2000-2020
 
-# Providers by HIFLD balancing authority ID. Planning regions: WestConnect enrolled owners
+# Providers by HIFLD balancing authority ID (the provider a territory's CNTRL_AREA code maps to). Planning regions: WestConnect enrolled owners
 # per its March 26, 2026 interregional meeting; NorthernGrid enrolled parties per state
 # regulators' March 25, 2026 letter; WAPA Rocky Mountain joined SPP's RTO April 1, 2026.
 # Markets: EDAM launched May 1, 2026; Markets+ begins in 2027 (announced plans).
@@ -54,7 +55,7 @@ PROVIDERS = {
     "5701":  dict(short="EPE", name="El Paso Electric", plan="westconnect", market="none", marketNote="No day-ahead market commitment found", baaja="region", entities=["EPE"]),
     "15466": dict(short="PSCo", name="Public Service Co. of Colorado (Xcel)", plan="westconnect", market="none", marketNote="Not analyzed", baaja="region", entities=None, context=True),
     "13407": dict(short="NV Energy", name="NV Energy", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), joining 2028", baaja="region", entities=["NVE"]),
-    "14379": dict(short="PacifiCorp East", name="PacifiCorp (Rocky Mountain Power)", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=["PacifiCorp"]),
+    "14379": dict(short="PacifiCorp", name="PacifiCorp", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=["PacifiCorp"]),
     "14378": dict(short="PacifiCorp West", name="PacifiCorp (Pacific Power)", plan="northerngrid", market="edam", marketNote="EDAM (CAISO), live since May 1, 2026", baaja="region", entities=None, context=True),
     "9191":  dict(short="Idaho Power", name="Idaho Power", plan="northerngrid", market="none", marketNote="Evaluating EDAM", baaja="region", entities=["IP"], context=True),
     "2775":  dict(short="CAISO", name="California ISO", plan="operator", market="edam", marketNote="Runs EDAM", baaja="region", entities=["CAISO"]),
@@ -66,6 +67,12 @@ PROVIDERS = {
     "9216":  dict(short="IID", name="Imperial Irrigation District", plan="exempt", market="edam", marketNote="EDAM (CAISO), joining 2028", baaja="exempt", entities=None, context=True),
 }
 UNMAPPED = {"Navajo-Crystal": "N-C"}  # queue entities with no territory on the map
+# HIFLD CNTRL_AREA code -> provider. A multi-value code ("WALC, WACM") takes its first value
+# (simplify_retail.py). PACE and PACW are both PacifiCorp. Codes not listed (BPAT, ERCO, BANC,
+# TIDC, MISO, NOT AVAILABLE) draw as context.
+CODE = {"AZPS": 803, "SRP": 16572, "TEPC": 24211, "WALC": 25471, "PNM": 15473, "EPE": 5701, "NEVP": 13407,
+        "PACE": 14379, "PACW": 14379, "LDWP": 11208, "CISO": 2775, "SWPP": 59504, "WACM": 28503, "PSCO": 15466,
+        "IPCO": 9191, "IID": 9216}
 REGION_LABELS = {
     "westconnect": "WestConnect", "northerngrid": "NorthernGrid", "operator": "CAISO and SPP (grid operators)",
     "federal": "No region: federal", "exempt": "No region: state or city utility",
@@ -130,28 +137,27 @@ def combine(ent: dict, keys: list[str]) -> dict:
 
 # ---------------------------------------------------------------- map data
 
-def map_data(ent: dict, areas: dict) -> dict:
+def map_data(ent: dict, territories: dict) -> dict:
+    """{states, areas, providers, unmapped}: each area is one utility's service territory."""
     states = json.loads(STATE_OUTLINES.read_text())["features"]
-    ba = []
-    for f in areas["features"]:
-        src = f["properties"]
-        pid = src["ba_id"]
+    areas = []
+    for f in territories["features"]:
+        p = f["properties"]
         coords = [[rewind(r, i == 0) for i, r in enumerate(poly)] for poly in f["geometry"]["coordinates"]]
-        if pid in PROVIDERS:
-            p = {k: v for k, v in PROVIDERS[pid].items() if k not in ("entities", "context", "note")}
-            props = {"id": pid, "src": src["name"], **p}
-            entities = PROVIDERS[pid]["entities"]
-            props["q"] = combine(ent, entities) if entities else None
-            for k in ("context", "note"):
-                if k in PROVIDERS[pid]:
-                    props[k] = PROVIDERS[pid][k]
-        else:
-            props = {"id": pid, "src": src["name"], "short": None, "name": src["name"], "plan": "other",
-                     "market": "other", "baaja": "other", "q": None, "context": True}
-        ba.append({"type": "Feature", "properties": props, "geometry": {"type": "MultiPolygon", "coordinates": coords}})
-    ba.sort(key=lambda f: -sum(abs(planar_area(poly[0])) for poly in f["geometry"]["coordinates"]))
+        areas.append({"type": "Feature", "properties": {"ba": CODE.get(p["ca"]), "ca": p["ca"], "util": p["name"], "utype": p["type"]},
+                      "geometry": {"type": "MultiPolygon", "coordinates": coords}})
+    areas.sort(key=lambda f: -sum(abs(planar_area(poly[0])) for poly in f["geometry"]["coordinates"]))
+    providers = {}
+    for pid in sorted(PROVIDERS, key=int):  # JavaScript orders integer keys numerically
+        meta = PROVIDERS[pid]
+        prov = {"id": int(pid), **{k: v for k, v in meta.items() if k not in ("entities", "context", "note")}}
+        prov["q"] = combine(ent, meta["entities"]) if meta["entities"] else None
+        for k in ("context", "note"):
+            if k in meta:
+                prov[k] = meta[k]
+        providers[pid] = prov
     unmapped = {label: ent[key]["gw"] for label, key in UNMAPPED.items()}
-    return jsnum({"states": states, "ba": ba, "unmapped": unmapped})
+    return jsnum({"states": states, "areas": areas, "providers": providers, "unmapped": unmapped})
 
 
 # ---------------------------------------------------------------- figures
@@ -171,7 +177,7 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
     sw = df.state.isin(STATES)
     active = df[(df.q_status == "active") & sw]
     total = lambda q: round1(sum(v[q] for v in ent.values()))  # noqa: E731
-    with_q = [f["properties"] for f in data["ba"] if f["properties"]["q"]]
+    with_q = [p for p in data["providers"].values() if p["q"]]
     regions = []
     for key, label in REGION_LABELS.items():
         members = sorted((p for p in with_q if p["plan"] == key), key=lambda p: -p["q"]["gw"])
@@ -186,8 +192,8 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
         "source": {
             "queue": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, project-level data through 2025 (CC BY 4.0)",
             "queue_url": "https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics",
-            "territories": "HIFLD Open, Control Areas (2021 boundaries), archived on DataLumos",
-            "territories_url": "https://www.datalumos.org/datalumos/project/239072",
+            "territories": "HIFLD Open, Electric Retail Service Territories, archived on DataLumos",
+            "territories_url": "https://www.datalumos.org/datalumos/project/239091",
             "input_sha256": sums,
         },
         "queue_as_of": "2025-12-31",
@@ -224,7 +230,7 @@ def main() -> None:
     sums = verify_inputs()
     df = load_queue(QUEUE)
     ent = entity_totals(df)
-    data = map_data(ent, simplify(CONTROL_AREAS))
+    data = map_data(ent, simplify(RETAIL)[0])
     fig = figures(df, ent, data, sums)
     if abs(fig["map_total_gw"] - fig["active_gw"]) > 0.05:
         sys.exit(f"map total {fig['map_total_gw']} GW does not match the active queue {fig['active_gw']} GW")

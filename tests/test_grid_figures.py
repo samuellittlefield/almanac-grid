@@ -47,7 +47,7 @@ def test_completion_rate(fig):
 
 def test_map_data_matches_figures(data, fig):
     """The map and table (computed in the browser from data.json) show the same totals."""
-    q = [f["properties"]["q"] for f in data["ba"] if f["properties"]["q"]]
+    q = [p["q"] for p in data["providers"].values() if p["q"]]
     assert round(sum(x["gw"] for x in q) + sum(data["unmapped"].values()), 1) == fig["active_gw"]
     assert round(sum(x["ia"] for x in q), 1) == fig["ia_executed_gw"]
     assert sum(x["n"] for x in q) + 7 == fig["active_requests"]  # Navajo-Crystal's 7 requests are unplaced
@@ -63,3 +63,14 @@ def test_rebuild_matches_committed_outputs(tmp_path, monkeypatch):
     bg.main()
     for name in ("data.json", "figures.json"):
         assert (tmp_path / name).read_bytes() == (OUT / name).read_bytes(), name
+
+
+def test_map_areas_are_service_territories(data):
+    """Utility service areas, each tied to a provider by its HIFLD balancing authority code."""
+    areas = data["areas"]
+    assert all(a["properties"]["util"] for a in areas)
+    by_code = {a["properties"]["ca"]: a["properties"]["ba"] for a in areas}
+    assert by_code["PACE"] == by_code["PACW"] == 14379
+    assert by_code.get("BPAT") is None and by_code.get("ERCO") is None
+    ntua = [a["properties"] for a in areas if "NAVAJO TRIBAL" in a["properties"]["util"]]
+    assert ntua and all(p["ca"] == "PACE" for p in ntua)
