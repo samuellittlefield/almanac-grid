@@ -291,6 +291,17 @@ GRID_BILL = {
     "s225_a_3_changed": "S.Amdt. 6883 adds cooperatives with Rural Electrification Act financing (any size) and agencies, "
                         "instrumentalities and wholly owned corporations of exempt entities",
     "exempt_mwh_threshold": 4000000,
+    "s225_g_2": "an exempt transmitting utility that owns, controls or operates facilities described in (g)(1) must provide "
+                "transmission service over them under FPA §211A; identical in both texts. (g)(1) differs: introduced, facilities "
+                "'constructed or modified as a result of this section'; passed, facilities 'selected in a regional or joint "
+                "interregional transmission plan for the purposes of cost allocation'",
+    "tri_state_rea_financing": {
+        "finding": "not confirmed: no Rural Utilities Service loans listed; signed USDA New ERA award commitment letters, "
+                   "disbursement not assured",
+        "source": "https://www.sec.gov/Archives/edgar/data/1637880/000163788026000052/tris-20260930.htm",
+        "filing": "Form 10-Q for the quarter ended 2026-09-30, filed 2026-11-06",
+        "classification": "not exempt (s225 = region); planned by SPP either way",
+    },
 }
 OUTSIDE = {
     "ifp": {
