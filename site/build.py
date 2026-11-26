@@ -8,8 +8,9 @@ Three pages share one layout (site/templates/base.html):
 
 The solar page reads snapshots/<date>/ (see "Public page" in README.md): every
 file is checked against SHA256SUMS, then the figures are computed from
-s1402_blm.json and the project / agency_action CSVs. Each page writes a
-figures.json beside it with every number it shows.
+s1402_blm.json and the project / agency_action CSVs. Every number a page shows
+is in a figures.json: beside solar/ and grid/, in overview/ for the front door.
+The root figures.json is the solar figures again, byte for byte as before v2.
 
 Run:
     python site/build.py                        # newest snapshot
@@ -439,6 +440,11 @@ def main(argv: list[str] | None = None) -> None:
     as_of = date.fromisoformat(fig["as_of"])
     common = {"linkedin": args.linkedin, "site_url": args.site_url, "nav": NAV}
 
+    def write_json(path: Path, figures: dict) -> None:
+        # UTF-8, not \u escapes: the file is deployed as-is, and escapes don't survive every upload path.
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(figures, separators=(",", ":"), default=str, ensure_ascii=False), encoding="utf-8")
+
     def write_page(page: str, template: str, figures: dict | None, **ctx) -> Path:
         path = dict((k, p) for k, _, p in NAV)[page]
         out = args.out / path
@@ -447,8 +453,7 @@ def main(argv: list[str] | None = None) -> None:
         html = env.get_template(template).render(page=page, path=path, root=root, **common, **ctx)
         (out / "index.html").write_text(html, encoding="utf-8")
         if figures is not None:
-            # UTF-8, not \u escapes: the file is deployed as-is, and escapes don't survive every upload path.
-            (out / "figures.json").write_text(json.dumps(figures, separators=(",", ":"), default=str, ensure_ascii=False), encoding="utf-8")
+            write_json(out / "figures.json", figures)
         return out / "index.html"
 
     if args.out.resolve() == (SITE / "dist").resolve() and args.out.exists():
@@ -471,7 +476,10 @@ def main(argv: list[str] | None = None) -> None:
     write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     over = overview_figures(grid)
-    write_page("overview", "index.html", over, o=over, bill=BILL, ext=OUTSIDE)
+    # The front door's figures live in overview/, so /figures.json can stay the solar figures it always was.
+    write_page("overview", "index.html", None, o=over, bill=BILL, ext=OUTSIDE)
+    write_json(args.out / "overview" / "figures.json", over)
+    write_json(args.out / "figures.json", fig)  # byte-identical to the pre-v2 deployed /figures.json
     print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:

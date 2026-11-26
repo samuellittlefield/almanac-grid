@@ -82,7 +82,7 @@
       <li>Bill text: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and <a href="{{ bill.amendment_text_url }}">{{ bill.senate_amendment }} as passed by the Senate</a>; status from <a href="{{ bill.status_url }}">congress.gov</a>.</li>
       <li>{{ ext.ifp.publisher }}, <a href="{{ ext.ifp.url }}">“{{ ext.ifp.title }}”</a>, {{ ext.ifp.date|isodate }}.</li>
       <li>{{ cgep.publisher }}, <a href="{{ cgep.url }}">“{{ cgep.title }}”</a>, {{ cgep.date|isodate }}.</li>
-      <li>Every number on this page is in <a href="figures.json">figures.json</a>, with its source.</li>
+      <li>Every number on this page is in <a href="overview/figures.json">overview/figures.json</a>, with its source.</li>
     </ul>
   </section>
 {% endblock %}

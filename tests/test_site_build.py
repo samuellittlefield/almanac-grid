@@ -25,12 +25,14 @@ def dist(tmp_path_factory):
 
 
 def test_builds_every_page(dist):
-    for page in ("index.html", "grid/index.html", "grid/data.json", "grid/figures.json", "solar/index.html"):
+    for page in ("index.html", "overview/figures.json", "grid/index.html", "grid/data.json", "grid/figures.json", "solar/index.html"):
         assert (dist / page).is_file(), page
 
 
 def test_solar_figures_are_byte_identical(dist):
-    assert hashlib.sha256((dist / "solar" / "figures.json").read_bytes()).hexdigest() == SOLAR_FIGURES_SHA256
+    # /figures.json keeps its pre-v2 URL and bytes; the solar page also links its own copy.
+    for path in ("figures.json", "solar/figures.json"):
+        assert hashlib.sha256((dist / path).read_bytes()).hexdigest() == SOLAR_FIGURES_SHA256, path
 
 
 def test_solar_anchors_survive(dist):
@@ -67,8 +69,8 @@ def test_front_door_numbers_are_in_its_figures_json(dist):
     main = html[html.index("<main"):html.index("</main>")]
     text = re.sub(r"<[^>]+>", " ", main)
     text = re.sub(r"\bhref=\S+", " ", text)
-    known = _numbers_in(json.loads((dist / "figures.json").read_text()))
+    known = _numbers_in(json.loads((dist / "overview" / "figures.json").read_text()))
     known |= {"1402"}  # the section name in the moved-page note, not a figure
     on_page = set(re.findall(r"\d[\d,]*(?:\.\d+)?", text))
     missing = sorted(n for n in on_page if n.replace(",", "") not in known and n not in known)
-    assert not missing, f"numbers on the front door not in figures.json: {missing}"
+    assert not missing, f"numbers on the front door not in overview/figures.json: {missing}"

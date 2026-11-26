@@ -19,10 +19,11 @@ Then open http://localhost:8765. Tests: `.venv/bin/python -m pytest -q` (178 pas
 | 0. Queue input | **Done, not blocked.** Copied the real 15.6 MB workbook from Downloads over the HTML error page. `data/` stays out of git, so `analysis/place_transmission/INPUTS.sha256` + `INPUTS.md` record the inputs, and the grid build stops on a checksum mismatch. |
 | 1. Multi-page build | `site/build.py` renders `site/templates/{index,grid,solar}.html`, all extending `base.html` (header + nav, shared `site.css` inlined, footer with a sources link). The BLM page moved to `/solar/` unchanged. Its `figures.json` is byte-identical to the deployed file (sha256 `1f7f4d82…`, checked by a test). All 5 anchors work, and `/#s1402`-style old links forward to `/solar/#…`. |
 | 2. Grid page | `python -m analysis.place_transmission.build_grid`: checksums → entity totals → simplified balancing authority areas → `out/data.json` + `out/figures.json` (committed, with `SHA256SUMS` that `site/build.py` checks). **Its `data.json` is byte-identical to the draft's.** D3 is pinned at 7.8.5 (cdnjs), the category colors are unchanged, and type and base colors follow the site. `tests/test_grid_figures.py` asserts every headline figure in the epic. |
-| 3. Front door | Headline 221 GW, then the funnel (221 → 43 GW → built 9.7% SW / 12.8% US / 24.3% ERCOT, with the ERCOT caveat), 3 BAAJA bullets with citations, bill status, and 2 cards. Every number is in `/figures.json` with its source, and a test fails if a number on the page isn't. |
+| 3. Front door | Headline 221 GW, then the funnel (221 → 43 GW → built 9.7% SW / 12.8% US / 24.3% ERCOT, with the ERCOT caveat), 3 BAAJA bullets with citations, bill status, and 2 cards. Every number is in `/overview/figures.json` with its source, and a test fails if a number on the page isn't. |
 | 4. Solar framing | One draft paragraph at the top linking to The grid. Everything below it is identical to the deployed page. |
 | 5. §225 check | The Senate-passed text **is posted**. §225(b)(2) is unchanged. §225(a)(3) is **wider** (see below). I updated the grid page's citation and the provider notes in `build_grid.py`. No classification changed. |
-| Follow-up: §1402 caveat | At your OK, the solar page now cites the Senate-passed §1402 lookback ("the 10 most recent calendar years", S.Amdt. 6883) and no longer says "reportedly … not yet verified". I changed the paragraph, the chart legend and the method note. Figures unchanged (byte-identical). |
+| Follow-up: §1402 caveat | The solar page now says the introduced text's lookback is 5 years and the Senate-passed text (S.Amdt. 6883 to H.R. 2347) uses "the 10 most recent calendar years". The "reportedly … not yet verified" wording is gone from the paragraph, chart legend and method note. Both baselines are still shown, and the "not law" caveat stays. No figures changed. |
+| Follow-up: `/figures.json` | Restored: `/figures.json` is the solar figures again, byte-identical to the deployed file. The solar page still links its own copy at `/solar/figures.json` (same bytes). The front door's figures moved to `/overview/figures.json`; its link and the tests are updated. |
 | 6. QA | All 3 pages checked at 1200 and 400 px, light and dark: no horizontal overflow, no console errors. Map tooltip, toggle and table selection work. 37 internal links and anchors resolve. |
 
 ## §225: introduced (S. 5653) vs Senate-passed (S.Amdt. 6883), compared Nov 26, 2026
@@ -34,7 +35,7 @@ Then open http://localhost:8765. Tests: `.venv/bin/python -m pytest -q` (178 pas
 
 ## Judgment calls
 
-1. **Per-page `figures.json`.** `/solar/figures.json` holds the old figures, and `/figures.json` is now the front door's. Anyone fetching the old root URL gets different content.
+1. **`figures.json` locations.** `/figures.json` keeps its old URL and bytes (the solar figures). Each page also has its own: `/solar/` and `/grid/` beside the page, and `/overview/figures.json` for the front door. `/overview/` holds only that file, with no page.
 2. **Headline totals add up the per-provider values, each rounded to 0.1 GW (221.2 GW, 43.2 GW).** That matches the table and the epic. Summed before rounding they are 221.3 and 43.1; both are in `grid/figures.json` and the method note.
 3. **I corrected the draft grid lede to match the data:**
    - "731 projects" became "731 requests" (LBNL rows are requests).

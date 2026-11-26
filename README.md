@@ -354,8 +354,9 @@ they never contact FERC, BLM or Postgres.
 
 `site/build.py` builds the static site in `site/dist` from frozen inputs, never
 from the live database: a front door (`index.html`), the grid page (`grid/`) and
-the BLM solar page (`solar/`). Each page has a `figures.json` beside it with
-every number it shows. The solar page is computed from a snapshot. Snapshots live in `snapshots/<date>/` and stay out of git:
+the BLM solar page (`solar/`). Each page's numbers are in a `figures.json`:
+`solar/` and `grid/` beside the page, the front door's in `overview/`. The root
+`figures.json` stays the solar figures, as it was before the site had pages. The solar page is computed from a snapshot. Snapshots live in `snapshots/<date>/` and stay out of git:
 
 ```bash
 S=snapshots/$(date +%F); mkdir -p $S
