@@ -134,8 +134,11 @@ def test_path_to_power_graphic(dist):
     for layout in ("ptpw", "ptpn"):
         assert f'id="{layout}-t"' in fig and f'id="{layout}-d"' in fig
     assert fig.count('href="solar/"') == 2 and fig.count('href="grid/"') == 2
-    for tag in ("BAAJA §1402", "BAAJA §225", "Almanac measures", "Almanac maps"):
-        assert tag in fig, tag
+    # pills, in both layouts: Almanac measures gates 1 and 2 and maps gate 3; the bill touches gates 1, 2 and 3
+    for tag, n in (("BAAJA §1402", 2), ("BAAJA §2106, 2110, 2111", 2), ("BAAJA §225", 2), ("Almanac measures", 4), ("Almanac maps", 2)):
+        assert fig.count(f">{tag}</text>") == n, tag
+    assert "ptp-funnel" not in html  # the strip beside the graphic was removed; the funnel chart stays
+    assert 'class="funnel"' in html
     gates = json.loads((dist / "overview" / "figures.json").read_text())["path_to_power"]
     assert [g["n"] for g in gates] == [1, 2, 3, 4]
 
@@ -151,3 +154,18 @@ def test_pages_say_which_gate_they_cover(dist):
         assert 'href="../#path"' in aside
     grid = (dist / "grid" / "index.html").read_text()
     assert 'href="../solar/#esmeralda7"' in grid
+
+
+def test_gate_2_bill_sections(dist):
+    # §2106, §2110 and §2111 survive in the Senate-passed text; both pages cite it, and the funnel notes the penalties.
+    b2 = json.loads((dist / "overview" / "figures.json").read_text())["bill_gate_2"]
+    assert [x["section"] for x in b2["sections"]] == [2106, 2110, 2111]
+    front = (dist / "index.html").read_text()
+    bill = front[front.index('id="baaja"'):front.index('id="start"')]
+    assert "Gate 2, grid connection." in bill and "§2106" in bill and "§2110" in bill and "§2111" in bill
+    funnel = front[front.index('id="funnel"'):front.index('id="baaja"')]
+    assert "withdrawal penalties" in funnel and "no forecast" in funnel
+    grid = (dist / "grid" / "index.html").read_text()
+    section = grid[grid.index('id="baaja-gate2"'):grid.index('id="baaja-gate3"')]
+    assert b2["passed_text_url"] in section and b2["introduced_text_url"] in section
+    assert "sufficient to deter speculative projects" in section

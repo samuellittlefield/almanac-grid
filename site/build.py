@@ -374,6 +374,48 @@ BILL = {
     "amendment_text_url": "https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text",
     "introduced_text_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/text",
 }
+# Gate 2 (grid connection): the interconnection sections, compared between S. 5653 as introduced and the text
+# the Senate passed. congress.gov's S.Amdt. 6883 text page shows only SA 6884, so the passed text was read in the
+# engrossed Senate amendment to H.R. 2347 (EAS, Nov 19, 2026) on govinfo. Checked 2026-11-27. All three survive.
+BILL_GATE_2 = {
+    "checked": "2026-11-27",
+    "passed_text": "H.R. 2347, Engrossed Amendment Senate (EAS), November 19, 2026",
+    "passed_text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/html/BILLS-119hr2347eas.htm",
+    "introduced_text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm",
+    "sections": [
+        {"section": 2106, "title": "Consolidated planning process", "fpa_section_passed": 228, "fpa_section_introduced": 318,
+         "applies_to_passed": "each Transmission Organization (FPA §3(29): RTOs, ISOs and other FERC-approved transmission organizations)",
+         "applies_to_introduced": "each transmission planning region (as defined in §225(a))",
+         "rule_due_months": 18, "filing_due_years": 2, "cycle_years": 2,
+         "provisions": ["planned interconnection locations for generation and storage, each with an upfront, fixed, "
+                        "subregional, per-megawatt fee",
+                        "a study process with a single decision point",
+                        "meaningful and nonrefundable financial security",
+                        "withdrawal penalties, after total interconnection costs are given to the customer, "
+                        "sufficient to deter speculative projects"],
+         "quote": "withdrawal penalties after the determination of total costs of interconnection and any limitations "
+                  "from contingencies are provided to the customer that are sufficient to deter speculative projects",
+         "savings": "FERC may find current processes, or comparable ones, compliant (§228(d))",
+         "changed": "introduced applied to planning regions as new FPA §318; passed applies to Transmission Organizations as "
+                    "new FPA §228, adds storage and transmission-service requests, fee is subregional (was zonal cost), "
+                    "penalties apply after total costs are provided, adds a savings provision"},
+        {"section": 2110, "title": "Expediting generator interconnection queues", "rulemaking_due_years": 1, "repeat_years": 4,
+         "applies_to_passed": "public utility transmission providers, via FERC's pro forma Large Generator Interconnection Procedures",
+         "provisions": ["share and use computing technologies, including artificial intelligence, machine learning and "
+                        "automation, to expedite interconnection study results"],
+         "changed": "repeat rulemaking: introduced 'reopen', passed 'initiate and finalize', at least every 4 years"},
+        {"section": 2111, "title": "Grid data access", "fpa_section_passed": 233, "fpa_section_introduced": 232,
+         "data_request_days": 15, "rule_due_years": 1,
+         "applies_to_passed": "transmission providers (public utilities, RTOs, ISOs, others with an open access tariff, or "
+                              "an entity legally responsible for a covered study), excluding exempt transmitting utilities "
+                              "that do not opt in",
+         "provisions": ["keep the grid data needed for interconnection studies",
+                        "may request it from any owner, user or operator of the bulk-power system, who must provide it "
+                        "within 15 days"],
+         "changed": "new FPA §233 (was §232); covered studies also include planning studies under §§224-229 and 232; "
+                    "penalties under §316A"},
+    ],
+}
 GRID_BILL = {
     "section": "§2103: new Federal Power Act §225 (planning), in S. 5653 as introduced and in S.Amdt. 6883 as passed by the Senate",
     "checked": "2026-11-26",
@@ -530,7 +572,7 @@ PATH_GATES = [
     {"n": 1, "name": "Land permit", "measured": "measures", "bill": "BAAJA §1402", "href": "solar/", "page": "Solar",
      "wide": "Permission to use the site. BLM decides on federal land.",
      "sub": ["Permission to use the site.", "BLM decides on federal land."]},
-    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "", "href": "grid/", "page": "The grid",
+    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "BAAJA §2106, 2110, 2111", "href": "grid/", "page": "The grid",
      "wide": "The utility or grid operator studies it and signs an agreement.",
      "sub": ["The utility or grid operator studies", "the project and signs an agreement."]},
     {"n": 3, "name": "New lines", "measured": "maps", "bill": "BAAJA §225", "href": "grid/#mapcard", "page": "The grid",
@@ -654,12 +696,13 @@ def main(argv: list[str] | None = None) -> None:
     )
     verify(GRID_OUT)
     grid = json.loads((GRID_OUT / "figures.json").read_text())
-    grid_page = grid | {"bill": GRID_BILL}
-    write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL)
+    grid_page = grid | {"bill": GRID_BILL, "bill_gate_2": BILL_GATE_2}
+    write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL, b2=BILL_GATE_2)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
     # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
     over = overview_figures(grid) | {
+        "bill_gate_2": BILL_GATE_2,
         # Plain-language restatements of figures above: 8.3% built is about 1 in 12.
         "plain": {"built_one_in": round(100 / grid["completion"]["southwest"]["pct"]),
                   "built_one_in_from": "completion_pct.southwest"},
@@ -667,7 +710,7 @@ def main(argv: list[str] | None = None) -> None:
         "glossary": glossary,
     }
     # The front door's figures live in overview/, so /figures.json can stay the solar figures it always was.
-    write_page("overview", "index.html", None, o=over, bill=BILL, ext=OUTSIDE)
+    write_page("overview", "index.html", None, o=over, bill=BILL, b2=BILL_GATE_2, ext=OUTSIDE)
     write_json(args.out / "overview" / "figures.json", over)
     write_json(args.out / "figures.json", fig)  # byte-identical to the pre-v2 deployed /figures.json
     print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")

@@ -149,6 +149,3 @@ a.term[aria-expanded="true"] { background: var(--callout); border-radius: 3px; }
 .ptp-mini .mgate text { font-size: 12px; font-weight: 500; fill: var(--ink-2); white-space: pre; }
 .ptp-mini .mgate.here rect { fill: var(--s1); stroke: var(--s1); }
 .ptp-mini .mgate.here text { fill: var(--page); font-weight: 650; }
-.ptp-funnel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--grid); font-size: 15px; }
-.ptp-funnel b { font-size: 20px; font-variant-numeric: tabular-nums; }
-.ptp-funnel .arrow { color: var(--muted); }

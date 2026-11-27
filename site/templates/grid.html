@@ -65,6 +65,7 @@ svg.map { width: 100%; height: auto; display: block; }
 .bill { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; }
 .bill ul { padding-left: 18px; }
 .bill li { margin-bottom: 6px; }
+.bill h3 { margin: 20px 0 6px; }
 @media (prefers-reduced-motion: reduce) { .ba { transition: none; } }
 {% endblock %}
 {% block main %}
@@ -108,9 +109,20 @@ svg.map { width: 100%; height: auto; display: block; }
   <div class="tablewrap"><table id="tbl"></table></div>
   <p class="small" style="margin-top:12px"><span class="draft inline">Draft</span>Where gates 1 and 3 meet: the <a href="{{ root }}solar/#esmeralda7">Esmeralda 7</a>, seven solar projects in Nevada waiting on BLM permits, planned around a new line, Greenlink West.</p>
 
-  <h2 id="baaja">What BAAJA would change at gate 3</h2>
+  <h2 id="baaja">What BAAJA would change at gates 2 and 3</h2>
   <div class="bill">
-    <p>BAAJA (the Bipartisan American Affordability and Jobs Act) would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines. It passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</p>
+    <p>BAAJA (the Bipartisan American Affordability and Jobs Act) passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</p>
+    {% set s2106, s2110, s2111 = b2.sections %}
+    <h3 id="baaja-gate2"><span class="draft inline">Draft</span>Gate 2: how grid-connection requests are studied</h3>
+    <ul>
+      <li><strong>§{{ s2106.section }}, one planning process.</strong> Within {{ s2106.rule_due_months }} months, FERC would require each grid operator to file a single process for grid connections and regional planning. (The bill says “Transmission Organization”: an RTO, ISO or other organization FERC approves to run transmission.) The process would publish planned connection points for generation and storage, each with “an upfront, fixed, subregional, per-megawatt fee.” It would study requests with “a single decision point,” “meaningful and nonrefundable financial security,” and withdrawal penalties “sufficient to deter speculative projects.”</li>
+      <li><strong>Who it reaches here:</strong> on this map, CAISO and SPP. Utilities that study their own requests, such as APS, PNM and NV Energy, are not grid operators, so §{{ s2106.section }} would not reach them directly. FERC could also find that a current process already complies.</li>
+      <li><strong>§{{ s2110.section }}, faster studies.</strong> Within {{ s2110.rulemaking_due_years }} year, FERC would start a rulemaking to make utilities under its rules share and, where appropriate, use computing tools, including artificial intelligence, to speed up interconnection studies. It would repeat that at least every {{ s2110.repeat_years }} years.</li>
+      <li><strong>§{{ s2111.section }}, grid data.</strong> Utilities and grid operators that study requests would have to keep the grid data those studies need. They could ask any owner, user or operator of the high-voltage grid for data, who would have {{ s2111.data_request_days }} days to provide it. Like §225, it leaves out exempt utilities, such as SRP and LADWP, unless they opt in.</li>
+    </ul>
+    <p class="small">Bill text: §§{{ s2106.section }}, {{ s2110.section }} and {{ s2111.section }} in <a href="{{ b2.introduced_text_url }}">S. 5653 as introduced</a> and in the Senate-passed text, read in the <a href="{{ b2.passed_text_url }}">engrossed Senate amendment to H.R. 2347</a> (compared {{ b2.checked|isodate }}). All three are in both. The passed text changed §{{ s2106.section }}: it applies to Transmission Organizations (FPA §3(29)) instead of planning regions, becomes new FPA §{{ s2106.fpa_section_passed }} (§{{ s2106.fpa_section_introduced }} as introduced), adds storage and transmission-service requests, and applies withdrawal penalties only after a customer is given its total interconnection costs. §{{ s2111.section }} becomes new FPA §{{ s2111.fpa_section_passed }}.</p>
+    <h3 id="baaja-gate3">Gate 3: who plans new lines</h3>
+    <p>BAAJA would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines.</p>
     <ul>
       <li><strong>In a region today ({{ g.in_a_region_gw }} GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
       <li><strong>Federal ({{ g.regions[3].gw }} GW):</strong> FERC's planning authority would reach federal utilities like WAPA, which sit outside any region today.</li>

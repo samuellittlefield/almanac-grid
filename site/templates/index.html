@@ -43,7 +43,6 @@
   <figure id="path" class="pathfig">
     <figcaption><div class="t">The path to power</div><div class="d">What a {{ term('proposed_project', 'proposed power plant') }} has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
     {{ path_full(root) }}
-    <p class="ptp-funnel" aria-label="How far today's requests get"><span><b>{{ o.active_gw.value|round|int }} GW</b> requested</span><span class="arrow" aria-hidden="true">→</span><span><b>{{ o.ia_executed_gw.value|round|int }} GW</b> with a signed agreement</span><span class="arrow" aria-hidden="true">→</span><span>about <b>{{ c.southwest.value|round|int }}%</b> of {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }} requests built</span></p>
   </figure>
 
   <h2 id="funnel">Gate 2 today: how far proposed plants get</h2>
@@ -61,16 +60,18 @@
       <div class="step"><div class="lab"><b>{{ c.ercot.value|pct(1) }}</b> ERCOT (most of Texas)</div><div class="track"><div class="fill alt" style="width:{{ c.ercot.value }}%"></div></div></div>
     </div>
     <p class="fnote">ERCOT also connects projects through a different, faster process than the rest of the country, so the gap between it and the Southwest does not show what causes the difference. Shares are by capacity, not by number of requests.</p>
+    <p class="fnote"><span class="draft inline">Draft</span>BAAJA §{{ b2.sections[0].section }} would add withdrawal penalties meant to deter speculative requests. This chart does not show which requests are speculative, and Almanac Grid makes no forecast of what the penalties would change.</p>
   </figure>
 
   <h2 id="baaja">What BAAJA would change, gate by gate</h2>
-  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, would change two of the gates:</p>
+  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, would change three of the gates:</p>
   <ul class="bill-list">
     <li><span class="gate">Gate 1, land permit.</span> {{ term('s1402', '§1402') }} would set deadlines for federal permit decisions, such as {{ term('blm', 'BLM') }}'s, and let developers sue over a pattern of missed deadlines. The <a href="solar/#s1402">Solar</a> page applies its test to BLM's past solar decisions.</li>
-    <li><span class="gate">Gate 3, new lines.</span> {{ term('s225', '§225') }} would require neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, would let {{ term('ferc', 'FERC') }} permit a qualifying line if states deny it or do not act.</li>
+    <li><span class="draft inline">Draft</span><span class="gate">Gate 2, grid connection.</span> Three sections would change how grid-connection requests are studied. §{{ b2.sections[0].section }} would have {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }}, such as CAISO and SPP, to publish planned connection points, each with an upfront fee per megawatt. Requests would be studied with a single decision point, nonrefundable financial security, and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} would have FERC require utilities under its rules to share and, where appropriate, use computing tools, including AI, to speed up studies. §{{ b2.sections[2].section }} would make the utilities that study requests keep the grid data the studies need, and let them demand it from others within {{ b2.sections[2].data_request_days }} days. <a href="grid/#baaja">The grid</a> has the details.</li>
+    <li><span class="gate">Gate 3, new lines.</span> {{ term('s225', '§225') }} would require neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, would let FERC permit a qualifying line if states deny it or do not act.</li>
   </ul>
   <p>How much this would change is uncertain. Columbia University's Center on Global Energy Policy cites modeled estimates for {{ cgep.estimate.year }}. In them, reforms like the bill's could enable about {{ cgep.estimate.wind_solar_storage_gw }} GW more wind, solar and battery storage, and {{ cgep.estimate.interregional_transmission_gw }} GW more transmission between regions. These are modeled estimates, not a forecast of this bill.</p>
-  <p class="cite">Sources: bill text on congress.gov; <a href="{{ ext.ifp.url }}">{{ ext.ifp.publisher }}, “{{ ext.ifp.title }}”</a>; <a href="{{ cgep.url }}">{{ cgep.publisher }}</a>.</p>
+  <p class="cite">Sources: bill text on congress.gov and, for the passed text, <a href="{{ b2.passed_text_url }}">govinfo</a>; <a href="{{ ext.ifp.url }}">{{ ext.ifp.publisher }}, “{{ ext.ifp.title }}”</a>; <a href="{{ cgep.url }}">{{ cgep.publisher }}</a>.</p>
   <p class="status"><strong>Status:</strong> passed the Senate on {{ bill.passed_senate|isodate }} ({{ bill.senate_vote }}), as an amendment ({{ bill.senate_amendment }}) to {{ bill.vehicle }}. The House has not voted on the Senate version. It is not law. <span class="small">Checked on <a href="{{ bill.status_url }}">congress.gov</a> {{ bill.status_checked|isodate }}.</span></p>
 
   <h2 id="start">The starting point</h2>
@@ -87,7 +88,7 @@
     <h2>Sources</h2>
     <ul>
       <li>Queue and completion rates: Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, project-level data through {{ o.queue_as_of[:4] }} (CC BY 4.0). Method and the regional breakdown are on <a href="grid/#method">The grid</a>.</li>
-      <li>Bill text: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and <a href="{{ bill.amendment_text_url }}">{{ bill.senate_amendment }} as passed by the Senate</a>; status from <a href="{{ bill.status_url }}">congress.gov</a>.</li>
+      <li>Bill text: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and <a href="{{ bill.amendment_text_url }}">{{ bill.senate_amendment }} as passed by the Senate</a> (read in the <a href="{{ b2.passed_text_url }}">engrossed Senate amendment to H.R. 2347</a>, checked {{ b2.checked|isodate }}); status from <a href="{{ bill.status_url }}">congress.gov</a>.</li>
       <li>{{ ext.ifp.publisher }}, <a href="{{ ext.ifp.url }}">“{{ ext.ifp.title }}”</a>, {{ ext.ifp.date|isodate }}.</li>
       <li>{{ cgep.publisher }}, <a href="{{ cgep.url }}">“{{ cgep.title }}”</a>, {{ cgep.date|isodate }}.</li>
       <li>Every number on this page is in <a href="overview/figures.json">overview/figures.json</a>, with its source.</li>
