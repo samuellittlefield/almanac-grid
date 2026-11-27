@@ -124,3 +124,17 @@ def test_no_waiting_to_connect(dist):
     # "Waiting to connect" read as built plants waiting for a wire. The queue is proposals.
     for page in ("index.html", "grid/index.html", "solar/index.html"):
         assert "waiting to connect" not in (dist / page).read_text().lower(), page
+
+
+def test_path_to_power_graphic(dist):
+    html = (dist / "index.html").read_text()
+    fig = html[html.index('id="path"'):]
+    fig = fig[:fig.index("</figure>")]
+    # Two layouts (wide, stacked), each described for screen readers, each gate linking to its page.
+    for layout in ("ptpw", "ptpn"):
+        assert f'id="{layout}-t"' in fig and f'id="{layout}-d"' in fig
+    assert fig.count('href="solar/"') == 2 and fig.count('href="grid/"') == 2
+    for tag in ("BAAJA §1402", "BAAJA §225", "Almanac measures", "Almanac maps"):
+        assert tag in fig, tag
+    gates = json.loads((dist / "overview" / "figures.json").read_text())["path_to_power"]
+    assert [g["n"] for g in gates] == [1, 2, 3, 4]

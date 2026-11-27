@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "path.html" import path_full %}
 {% set c = o.completion_pct %}
 {% set cgep = ext.cgep %}
 {% block title %}Almanac Grid · New power in the Southwest{% endblock %}
@@ -40,6 +41,12 @@
   <h1>Proposed power plants asking to connect to the Southwest's grid</h1>
   <p class="headline">{{ o.active_gw.value|round|int }}<small>GW</small></p>
   <p class="lede">of {{ term('proposed_project', 'proposed power plants and batteries') }} had asked to connect to the grid in Arizona, Colorado, Nevada, New Mexico and Utah at the end of {{ o.queue_as_of[:4] }}, in {{ o.active_requests.value|num }} {{ term('interconnection_request', 'grid-connection requests') }}. Almost none are built yet.</p>
+
+  <figure id="path" class="pathfig">
+    <figcaption><div class="t"><span class="draft inline">Draft</span>The path to power</div><div class="d">What a proposed power plant has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
+    {{ path_full(root) }}
+    <p class="ptp-funnel" aria-label="How far today's requests get"><span><b>{{ o.active_gw.value|round|int }} GW</b> requested</span><span class="arrow" aria-hidden="true">→</span><span><b>{{ o.ia_executed_gw.value|round|int }} GW</b> with a signed agreement</span><span class="arrow" aria-hidden="true">→</span><span>about <b>{{ c.southwest.value|round|int }}%</b> of {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }} requests built</span></p>
+  </figure>
 
   <h2 id="funnel">How much gets built</h2>
   <p>A request in the queue is a proposal, not a power plant. The chart shows how much of today's queue has reached the next step, a signed agreement, and how much of the capacity requested in earlier years was built.</p>

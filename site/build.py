@@ -522,6 +522,28 @@ def line_chart(group: dict) -> Markup:
     )
 
 
+# ---------------------------------------------------------------- the path to power
+
+# The spine every page hangs on: the gates a proposed power plant has to clear. They run in parallel, and a
+# project can fail at any of them. Drawn by templates/path.html; listed in overview/figures.json. Draft copy.
+PATH_GATES = [
+    {"n": 1, "name": "Land permit", "measured": "measures", "bill": "BAAJA §1402", "href": "solar/", "page": "Solar",
+     "wide": "Permission to use the site. BLM decides on federal land.",
+     "sub": ["Permission to use the site.", "BLM decides on federal land."]},
+    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "", "href": "grid/", "page": "The grid",
+     "wide": "The utility or grid operator studies it and signs an agreement.",
+     "sub": ["The utility or grid operator studies", "the project and signs an agreement."]},
+    {"n": 3, "name": "New lines", "measured": "maps", "bill": "BAAJA §225", "href": "grid/#mapcard", "page": "The grid",
+     "wide": "When the grid is full, new transmission lines are needed.",
+     "sub": ["When the grid is full, new", "transmission lines are needed."]},
+    {"n": 4, "name": "Buyer and financing", "measured": "", "bill": "", "href": "", "page": "",
+     "wide": "A utility or other customer signs to buy the power. Not measured.",
+     "sub": ["A utility or other customer signs", "to buy the power. Not measured."]},
+]
+for _g in PATH_GATES:
+    _g["tag"] = f"Almanac {_g['measured']}" if _g["measured"] else ""
+
+
 # ---------------------------------------------------------------- glossary
 
 def load_glossary(path: Path = GLOSSARY_FILE) -> dict[str, dict]:
@@ -587,6 +609,7 @@ def main(argv: list[str] | None = None) -> None:
 
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]))
     env.filters["pct"] = fmt_pct
+    env.globals["GATES"] = PATH_GATES
     env.filters["num"] = lambda v: f"{v:,}"
     env.filters["isodate"] = lambda v: date.fromisoformat(v).strftime("%B %-d, %Y")
     as_of = date.fromisoformat(fig["as_of"])
@@ -636,7 +659,10 @@ def main(argv: list[str] | None = None) -> None:
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
     # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
-    over = overview_figures(grid) | {"glossary": glossary}
+    over = overview_figures(grid) | {
+        "path_to_power": [{k: g[k] for k in ("n", "name", "wide", "measured", "bill", "page")} for g in PATH_GATES],
+        "glossary": glossary,
+    }
     # The front door's figures live in overview/, so /figures.json can stay the solar figures it always was.
     write_page("overview", "index.html", None, o=over, bill=BILL, ext=OUTSIDE)
     write_json(args.out / "overview" / "figures.json", over)

@@ -110,3 +110,39 @@ a.term[aria-expanded="true"] { background: var(--callout); border-radius: 3px; }
 .terms dt { font-weight: 600; color: var(--ink); margin-top: 10px; }
 .terms dd { margin: 2px 0 0; }
 .terms dt:target, .terms dt:target + dd { background: var(--callout); }
+
+/* Path to power (templates/path.html): text uses theme ink; Almanac's gates in --s1, the bill's in --s2 */
+.ptp svg { display: block; width: 100%; height: auto; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ptp .ptp-narrow { display: none; max-width: 420px; margin: 0 auto; }
+@media (max-width: 700px) { .ptp .ptp-wide { display: none; } .ptp .ptp-narrow { display: block; } }
+.ptp .wire, .ptp-mini .wire { fill: none; stroke: var(--axis); stroke-width: 1.5; }
+.ptp .end, .ptp-mini .end { fill: var(--callout); stroke: var(--axis); }
+.ptp .end.built, .ptp-mini .end.built { fill: var(--ink); stroke: var(--ink); }
+.ptp .endt, .ptp-mini .endt { font-size: 14px; font-weight: 650; fill: var(--ink); text-anchor: middle; }
+.ptp-mini .endt.sm { font-size: 12px; }
+.ptp .built + .endt, .ptp .built + .endt + .endt, .ptp-mini .built + .endt { fill: var(--page); }
+.ptp .col { font-size: 12px; fill: var(--ink-2); text-anchor: middle; }
+.ptp .gate .box { fill: var(--surface); stroke: var(--axis); stroke-width: 1.25; }
+.ptp .gate.unmeasured .box { stroke-dasharray: 4 3; fill: transparent; }
+.ptp .gate .num { fill: var(--ink); }
+.ptp .gate.unmeasured .num { fill: var(--muted); }
+.ptp .gate .numt { font-size: 12px; font-weight: 700; fill: var(--page); text-anchor: middle; }
+.ptp .gate .name { font-size: 15px; font-weight: 650; fill: var(--ink); }
+.ptp .gate .sub { font-size: 12px; fill: var(--ink-2); }
+.ptp .pill text, .ptp-mini text { font-size: 11px; font-weight: 600; }
+.ptp .pill.measure rect { fill: var(--s1); }
+.ptp .pill.measure text { fill: var(--page); }
+.ptp .pill.bill rect { fill: var(--surface); stroke: var(--s2); stroke-width: 1.5; }
+.ptp .pill.bill text { fill: var(--ink); }
+.ptp a { cursor: pointer; }
+.ptp a:hover .box { stroke: var(--ink-2); }
+.ptp a:focus { outline: none; }
+.ptp a:focus-visible .box { stroke: var(--s1); stroke-width: 3; }
+.ptp-mini { display: block; width: 100%; max-width: 360px; height: auto; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ptp-mini .mgate rect { fill: var(--surface); stroke: var(--axis); }
+.ptp-mini .mgate text { font-size: 12px; font-weight: 500; fill: var(--ink-2); white-space: pre; }
+.ptp-mini .mgate.here rect { fill: var(--s1); stroke: var(--s1); }
+.ptp-mini .mgate.here text { fill: var(--page); font-weight: 650; }
+.ptp-funnel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--grid); font-size: 15px; }
+.ptp-funnel b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.ptp-funnel .arrow { color: var(--muted); }

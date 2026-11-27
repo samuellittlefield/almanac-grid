@@ -1,0 +1,90 @@
+{#- "The path to power": the gates a proposed power plant has to clear. Shared by every page.
+    path_full(root): the front door's explainer, a wide layout and a stacked one for narrow screens.
+    path_mini(here, root): the same shapes, small, with the gates in `here` (numbers) highlighted.
+    Colors are theme tokens; the CSS is in site.css under "Path to power". Draft copy. -#}
+{#- GATES (the four gates) comes from site/build.py PATH_GATES, also in overview/figures.json. -#}
+
+{%- macro _pill(x, y, text, kind) -%}
+{%- set w = (text|length) * 6.5 + 16 -%}
+<g class="pill {{ kind }}"><rect x="{{ x }}" y="{{ y }}" width="{{ w|round(1) }}" height="18" rx="9"/><text x="{{ x + 8 }}" y="{{ y + 13 }}">{{ text }}</text></g>
+{%- endmacro -%}
+
+{%- macro _gate_wide(g, y, root) -%}
+{%- set x = 150 -%}
+{% if g.href %}<a href="{{ root }}{{ g.href }}" aria-label="Gate {{ g.n }}, {{ g.name }}: {{ g.sub|join(' ') }} {{ g.tag ~ ' this on ' ~ g.page ~ '.' if g.tag }}{{ ' ' ~ g.bill ~ ' would change it.' if g.bill }}">{% endif %}
+<g class="gate{{ ' unmeasured' if not g.tag }}">
+  <rect class="box" x="{{ x }}" y="{{ y }}" width="460" height="62" rx="8"/>
+  <circle class="num" cx="{{ x + 20 }}" cy="{{ y + 21 }}" r="11"/><text class="numt" x="{{ x + 20 }}" y="{{ y + 25 }}">{{ g.n }}</text>
+  <text class="name" x="{{ x + 40 }}" y="{{ y + 26 }}">{{ g.name }}</text>
+  <text class="sub" x="{{ x + 40 }}" y="{{ y + 48 }}">{{ g.wide }}</text>
+  {% if g.tag %}{{ _pill(x + 196, y + 11, g.tag, 'measure') }}{% endif %}
+  {% if g.bill %}{{ _pill(x + 196 + (g.tag|length) * 6.5 + 22, y + 11, g.bill, 'bill') }}{% endif %}
+</g>
+{% if g.href %}</a>{% endif %}
+{%- endmacro -%}
+
+{%- macro _gate_narrow(g, y, root) -%}
+{%- set x = 26 -%}
+{% if g.href %}<a href="{{ root }}{{ g.href }}" aria-label="Gate {{ g.n }}, {{ g.name }}: {{ g.sub|join(' ') }} {{ g.tag ~ ' this on ' ~ g.page ~ '.' if g.tag }}{{ ' ' ~ g.bill ~ ' would change it.' if g.bill }}">{% endif %}
+<g class="gate{{ ' unmeasured' if not g.tag }}">
+  <rect class="box" x="{{ x }}" y="{{ y }}" width="308" height="{{ 96 if g.tag else 74 }}" rx="8"/>
+  <circle class="num" cx="{{ x + 20 }}" cy="{{ y + 21 }}" r="11"/><text class="numt" x="{{ x + 20 }}" y="{{ y + 25 }}">{{ g.n }}</text>
+  <text class="name" x="{{ x + 40 }}" y="{{ y + 26 }}">{{ g.name }}</text>
+  <text class="sub" x="{{ x + 40 }}" y="{{ y + 46 }}">{{ g.sub[0] }}</text>
+  <text class="sub" x="{{ x + 40 }}" y="{{ y + 62 }}">{{ g.sub[1] }}</text>
+  {% if g.tag %}{{ _pill(x + 40, y + 70, g.tag, 'measure') }}{% endif %}
+  {% if g.bill %}{{ _pill(x + 40 + (g.tag|length) * 6.5 + 22, y + 70, g.bill, 'bill') }}{% endif %}
+</g>
+{% if g.href %}</a>{% endif %}
+{%- endmacro -%}
+
+{% macro path_full(root) %}
+<div class="ptp">
+  {#- Wide: the project fans out to four gates side by side in time, which fan back in to a built plant. -#}
+  <svg class="ptp-wide" viewBox="0 0 720 318" role="group" aria-labelledby="ptpw-t" aria-describedby="ptpw-d">
+    <title id="ptpw-t">The path to power: four gates a proposed power plant has to clear</title>
+    <desc id="ptpw-d">A proposed project must clear four gates, at the same time, before it becomes a built plant: a land permit, a grid connection, new transmission lines if the grid is full, and a buyer with financing. It can fail at any of them. Almanac Grid measures the land permit and the grid connection and maps who plans new lines. BAAJA section 1402 would change the land permit; section 225 would change how new lines between regions are planned.</desc>
+    <g aria-hidden="true">
+      <text class="col" x="380" y="16">Four gates, open at the same time. Any one can stop the project.</text>
+      {% for i in range(4) %}{% set cy = 28 + i * 72 + 31 %}
+      <path class="wire" d="M112 166 C131 166 131 {{ cy }} 150 {{ cy }}"/>
+      <path class="wire" d="M610 {{ cy }} C625 {{ cy }} 625 166 640 166"/>
+      {% endfor %}
+      <rect class="end" x="6" y="132" width="106" height="68" rx="8"/>
+      <text class="endt" x="59" y="162">Proposed</text><text class="endt" x="59" y="180">project</text>
+      <rect class="end built" x="640" y="132" width="74" height="68" rx="8"/>
+      <text class="endt" x="677" y="162">Built</text><text class="endt" x="677" y="180">plant</text>
+    </g>
+    {% for g in GATES %}{{ _gate_wide(g, 28 + loop.index0 * 72, root) }}{% endfor %}
+  </svg>
+  {#- Narrow: the same, stacked; a rail on each side shows every gate is open at once. -#}
+  <svg class="ptp-narrow" viewBox="0 0 360 520" role="group" aria-labelledby="ptpn-t" aria-describedby="ptpn-d">
+    <title id="ptpn-t">The path to power: four gates a proposed power plant has to clear</title>
+    <desc id="ptpn-d">A proposed project must clear four gates, at the same time, before it becomes a built plant: a land permit, a grid connection, new transmission lines if the grid is full, and a buyer with financing. It can fail at any of them. Almanac Grid measures the land permit and the grid connection and maps who plans new lines. BAAJA section 1402 would change the land permit; section 225 would change how new lines between regions are planned.</desc>
+    {%- set ys = [52, 158, 264, 370] -%}
+    <g aria-hidden="true">
+      <rect class="end" x="100" y="4" width="160" height="34" rx="8"/><text class="endt" x="180" y="26">Proposed project</text>
+      <path class="wire" d="M180 38 L180 44 L12 44 L12 {{ ys[3] + 37 }}"/>
+      <path class="wire" d="M348 {{ ys[0] + 37 }} L348 480 L180 480 L180 482"/>
+      {% for y in ys %}<path class="wire" d="M12 {{ y + 37 }} L26 {{ y + 37 }}"/><path class="wire" d="M334 {{ y + 37 }} L348 {{ y + 37 }}"/>{% endfor %}
+      <text class="col" x="180" y="{{ ys[3] + 94 }}">All four open at the same time. Any one can stop it.</text>
+      <rect class="end built" x="100" y="482" width="160" height="34" rx="8"/><text class="endt" x="180" y="504">Built plant</text>
+    </g>
+    {% for g in GATES %}{{ _gate_narrow(g, ys[loop.index0], root) }}{% endfor %}
+  </svg>
+</div>
+{% endmacro %}
+
+{% macro path_mini(here, root) %}
+<svg class="ptp-mini" viewBox="0 0 360 106" role="img" aria-label="You are here: gate{{ 's' if here|length > 1 }} {{ here|join(' and ') }} of the four gates on the path to power ({% for g in GATES if g.n in here %}{{ g.name|lower }}{{ ', ' if not loop.last }}{% endfor %}).">
+  {% for g in GATES %}{% set y = 4 + loop.index0 * 26 %}
+  <path class="wire" d="M72 53 C86 53 86 {{ y + 10 }} 100 {{ y + 10 }}"/>
+  <path class="wire" d="M262 {{ y + 10 }} C276 {{ y + 10 }} 276 53 290 53"/>
+  {% endfor %}
+  <rect class="end" x="2" y="38" width="70" height="30" rx="6"/><text class="endt sm" x="37" y="57">Proposed</text>
+  <rect class="end built" x="290" y="38" width="68" height="30" rx="6"/><text class="endt sm" x="324" y="57">Built</text>
+  {% for g in GATES %}{% set y = 4 + loop.index0 * 26 %}
+  <g class="mgate{{ ' here' if g.n in here }}"><rect x="100" y="{{ y }}" width="162" height="20" rx="5"/><text x="108" y="{{ y + 14 }}">{{ g.n }}  {{ g.name }}</text></g>
+  {% endfor %}
+</svg>
+{% endmacro %}
