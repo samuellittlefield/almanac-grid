@@ -1,7 +1,7 @@
 # Featured-project leads: Esmeralda 7 and the Arizona denials
 
-Internal research, Nov 26, 2026. Not on any page. **Partial:** the Esmeralda 7 section is
-done. The Arizona section has not been researched yet (the session hit its usage limit).
+Internal research, Nov 26–27, 2026. Not on any page. One document is still unread: the
+Esmeralda 7 draft PEIS (see "Not yet read" at the end).
 
 ## Esmeralda 7
 
@@ -50,10 +50,17 @@ the case's recorded acres.
     proposed Greenlink West project".
     - The plan says an interconnection application to NV Energy "is in process".
     - Operation was targeted for December 2026.
-    - This plan is matched to Lone Mountain by BLM's 2021 acreage (about 8,700 acres) and by Reuters.
+    - This plan is matched to Lone Mountain by BLM's 2021 acreage (about 8,700 acres) and by BLM's
+      own record. A 2024 categorical exclusion, "Esmeralda Solar Geotechnical Study Project"
+      (DOI-BLM-NV-B020-2024-0018-CX, decided Jul 15, 2024), names Lone Mountain Solar LLC as
+      applicant. Reuters also names Leeward as Lone Mountain's developer.
 - **Press only:** a search summary says the draft PEIS has the projects connecting to the 525 kV
-  Esmeralda substation. I could not open the draft PEIS: ePlanning serves its files through a
-  scripted download, and I did not start one without asking.
+  Esmeralda substation. The draft PEIS itself is still unread (see the end).
+- **NV Energy's queue (LBNL *Queued Up 2026*, end of 2025):**
+  - NV Energy's requests are anonymized, with no project name or point of interconnection,
+    so none can be matched to an Esmeralda 7 filing.
+  - For scale only: Esmeralda County has 5 active solar-plus-storage requests (1.58 GW, all
+    in study, none with a signed agreement, filed 2022–23) and 14 withdrawn (9.28 GW).
 
 ### Timeline
 
@@ -92,7 +99,8 @@ the case's recorded acres.
   - Developers' continued commitment (Reuters, *Nevada Independent*).
   - Leeward as the Lone Mountain developer.
 - **Not found:**
-  - Any NV Energy or PUCN filing that names these projects' interconnection requests.
+  - Any NV Energy or PUCN filing that names these projects' interconnection requests. NV
+    Energy's queue is anonymized, and I did not search PUCN dockets.
   - Any BLM document giving Greenlink timing as a reason for the delay.
   - BLM's stated reason for the cancellation.
 
@@ -111,21 +119,73 @@ the case's recorded acres.
   substation, filed in 2021, still pending in 2026; the line is due mid-2027."
   Avoid any causal claim in either direction.
 - **Before featuring it:**
-  - Open the draft PEIS.
-  - Check PUCN dockets for the interconnection queue positions.
+  - Read the draft PEIS.
+  - Ask NV Energy or the developers about queue positions; the public queue data can't show them.
 
 ## Arizona denials (Mineral Park, Fragrant Sage, Sevenmile)
 
-**Not yet researched.** What the snapshot cache already shows:
+| Filing | Case | County; territory on our map | Filed | Denied (MLRS) | Closed |
+|---|---|---|---|---|---|
+| Mineral Park Solar (reNRG Partners; 275 MW on 3,958 acres) | AZAZ105860026 (AZA-038532) | Mohave; UNS Electric (TEP) | 2022-05-04 | 2024-02-20 | 2024-03-25 |
+| Fragrant Sage (Fragrant Sage Energy LLC) | AZAZ106240210 (AZA-038854) | Maricopa; Buckeye Water C&D District (APS) | 2023-05-23 | 2025-06-30 | 2025-06-30 |
+| Sevenmile (Sevenmile Solar-Storage LLC) | AZAZ106329830 | Maricopa; Buckeye Water C&D District (APS) | 2023-10-30 | 2025-04-22 | 2025-04-22 |
 
-| Filing | Case | Filed | Denied (MLRS) | Closed |
-|---|---|---|---|---|
-| Mineral Park Solar (RENRG Partners) | AZAZ105860026 (AZA-038532) | 2022-05-04 | 2024-02-20 | 2024-03-25 |
-| Fragrant Sage (Fragrant Sage Energy LLC) | AZAZ106240210 (AZA-038854) | 2023-05-23 | 2025-06-30 | 2025-06-30 |
-| Sevenmile (Sevenmile Solar-Storage LLC) | AZAZ106329830 | 2023-10-30 | 2025-04-22 | 2025-04-22 |
+**No decision record is public for any of the three.**
+- **MLRS:** the case actions record the denial and closing dates, with no reason.
+  - Fragrant Sage has an "Additional Information" action on Apr 22, 2025 (effective May 28).
+  - Sevenmile has them on Nov 15, 2024 and Feb 4, 2025, plus one filed Jul 2, 2025, after its denial.
+- **ePlanning:** the register has no project for any of them. The snapshot's crawl of the register's
+  listings finds none, and a name search returned nothing.
+- **Press:** I found no coverage of any of the three denials.
 
-MLRS gives no reason for any of the three. Fragrant Sage and Sevenmile have "Additional
-Information" actions in 2024–25. The decision records and variance reports still need to be found.
+### Mineral Park: the variance report
+
+Mineral Park went through BLM's solar variance process (a pre-screen for projects outside solar
+energy zones). BLM's Kingman Field Office held a public forum on May 18, 2023 (BLM release,
+May 2, 2023). The applicant's *Draft Variance Factor Analysis Report* (reNRG Partners, April 2023)
+is posted on BLM's "Arizona Solar Variances 2023/24" ePlanning project
+(DOI-BLM-AZ-C000-2023-0001-OTHER_NEPA). It is the applicant's report, not BLM's determination.
+On transmission access, it says:
+
+- **Land availability factor** (BLM's wording: "including access to transmission"):
+  > "The Project site was chosen for its availability of existing infrastructure and proximity to
+  > the planned Mineral Park Substation. Siting the Project within the Brenda SEZ would make the
+  > interconnection at the Mineral Park Substation technically complicated and financially
+  > infeasible."
+
+  It lists the site's advantages as "Proximity (directly adjacent) to the planned Mineral Park
+  Substation", "Cost effective connection" to it, and "Presence of existing transmission in
+  RMP-designated utility corridor".
+- **Interconnection** (§2.6.5):
+  > "reNRG applied for interconnection at the planned 230-kV Mineral Park Substation with UES and
+  > has received a draft Large Generator Interconnection Agreement."
+
+  UES is UNS Electric. The application was for 275 MW of solar and up to 165 MW of storage.
+- **§2.9, Existing transmission:** "The Project location was selected in large part due to its
+  proximity to the planned substation infrastructure."
+
+BLM denied the application on Feb 20, 2024, nine months after the forum. BLM's variance
+determination is not posted, and the final variance report is not posted either. So the record
+shows the applicant arguing good transmission access. It does not show why BLM denied the
+filing. Mohave County officials had opposed solar on public land (E&E News, May 24, 2024).
+
+### Fragrant Sage and Sevenmile
+
+Neither project appears in BLM Arizona's 2023/24 variance documents, the Colorado River District's
+2022 set, BLM releases, or ePlanning. I did not open the Phoenix District's 2022 variance fact
+sheets. The two case polygons' centers are about 6 miles apart, in Maricopa County southwest of Phoenix.
+
+Both denials came after BLM's updated Western Solar Plan, whose final EIS (October 2024)
+eliminates the variance process. I did not check how that decision treats applications already pending, so it is not
+known whether it played any part. **Unavailable:** any document giving a reason for either denial.
+
+### Verdict on the Arizona leads
+
+None of the three can be featured as a transmission case.
+- **Mineral Park:** the only one with a public record on transmission, and that record cuts the
+  other way. The applicant had a planned substation next door and a draft interconnection
+  agreement, and BLM still denied the filing, for reasons not on the record.
+- **Next step:** a FOIA request for BLM's variance determinations or denial letters.
 
 ## Sources
 
@@ -151,3 +211,16 @@ Information" actions in 2024–25. The decision records and variance reports sti
   - [NNBW, Apr 8, 2026](https://www.nnbw.com/news/2026/apr/08/nv-energys-greenlink-west-expected-to-come-online-in-mid-2027/)
   - [Reuters via KELO, Oct 19, 2026](https://kelo.com/2026/10/19/trump-geothermal-lease-sale-collides-with-planned-nevada-solar-farms/)
 - **MLRS case actions:** `blm_case_cache` in the local database, fetched Nov 17, 2026.
+- **Arizona:**
+  - [BLM Kingman forum release, May 2, 2023](https://www.blm.gov/press-release/blm-hold-virtual-public-information-forum-solar-proposals)
+  - [BLM Arizona Solar Variances 2023/24 (ePlanning)](https://eplanning.blm.gov/eplanning-ui/project/2024049/510): *Mineral Park Solar Draft VFAR*, April 2023, downloaded Nov 27, 2026
+  - [E&E News, May 24, 2024](https://www.eenews.net/articles/blm-reviews-arizona-solar-projects-in-development-wary-county/)
+- **NV Energy queue:** LBNL *Queued Up 2026* (local copy, `data/external/lbnl_queued_up_2026`).
+
+## Not yet read
+
+- **Esmeralda 7 draft PEIS** (15.88 MB) and the **Mineral Park / White Hills variance slides**
+  (4.97 MB), both on ePlanning.
+  - Download approved Nov 27, but Chrome did not save either file, probably held by a prompt
+    to allow multiple downloads from eplanning.blm.gov.
+  - The Mineral Park report did download.

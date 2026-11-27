@@ -62,8 +62,8 @@ Draft tag. No figures changed; the ERCOT comparison and its caveat are untouched
 
 ## Follow-up: featured-project leads (internal, partial)
 
-`docs/place-featured-leads.md`. **Esmeralda 7 is done; the Arizona denials are not researched yet**
-(the session hit its usage limit).
+`docs/place-featured-leads.md`. Both parts are done; one document is unread (the Esmeralda 7
+draft PEIS: Chrome did not save it).
 - **Esmeralda 7:** all seven filings are identified in the snapshot. All were filed in 2021, all
   are pending, and all have been past the §1402 measure's deadline since 2022.
   - BLM's 2021 release and each applicant's 2021 plan tie them to Greenlink West's Esmeralda substation.
@@ -72,6 +72,17 @@ Draft tag. No figures changed; the ERCOT comparison and its caveat are untouched
   them back, so the write-up makes no causal claim.
 - **Correction:** the earlier BLM-by-territory doc named the wrong four filings as part of
   Esmeralda 7. That list is fixed.
+- **Arizona denials:** no decision record is public for Mineral Park, Fragrant Sage or Sevenmile,
+  and MLRS gives no reason.
+  - Mineral Park's April 2023 draft variance report says the site was chosen for being "directly
+    adjacent" to UNS Electric's planned Mineral Park Substation, and that it had a draft
+    interconnection agreement. BLM denied it in February 2024 anyway, with no reason posted.
+  - Nothing public on Fragrant Sage or Sevenmile.
+  - None of the three is a transmission case. A FOIA request for the denial letters is the next step.
+- **Lone Mountain:** confirmed as Leeward's "Esmeralda Solar Project" by a 2024 BLM categorical
+  exclusion that names Lone Mountain Solar LLC.
+- **Downloaded to your Downloads folder** (with your OK, Nov 27):
+  `230427_Mineral Park Solar Draft VFAR_with_appendices.pdf`.
 
 ## Ticket 4: the §225(g)(2) wording for you to judge
 
