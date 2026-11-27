@@ -2,7 +2,7 @@
 {% set inside = g.regions[:3]|sum(attribute='providers', start=[])|length %}
 {% set outside = g.regions[3:]|sum(attribute='providers', start=[])|length %}
 {% block title %}Almanac Grid · Who plans the Southwest's transmission{% endblock %}
-{% block description %}{{ g.active_gw|round|int }} GW of new power is waiting to connect in Arizona, Colorado, Nevada, New Mexico and Utah. A map of who plans the transmission it needs.{% endblock %}
+{% block description %}Proposed power plants in Arizona, Colorado, Nevada, New Mexico and Utah have asked to connect {{ g.active_gw|round|int }} GW to the grid. A map of who studies those requests and who plans the lines they may need.{% endblock %}
 {% block footer_note %}Queue data through {{ g.queue_as_of|isodate }}{% endblock %}
 {% block css %}
 /* Map category colors come from the draft map and passed a colorblind check; keep them. */
@@ -68,15 +68,15 @@ svg.map { width: 100%; height: auto; display: block; }
 {% endblock %}
 {% block main %}
   <p class="draft">Draft</p>
-  <p class="kicker">Interconnection queues · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+  <p class="kicker">Grid-connection requests · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
   <h1>Who plans the Southwest's transmission</h1>
-  <p class="lede"><span class="draft inline">Draft</span>New power plants in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} requests waiting for a grid connection, totaling {{ g.active_gw|round|int }} GW. Today each request is studied by the utility or grid operator whose lines it would join. That provider plans new lines within its planning region, or on its own if it belongs to none. This page records that starting point, before BAAJA, so that changes after it can be measured.</p>
+  <p class="lede"><span class="draft inline">Draft</span>Developers of {{ term('proposed_project', 'proposed power plants') }} in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, totaling {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}. Almost none are built yet. Today each request is studied by the {{ term('utility') }} or {{ term('grid_operator', 'grid operator') }} whose lines it would join. That provider plans new {{ term('transmission_line', 'transmission lines') }} within its {{ term('planning_region', 'planning region') }}, or on its own if it belongs to none. This page records that starting point, before {{ term('baaja', 'BAAJA') }}, so that changes after it can be measured.</p>
   <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
 
   <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
-    <div class="stat"><div class="label">Waiting to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests</div></div>
-    <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ g.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ g.ia_executed_pct|pct }} of the queue has an executed interconnection agreement</div></div>
-    <div class="stat"><div class="label">Built through these queues</div><div class="value">{{ g.operational_gw_all_years }} GW</div><div class="ctx">requests of any year that reached operation</div></div>
+    <div class="stat"><div class="label">Proposed, asking to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests; almost none built yet</div></div>
+    <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ g.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ g.ia_executed_pct|pct }} of {{ term('queue', 'the queue') }} has a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</div></div>
+    <div class="stat"><div class="label">Built from these queues</div><div class="value">{{ g.operational_gw_all_years }} GW</div><div class="ctx">requests of any year that became working plants</div></div>
     <div class="stat"><div class="label">Requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, built</div><div class="value">{{ g.completion.southwest.pct|pct }}</div><div class="ctx">{{ g.completion.southwest.operational_gw }} of {{ g.completion.southwest.requested_gw }} GW requested</div></div>
   </div>
 
@@ -96,7 +96,7 @@ svg.map { width: 100%; height: auto; display: block; }
   </figure>
 
   <h2 id="table"><span id="tbl-h">Queue by planning region</span></h2>
-  <p class="sub" id="tbl-sub">Active capacity located in AZ, CO, NM, NV and UT, by the region that plans the provider's transmission.</p>
+  <p class="sub" id="tbl-sub">Capacity of active grid-connection requests in AZ, CO, NM, NV and UT, by the region that plans the provider's transmission.</p>
   <div class="tablewrap"><table id="tbl"></table></div>
 
   <h2 id="baaja">What BAAJA would change</h2>
@@ -141,9 +141,9 @@ svg.map { width: 100%; height: auto; display: block; }
         { id: 'federal', label: 'No region: federal', color: 'url(#hatch)', sw: 'hatch' },
         { id: 'exempt', label: 'No region: state or city utility', color: 'var(--c-outside)' }
       ],
-      note: 'Circles show each provider’s active queue in AZ, CO, NM, NV and UT, in gigawatts. Each shape is a local utility’s service area, colored by the grid territory it belongs to. Blank areas have no listed utility. Muted areas are outside this analysis.',
+      note: 'Circles show the gigawatts of active grid-connection requests each provider is studying in AZ, CO, NM, NV and UT. Each shape is a local utility’s service area, colored by the grid territory it belongs to. Blank areas have no listed utility. Muted areas are outside this analysis.',
       tblH: 'Queue by planning region',
-      tblSub: 'Active capacity located in AZ, CO, NM, NV and UT, by the region that plans the provider’s transmission.'
+      tblSub: 'Capacity of active grid-connection requests in AZ, CO, NM, NV and UT, by the region that plans the provider’s transmission.'
     },
     market: {
       q: 'Which power market each provider is joining', key: 'market',
@@ -155,7 +155,7 @@ svg.map { width: 100%; height: auto; display: block; }
       ],
       note: 'Markets set how power is traded a day ahead. They do not plan new lines. Several memberships start in 2027 or 2028.',
       tblH: 'Queue by power market',
-      tblSub: 'Active capacity located in AZ, CO, NM, NV and UT, by the day-ahead market its provider has joined or committed to.'
+      tblSub: 'Capacity of active grid-connection requests in AZ, CO, NM, NV and UT, by the day-ahead market its provider has joined or committed to.'
     }
   };
   // hand-placed circle positions (lon, lat), chosen to sit inside each territory and avoid collisions
@@ -210,7 +210,7 @@ svg.map { width: 100%; height: auto; display: block; }
     const rad = d => Math.max(rmin, r(d.properties.q.gw));
     const discs = g.append('g').selectAll('g').data(withQ).join('g').attr('class', 'disc')
       .attr('tabindex', 0).attr('role', 'button')
-      .attr('aria-label', d => `${d.properties.name}: ${d.properties.q.gw} gigawatts in the queue`)
+      .attr('aria-label', d => `${d.properties.name}: ${d.properties.q.gw} gigawatts of proposed projects asking to connect`)
       .attr('transform', d => `translate(${proj(SPOT[d.properties.id])})`)
       .on('pointermove', (e, d) => showTip(e, d.properties))
       .on('pointerleave', hideTip)
@@ -290,7 +290,7 @@ svg.map { width: 100%; height: auto; display: block; }
     else h += `<div>${p.marketNote || 'Outside this analysis'}</div>`;
     if (p.q) {
       const st = Object.entries(p.q.states).sort((a, b) => b[1] - a[1]).map(([s, g]) => `${s} ${g}`).join(', ');
-      h += `<dl><dt>In queue</dt><dd>${p.q.gw} GW · ${p.q.n} requests</dd><dt>Agreement signed</dt><dd>${p.q.ia} GW</dd><dt>Solar</dt><dd>${p.q.solar} GW</dd><dt>By state</dt><dd>${st}</dd></dl>`;
+      h += `<dl><dt>Asking to connect</dt><dd>${p.q.gw} GW · ${p.q.n} requests</dd><dt>Agreement signed</dt><dd>${p.q.ia} GW</dd><dt>Solar</dt><dd>${p.q.solar} GW</dd><dt>By state</dt><dd>${st}</dd></dl>`;
       if (view === 'plan' && BAAJA[p.baaja]) h += `<p class="tnote">Under BAAJA: ${BAAJA[p.baaja]}.</p>`;
     } else if (p.note) {
       h += `<p class="tnote">${p.note}</p>`;

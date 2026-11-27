@@ -97,3 +97,16 @@ th:first-child, td:first-child { min-width: 150px; }
 code { font-size: 13px; background: var(--callout); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
 .sums code { display: block; white-space: pre-wrap; word-break: break-all; padding: 8px; }
 footer { border-top: 1px solid var(--border); padding: 20px 0 40px; font-size: 14px; color: var(--ink-2); }
+
+/* Glossary terms: dotted underline, popup on tap, list at the end of the page */
+a.term { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+a.term:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 2px; }
+a.term[aria-expanded="true"] { background: var(--callout); border-radius: 3px; }
+.termpop { position: absolute; z-index: 20; display: block; width: min(320px, calc(100vw - 16px)); margin-top: 6px; background: var(--ink); color: var(--page); font-size: 14px; font-weight: 400; line-height: 1.45; padding: 10px 12px; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.18); text-align: left; letter-spacing: 0; }
+.termpop a { color: inherit; }
+.termpop .more { display: block; margin-top: 4px; font-size: 13px; opacity: .8; }
+.terms { margin-top: 48px; }
+.terms dl { font-size: 14px; color: var(--ink-2); margin: 0; }
+.terms dt { font-weight: 600; color: var(--ink); margin-top: 10px; }
+.terms dd { margin: 2px 0 0; }
+.terms dt:target, .terms dt:target + dd { background: var(--callout); }

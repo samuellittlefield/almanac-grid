@@ -1,0 +1,71 @@
+# Plain definitions for terms the pages use. Draft copy: Samuel edits the words.
+# The build reads this file. On each page, the first use of a term (via the term() helper in a template)
+# links to its definition in a "Terms on this page" list at the bottom, and opens it in place when tapped.
+# Each entry: term (display name), def (one or two short sentences), optional source (URL).
+
+proposed_project:
+  term: Proposed project
+  def: A power plant or battery that a developer plans to build but has not built yet. Most never get built.
+
+interconnection_request:
+  term: Grid-connection request (interconnection request)
+  def: A formal request by a developer to connect a proposed project to the grid. It starts a study of what the connection would need.
+
+interconnection_agreement:
+  term: Interconnection agreement
+  def: A signed contract between the developer and the utility or grid operator that sets the terms of the connection and the upgrades the developer pays for. It is a late step, but it does not mean the plant will be built.
+
+queue:
+  term: The queue
+  def: The list of grid-connection requests a utility or grid operator is studying, in the order they arrived. The projects in it are proposals, not built plants waiting for a wire.
+
+transmission_line:
+  term: Transmission line
+  def: A high-voltage power line that carries electricity over long distances, from power plants to the places that use it.
+
+planning_region:
+  term: Planning region
+  def: A group of utilities that plan new transmission lines together, under federal rules. In this part of the West they are WestConnect and NorthernGrid, plus the grid operators CAISO and SPP, which run their own.
+
+grid_operator:
+  term: Grid operator
+  def: An independent organization that runs the high-voltage grid across many utilities’ territories, such as CAISO (California) or SPP (Southwest Power Pool). Where one exists, it studies grid-connection requests.
+
+utility:
+  term: Utility
+  def: A company, city, cooperative or federal agency that owns power lines and sells or delivers electricity in its territory.
+
+balancing_area:
+  term: Balancing area (balancing authority)
+  def: The territory in which one organization keeps electricity supply and demand matched minute by minute. A small utility often sits inside a larger utility’s balancing area.
+
+land_permit:
+  term: Land permit (right-of-way)
+  def: Permission to build on and use a site. On federal land, a right-of-way from the Bureau of Land Management grants it. On other land, state or local governments decide.
+
+blm:
+  term: BLM
+  def: The Bureau of Land Management, the federal agency that manages most federal land in the West and decides whether energy projects can use it.
+
+gigawatt:
+  term: Gigawatt (GW)
+  def: A measure of a power plant’s maximum output. 1 GW is 1,000 megawatts. Running at full output for a year, 1 GW would make about as much electricity as 810,000 average U.S. homes buy (10,791 kWh each in 2022, per the U.S. Energy Information Administration). Solar and wind plants run below their maximum most of the time, so they supply fewer homes.
+  source: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3
+  # The numbers in the definition, for figures.json: 1 GW x 8,760 hours = 8,760,000 MWh; / 10.791 MWh per home = 811,787.
+  figures: {mw_per_gw: 1000, kwh_per_home: 10791, kwh_per_home_year: 2022, homes_per_gw_at_full_output: 810000, hours_per_year: 8760}
+
+baaja:
+  term: BAAJA
+  def: The Bipartisan American Affordability and Jobs Act, a permitting and energy bill. It passed the Senate on November 19, 2026. The House has not voted on it, and it is not law.
+
+s1402:
+  term: §1402
+  def: A section of BAAJA on federal permit deadlines. It would set deadlines for federal permit decisions and let developers sue if an agency shows a pattern of missing them.
+
+s225:
+  term: §225
+  def: A new section of the Federal Power Act that BAAJA would add. It would require neighboring planning regions to plan transmission lines between them together, under standards set by FERC.
+
+ferc:
+  term: FERC
+  def: The Federal Energy Regulatory Commission, the federal agency that regulates the interstate grid and sets the rules for transmission planning and grid connections.

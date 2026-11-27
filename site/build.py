@@ -30,6 +30,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
 
@@ -39,6 +40,7 @@ TEMPLATES = SITE / "templates"
 # (page key, nav label, path from the site root)
 GRID_OUT = ROOT / "analysis" / "place_transmission" / "out"  # written by analysis.place_transmission.build_grid
 NAV = [("overview", "Overview", ""), ("grid", "The grid", "grid/"), ("solar", "Solar", "solar/")]
+GLOSSARY_FILE = SITE / "glossary.yml"  # plain definitions; each page links a term's first use to it
 FIRST_YEAR = 2016
 TIMING_LAST_FILING_YEAR = 2023  # every filing through 2023 has had > 34 months
 
@@ -520,6 +522,47 @@ def line_chart(group: dict) -> Markup:
     )
 
 
+# ---------------------------------------------------------------- glossary
+
+def load_glossary(path: Path = GLOSSARY_FILE) -> dict[str, dict]:
+    terms = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for key, t in terms.items():
+        if not t.get("term") or not t.get("def"):
+            sys.exit(f"glossary.yml: {key} needs a term and a def")
+    return terms
+
+
+class Terms:
+    """One per page render. term(key, text) links the first use of a term to its entry in the page's
+    "Terms on this page" list (the page script turns that link into an in-place popup); later uses are
+    plain text. section() renders the list of the terms the page used, in the order it used them."""
+
+    def __init__(self, glossary: dict[str, dict]):
+        self.glossary, self.used = glossary, []
+
+    def term(self, key: str, text: str | None = None) -> Markup:
+        if key not in self.glossary:
+            raise KeyError(f"glossary.yml has no term {key!r}")
+        text = text or self.glossary[key]["term"]
+        if key in self.used:
+            return escape(text)
+        self.used.append(key)
+        return Markup(f'<a class="term" href="#t-{key}" data-term="{key}">{escape(text)}</a>')
+
+    def section(self) -> Markup:
+        if not self.used:
+            return Markup("")
+        items = []
+        for key in self.used:
+            t = self.glossary[key]
+            src = f' <a class="src" href="{escape(t["source"])}">Source</a>' if t.get("source") else ""
+            items.append(f'<dt id="t-{key}">{escape(t["term"])}</dt><dd>{escape(t["def"])}{src}</dd>')
+        return Markup(
+            '<section class="terms" id="terms" aria-labelledby="terms-h"><h2 id="terms-h">Terms on this page</h2>'
+            f'<dl>{"".join(items)}</dl></section>'
+        )
+
+
 # ---------------------------------------------------------------- main
 
 def main(argv: list[str] | None = None) -> None:
@@ -548,6 +591,7 @@ def main(argv: list[str] | None = None) -> None:
     env.filters["isodate"] = lambda v: date.fromisoformat(v).strftime("%B %-d, %Y")
     as_of = date.fromisoformat(fig["as_of"])
     common = {"linkedin": args.linkedin, "site_url": args.site_url, "nav": NAV}
+    glossary = load_glossary()
 
     def write_json(path: Path, figures: dict) -> None:
         # UTF-8, not \u escapes: the file is deployed as-is, and escapes don't survive every upload path.
@@ -559,7 +603,9 @@ def main(argv: list[str] | None = None) -> None:
         out = args.out / path
         out.mkdir(parents=True, exist_ok=True)
         root = "../" * path.count("/")
-        html = env.get_template(template).render(page=page, path=path, root=root, **common, **ctx)
+        terms = Terms(glossary)
+        html = env.get_template(template).render(page=page, path=path, root=root, term=terms.term,
+                                                 terms_section=terms.section, **common, **ctx)
         (out / "index.html").write_text(html, encoding="utf-8")
         if figures is not None:
             write_json(out / "figures.json", figures)
@@ -589,7 +635,8 @@ def main(argv: list[str] | None = None) -> None:
     write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
-    over = overview_figures(grid)
+    # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
+    over = overview_figures(grid) | {"glossary": glossary}
     # The front door's figures live in overview/, so /figures.json can stay the solar figures it always was.
     write_page("overview", "index.html", None, o=over, bill=BILL, ext=OUTSIDE)
     write_json(args.out / "overview" / "figures.json", over)

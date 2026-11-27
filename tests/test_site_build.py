@@ -107,3 +107,20 @@ def test_front_door_numbers_are_in_its_figures_json(dist):
     on_page = set(re.findall(r"\d[\d,]*(?:\.\d+)?", text))
     missing = sorted(n for n in on_page if n.replace(",", "") not in known and n not in known)
     assert not missing, f"numbers on the front door not in overview/figures.json: {missing}"
+
+
+def test_glossary_terms_link_to_their_definitions(dist):
+    import re
+
+    for page in ("index.html", "grid/index.html", "solar/index.html"):
+        html = (dist / page).read_text()
+        linked = re.findall(r'<a class="term" href="#t-([a-z0-9_]+)"', html)
+        assert len(linked) == len(set(linked)), f"{page}: a term is linked more than once"
+        for key in linked:
+            assert f'<dt id="t-{key}">' in html, f"{page}: {key} has no definition"
+
+
+def test_no_waiting_to_connect(dist):
+    # "Waiting to connect" read as built plants waiting for a wire. The queue is proposals.
+    for page in ("index.html", "grid/index.html", "solar/index.html"):
+        assert "waiting to connect" not in (dist / page).read_text().lower(), page

@@ -4,5 +4,6 @@ sqlalchemy
 psycopg2-binary
 pydantic-settings
 jinja2
+pyyaml
 requests
 openpyxl

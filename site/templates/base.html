@@ -26,11 +26,52 @@
 
 <main class="wrap">
 {% block main %}{% endblock %}
+{{ terms_section() }}
 </main>
 
 <footer>
   <div class="wrap">Almanac Grid · Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}Samuel Littlefield{% endif %} · {% block footer_note %}{% endblock %} · <a href="#{% block sources_anchor %}method{% endblock %}">Sources and method</a></div>
 </footer>
+<script>
+/* Glossary terms: a term's first use links to "Terms on this page". With script, tapping it, or pressing
+   Enter or Space on it, opens the definition in place instead; Escape, a second tap or a tap elsewhere closes it. */
+(function () {
+  var open = null;
+  function close(refocus) {
+    if (!open) return;
+    open.pop.remove(); open.a.setAttribute('aria-expanded', 'false');
+    if (refocus) open.a.focus();
+    open = null;
+  }
+  document.querySelectorAll('a.term').forEach(function (a, i) {
+    var dd = document.getElementById(a.getAttribute('href').slice(1));
+    if (!dd) return;
+    dd = dd.nextElementSibling;
+    a.setAttribute('role', 'button');
+    a.setAttribute('aria-expanded', 'false');
+    var id = 'tp-' + i;
+    a.setAttribute('aria-controls', id);
+    function toggle(e) {
+      e.preventDefault();
+      var was = open && open.a === a;
+      close(false);
+      if (was) return;
+      var pop = document.createElement('span');
+      pop.className = 'termpop'; pop.id = id; pop.setAttribute('role', 'note');
+      pop.innerHTML = dd.innerHTML + ' <a class="more" href="#terms">All terms</a>';
+      a.insertAdjacentElement('afterend', pop);
+      a.setAttribute('aria-expanded', 'true');
+      var r = pop.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 8);
+      if (over > 0) pop.style.marginLeft = -Math.min(over, r.left - 8) + 'px';
+      open = { a: a, pop: pop };
+    }
+    a.addEventListener('click', toggle);
+    a.addEventListener('keydown', function (e) { if (e.key === ' ') toggle(e); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+  document.addEventListener('click', function (e) { if (open && !open.pop.contains(e.target) && e.target !== open.a) close(false); });
+})();
+</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
