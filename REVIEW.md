@@ -62,8 +62,10 @@ Draft tag. No figures changed; the ERCOT comparison and its caveat are untouched
 
 ## Follow-up: featured-project leads (internal, partial)
 
-`docs/place-featured-leads.md`. Both parts are done; one document is unread (the Esmeralda 7
-draft PEIS: Chrome did not save it).
+`docs/place-featured-leads.md`. Both parts are done, including BLM's Esmeralda 7 draft PEIS.
+- **Draft PEIS:** it documents that all seven would connect at Greenlink West's Esmeralda
+  Substation. BLM dropped a "Substation Capacity" alternative because it "cannot assume which
+  projects will be able to tie into the substation". It gives no Greenlink schedule.
 - **Esmeralda 7:** all seven filings are identified in the snapshot. All were filed in 2021, all
   are pending, and all have been past the §1402 measure's deadline since 2022.
   - BLM's 2021 release and each applicant's 2021 plan tie them to Greenlink West's Esmeralda substation.

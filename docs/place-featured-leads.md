@@ -1,7 +1,6 @@
 # Featured-project leads: Esmeralda 7 and the Arizona denials
 
-Internal research, Nov 26–27, 2026. Not on any page. One document is still unread: the
-Esmeralda 7 draft PEIS (see "Not yet read" at the end).
+Internal research, Nov 26–27, 2026. Not on any page.
 
 ## Esmeralda 7
 
@@ -54,8 +53,21 @@ the case's recorded acres.
       own record. A 2024 categorical exclusion, "Esmeralda Solar Geotechnical Study Project"
       (DOI-BLM-NV-B020-2024-0018-CX, decided Jul 15, 2024), names Lone Mountain Solar LLC as
       applicant. Reuters also names Leeward as Lone Mountain's developer.
-- **Press only:** a search summary says the draft PEIS has the projects connecting to the 525 kV
-  Esmeralda substation. The draft PEIS itself is still unread (see the end).
+- **BLM's draft PEIS** (July 2024, DOI-BLM-NV-B000-2022-0002-RMP-EIS), read Nov 27:
+  - On interconnection (§1 and §2): "If approved and authorized for construction, facilities would
+    apply for power purchase agreements with the intent to connect to the proposed 525-kilovolt
+    (kV) Esmeralda Substation that would be constructed as part of the separate Greenlink West
+    transmission project."
+  - Each of the seven project descriptions has its gen-tie running "to the Esmeralda
+    Substation along NV Energy's proposed Greenlink West 525 kV transmission line".
+  - **BLM rejected tying approvals to the substation's capacity.** It considered and dropped a
+    "Substation Capacity" alternative ("limit ROW permits and development based on the
+    anticipated Esmeralda Substation capacity"). BLM's reason: "The BLM has no discretion over
+    power purchase agreements and cannot assume which projects will be able to tie into the
+    substation for the Greenlink West transmission line."
+  - **Schedule:** the PEIS assumes "full buildout of all projects could be completed within 5 years
+    from the Record of Decision". Construction would take 18 to 36 months per project. It gives
+    no Greenlink West in-service date and does not make the projects' timing depend on it.
 - **NV Energy's queue (LBNL *Queued Up 2026*, end of 2025):**
   - NV Energy's requests are anonymized, with no project name or point of interconnection,
     so none can be matched to an Esmeralda 7 filing.
@@ -101,7 +113,8 @@ the case's recorded acres.
 - **Not found:**
   - Any NV Energy or PUCN filing that names these projects' interconnection requests. NV
     Energy's queue is anonymized, and I did not search PUCN dockets.
-  - Any BLM document giving Greenlink timing as a reason for the delay.
+  - Any BLM document giving Greenlink timing as a reason for the delay. The draft PEIS
+    explicitly declines to manage the projects around the substation's capacity.
   - BLM's stated reason for the cancellation.
 
 ### Verdict
@@ -112,14 +125,15 @@ the case's recorded acres.
   - Seven applications, all filed in 2021, built around a planned transmission line.
   - Every one is still pending and past the §1402 measure's deadline.
   - Their joint review ended in October 2025 after the draft stage, with no BLM decision on any filing.
-- **What's not:** no record shows that transmission held them back.
+- **What's not:** no record shows that transmission held them back. BLM's own draft PEIS
+  treats the Greenlink tie as the developers' business ("no discretion over power purchase
+  agreements").
   - BLM moved slowly through 2022–24 while Greenlink West was itself being permitted.
   - The documented break is Interior's 2025 change of review approach.
 - **A fair framing:** "seven solar applications planned around Greenlink West's Esmeralda
   substation, filed in 2021, still pending in 2026; the line is due mid-2027."
   Avoid any causal claim in either direction.
 - **Before featuring it:**
-  - Read the draft PEIS.
   - Ask NV Energy or the developers about queue positions; the public queue data can't show them.
 
 ## Arizona denials (Mineral Park, Fragrant Sage, Sevenmile)
@@ -216,11 +230,5 @@ None of the three can be featured as a transmission case.
   - [BLM Arizona Solar Variances 2023/24 (ePlanning)](https://eplanning.blm.gov/eplanning-ui/project/2024049/510): *Mineral Park Solar Draft VFAR*, April 2023, downloaded Nov 27, 2026
   - [E&E News, May 24, 2024](https://www.eenews.net/articles/blm-reviews-arizona-solar-projects-in-development-wary-county/)
 - **NV Energy queue:** LBNL *Queued Up 2026* (local copy, `data/external/lbnl_queued_up_2026`).
-
-## Not yet read
-
-- **Esmeralda 7 draft PEIS** (15.88 MB) and the **Mineral Park / White Hills variance slides**
-  (4.97 MB), both on ePlanning.
-  - Download approved Nov 27, but Chrome did not save either file, probably held by a prompt
-    to allow multiple downloads from eplanning.blm.gov.
-  - The Mineral Park report did download.
+- **Esmeralda 7 draft PEIS:** saved to Downloads and read on Nov 27. The Mineral Park and
+  White Hills variance slides (4.97 MB) were not read; the full Mineral Park report covers them.
