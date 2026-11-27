@@ -61,7 +61,6 @@ def test_esmeralda_7_case_study(dist):
     assert e7["pending"] == e7["overdue_on_as_of"] == 7
     html = (dist / "solar" / "index.html").read_text()
     section = html[html.index('id="esmeralda7"'):html.index('id="types"')]
-    assert 'class="draft inline">Draft<' in section
     assert 'href="../grid/' in section
     assert e7["draft_peis"]["quote"] in section
     for c in cases:
@@ -184,3 +183,9 @@ def test_transmission_organizations_share(dist):
     html = (dist / "grid" / "index.html").read_text()
     section = html[html.index('id="baaja-gate2"'):html.index('id="baaja-gate3"')]
     assert f'{to["caiso_spp_gw"]:.1f} GW' in section and "194 FERC ¶ 61,192" in section
+
+
+def test_no_visible_draft_tags(dist):
+    # Copy approved for production (Nov 27, 2026): no page shows a Draft tag.
+    for page in ("index.html", "grid/index.html", "solar/index.html"):
+        assert 'class="draft' not in (dist / page).read_text(), page

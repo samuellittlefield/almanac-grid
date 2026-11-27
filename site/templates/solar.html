@@ -64,7 +64,6 @@
   <aside class="here" aria-label="Where this page fits">
     {{ path_mini([1], root) }}
     <div>
-      <p class="draft">Draft</p>
       <p>This page covers gate 1 on <a href="{{ root }}#path">the path to power</a>: the {{ term('land_permit', 'land permit') }}. Gates 2 and 3 are on <a href="{{ root }}grid/">The grid</a>.</p>
       <p>It answers one question: how long does {{ term('blm', 'BLM') }} take to decide whether a solar project can use federal land?</p>
     </div>
@@ -72,7 +71,7 @@
   <p class="kicker">Federal permitting decisions · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
   <h1>How long BLM takes to decide solar right-of-way applications</h1>
   <p class="lede">Of solar applications filed with the Bureau of Land Management in {{ lead.early.first }}–{{ lead.early.last }}, {{ lead.early.pct|pct }} were decided within 12 months. Of those filed in {{ lead.late.first }}–{{ lead.late.last }}, {{ lead.late.pct|pct }} were.</p>
-  <p class="sub"><span class="draft inline">Draft</span>Solar right-of-way applications on BLM land, from public agency records. Wind, transmission, pipelines and geothermal leases appear near the end of the page for comparison.</p>
+  <p class="sub">Solar right-of-way applications on BLM land, from public agency records. Wind, transmission, pipelines and geothermal leases appear near the end of the page for comparison.</p>
 
   <section class="readfirst" aria-labelledby="rf">
     <h2 id="rf">Read this first</h2>
@@ -136,8 +135,8 @@
   </figure>
 
   <section class="case" id="esmeralda7" aria-labelledby="e7h">
-    <h2 id="e7h"><span class="draft inline">Draft</span>Where gates 1 and 3 meet: the Esmeralda 7</h2>
-    <p><span class="draft inline">Draft</span>This is the one case on the site where gate 1, a BLM land permit (still pending), meets gate 3, a new {{ term('transmission_line', 'transmission line') }} (Greenlink West, due in 2027). BLM reviews them separately: the draft environmental review below covers the seven projects, and the line had its own.</p>
+    <h2 id="e7h">Where gates 1 and 3 meet: the Esmeralda 7</h2>
+    <p>This is the one case on the site where gate 1, a BLM land permit (still pending), meets gate 3, a new {{ term('transmission_line', 'transmission line') }} (Greenlink West, due in 2027). BLM reviews them separately: the draft environmental review below covers the seven projects, and the line had its own.</p>
     <p>Seven solar right-of-way applications, filed with BLM between {{ e7.filed_first|isodate }} and {{ e7.filed_last|isodate }}, were planned around the Esmeralda substation on NV Energy's proposed Greenlink West transmission line. BLM's August 2021 release placed them “in the vicinity of the Esmeralda Substation and the proposed 525-kilovolt GreenLink West transmission line.” Each applicant's 2021 plan of development names the substation or the line as its planned connection; one, Smoky Valley, also names existing facilities as an option. All seven sit about 30 miles west of Tonopah, Nevada, in NV Energy's service territory and the NorthernGrid planning region (see <a href="{{ root }}grid/#mapcard">The grid</a>).</p>
     <p>On {{ e7.as_of|isodate }}, {{ ('all ' ~ e7.pending) if e7.pending == e7.cases|length else (e7.pending ~ ' of the ' ~ e7.cases|length) }} were still pending. On this page's §1402 measure, each has been past its deadline since {{ e7.overdue_years|join('–') }}. BLM's records give {{ 'none of them' if e7.with_review_tier == 0 else e7.with_review_tier ~ ' of them' }} a review tier, so the deadline is 1 year from filing; each would also be past the 2-year EIS deadline, since {{ e7.overdue_years_if_eis|join('–') }}.</p>
     <div class="tablewrap big"><table>
