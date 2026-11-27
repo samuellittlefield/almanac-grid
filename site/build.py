@@ -10,7 +10,8 @@ The solar page reads snapshots/<date>/ (see "Public page" in README.md): every
 file is checked against SHA256SUMS, then the figures are computed from
 s1402_blm.json and the project / agency_action CSVs. Every number a page shows
 is in a figures.json: beside solar/ and grid/, in overview/ for the front door.
-The root figures.json is the solar figures again, byte for byte as before v2.
+The root figures.json is the solar figures again, byte for byte as before v2;
+solar/figures.json is the same plus a draft case study under "esmeralda_7".
 
 Run:
     python site/build.py                        # newest snapshot
@@ -26,7 +27,7 @@ import json
 import shutil
 import statistics
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -265,6 +266,95 @@ def pooled(cohorts: list[dict], first: int, last: int) -> dict:
     return {"first": first, "last": last, "within": within, "filed": filed, "pct": share(within, filed)}
 
 
+# ---------------------------------------------------------------- case study: Esmeralda 7 (draft)
+# Research and sources: docs/place-featured-leads.md. Only documented facts (BLM, Federal Register,
+# NV Energy, MLRS) go here; press-only claims stay in the doc.
+
+# (case serial, legacy serial, project name in BLM's Nov 6, 2023 release). Filing date, status, review
+# tier and applicant come from the snapshot, not from here.
+ESMERALDA_7_CASES = [
+    ("NVNV105848463", "NVN-100222", "Lone Mountain Solar"),
+    ("NVNV105848465", "NVN-100223", "Smoky Valley Solar"),
+    ("NVNV105851658", "NVN-100358", "Nivloc Solar"),
+    ("NVNV105851657", "NVN-100357", "Gold Dust Solar"),
+    ("NVNV105851682", "NVN-100361", "Esmeralda Energy Center"),
+    ("NVNV105852204", "NVN-100397", "Red Ridge 1"),
+    ("NVNV105852205", "NVN-100398", "Red Ridge 2"),
+]
+ESMERALDA_7_RECORD = [
+    # (date, event, source)
+    ("2021-08-30", "BLM says the seven projects \"would be located in the vicinity of the Esmeralda Substation and the proposed "
+     "525-kilovolt GreenLink West transmission line\"", "BLM news release, Aug 30, 2021"),
+    ("2021-12-14", "BLM notifies each applicant of processing time", "MLRS case actions"),
+    ("2022-07-27", "Two-year segregation of the project lands takes effect", "BLM news release, Jul 26, 2022"),
+    ("2023-11-13", "Notice of intent for a resource management plan amendment and programmatic EIS", "Federal Register 2023-24884"),
+    ("2024-07-26", "Draft programmatic EIS published", "Federal Register 2024-16280"),
+    ("2024-09-09", "Greenlink West record of decision signed", "Federal Register 2024-20864"),
+    ("2025-10-09", "BLM, \"in agreement with the project developers, cancelled the EIS process\"",
+     "BLM ePlanning project page, DOI-BLM-NV-B000-2022-0002-RMP-EIS"),
+    ("2026-03-04", "NV Energy gives Greenlink West an in-service date of May 2027", "NV Energy 2026 annual progress report to WECC"),
+]
+ESMERALDA_7_SOURCES = {
+    "blm_2021_release": "https://www.blm.gov/press-release/blm-host-virtual-public-meetings-proposed-solar-projects-near-esmeralda-substation",
+    "blm_2023_release": "https://www.blm.gov/press-release/blm-seeks-public-comment-proposed-esmeralda-7-solar-projects-nevada",
+    "eplanning": "https://eplanning.blm.gov/eplanning-ui/project/2020804/510",
+    "nv_energy_2026_progress_report": "https://www.wecc.org/sites/default/files/documents/progress_report/2026/NVE%202026%20APR.pdf",
+}
+ESMERALDA_7_PEIS = {
+    "document": "BLM, Esmeralda 7 Solar Project draft programmatic EIS, July 2024 (DOI-BLM-NV-B000-2022-0002-RMP-EIS)",
+    "alternative_dismissed": "Substation Capacity",
+    "quote": "The BLM has no discretion over power purchase agreements and cannot assume which projects will be able to "
+             "tie into the substation for the Greenlink West transmission line.",
+}
+
+
+def esmeralda_7(snapshot: Path, as_of: date) -> dict:
+    """The seven Esmeralda 7 filings as the snapshot records them, on the solar page's §1402 measure."""
+    serials = {s for s, _, _ in ESMERALDA_7_CASES}
+    applicants = {}
+    with open(snapshot / "project.csv", newline="") as f:
+        for p in csv.DictReader(f):
+            applicants[p["id"]] = p["applicant"]
+    found = {}
+    with open(snapshot / "agency_action.csv", newline="") as f:
+        for a in csv.DictReader(f):
+            if a["agency"] == "BLM" and a["docket_number"] in serials:
+                found[a["docket_number"]] = a | {"applicant": applicants[a["project_id"]]}
+    missing = serials - found.keys()
+    if missing:
+        sys.exit(f"Esmeralda 7: cases not in {snapshot.name}: {sorted(missing)}")
+    cases = []
+    for serial, legacy, name in ESMERALDA_7_CASES:
+        a = found[serial]
+        filed = date.fromisoformat(a["filed_date"])
+        # Same deadline as analysis/s1402_blm.py: 1 year, or 2 for an EIS, then more than 60 days past it.
+        years = 2 if a["review_tier"] == "eis" else 1
+        overdue_from = add_months(filed, 12 * years) + timedelta(days=61)
+        cases.append({
+            "serial": serial, "legacy_serial": legacy, "project": name, "applicant": a["applicant"],
+            "filed": filed.isoformat(), "outcome": a["outcome"], "review_tier": a["review_tier"] or None,
+            "overdue_from": overdue_from.isoformat(),
+            "overdue_from_if_eis": (add_months(filed, 24) + timedelta(days=61)).isoformat(),
+            "source_url": a["source_url"],
+        })
+    return {
+        "as_of": as_of.isoformat(),
+        "status": "draft",
+        "cases": cases,
+        "filed_first": min(c["filed"] for c in cases),
+        "filed_last": max(c["filed"] for c in cases),
+        "pending": sum(1 for c in cases if c["outcome"] == "pending"),
+        "with_review_tier": sum(1 for c in cases if c["review_tier"]),
+        "overdue_years": sorted({c["overdue_from"][:4] for c in cases}),
+        "overdue_years_if_eis": sorted({c["overdue_from_if_eis"][:4] for c in cases}),
+        "overdue_on_as_of": sum(1 for c in cases if c["outcome"] == "pending" and date.fromisoformat(c["overdue_from"]) <= as_of),
+        "record": [{"date": d, "event": e, "source": s} for d, e, s in ESMERALDA_7_RECORD],
+        "draft_peis": ESMERALDA_7_PEIS,
+        "sources": ESMERALDA_7_SOURCES,
+        "research": "docs/place-featured-leads.md",
+    }
+
+
 # ---------------------------------------------------------------- front door
 
 BILL = {
@@ -477,9 +567,13 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.out.resolve() == (SITE / "dist").resolve() and args.out.exists():
         shutil.rmtree(args.out)  # no stale files from an earlier layout get uploaded
+    # The solar page's figures.json adds the draft case study under its own key, last, so every existing key
+    # keeps its bytes; the root /figures.json leaves it out and stays byte-identical to the pre-v2 file.
+    e7 = esmeralda_7(snapshot, as_of)
     write_page(
-        "solar", "solar.html", fig,
+        "solar", "solar.html", fig | {"esmeralda_7": e7},
         f=fig,
+        e7=e7,
         solar=solar,
         lead=fig["solar_lead"],
         s36=fig["solar_status_36_months"],

@@ -2,8 +2,9 @@
 
 Worked Nov 26, 2026 from `docs/epic-grid-depth.md`. One commit per ticket, plus a first commit
 adding the epic, `docs/roadmap.md` and the retail map draft as found. **Not merged, not pushed,
-not deployed.** `/figures.json` and `/solar/figures.json` are still byte-identical to the deployed
-file (tested). All 182 tests pass. (The narrative-v2 review is in that branch's history.)
+not deployed.** `/figures.json` is still byte-identical to the deployed file (tested).
+`/solar/figures.json` adds one draft key, `esmeralda_7`; without it, it is byte-identical too (tested).
+All 184 tests pass. (The narrative-v2 review is in that branch's history.)
 
 ## Preview locally
 
@@ -86,6 +87,47 @@ Draft tag. No figures changed; the ERCOT comparison and its caveat are untouched
 - **Downloaded to your Downloads folder** (with your OK, Nov 27):
   `230427_Mineral Park Solar Draft VFAR_with_appendices.pdf`.
 
+## Follow-up: Esmeralda 7 case study on the solar page (draft)
+
+A new section, **"A case: the Esmeralda 7"** (`/solar/#esmeralda7`), between the 36-month table and
+the project-type charts. It has an inline Draft tag and uses only facts the leads doc lists as
+documented (BLM, Federal Register, NV Energy, MLRS).
+- **What it says:**
+  - Seven solar applications filed Jan 21 – Apr 28, 2021, planned around Greenlink West's
+    Esmeralda substation. It quotes BLM's Aug 2021 release, and notes that Smoky Valley's plan also
+    names existing facilities.
+  - All seven pending on Nov 17, 2026. On the page's §1402 measure, each has been overdue since
+    2022 (since 2023 even on the 2-year EIS deadline).
+  - The joint review ended in October 2025: the ePlanning quote ("in agreement with the project
+    developers, cancelled the EIS process").
+  - The draft PEIS quote on dropping the "Substation Capacity" alternative ("no discretion over
+    power purchase agreements…").
+  - Greenlink West is due mid-2027, citing NV Energy's March 2026 WECC report (May 2027).
+  - Links to the grid page's map (NV Energy, NorthernGrid).
+- **No causal claim:** a "What the record doesn't show" paragraph says the record doesn't show
+  whether either schedule affected the other. It also says no BLM reason for the cancellation was
+  found, and that the queue data can't be matched to the seven.
+- **Figures:** `solar/figures.json` gets `esmeralda_7`, added last. The build computes filing
+  dates, status, review tier, applicant and overdue dates from the snapshot, by case serial, and
+  fails if a serial is missing. The seven project names (BLM's Nov 2023 release), the dated record,
+  the PEIS quote and source URLs are constants in `site/build.py`. The root `/figures.json` does
+  not get the key.
+- **Tests:** the root file is still checked byte for byte. `solar/figures.json` is checked with
+  the added key removed, and the key must come last. A new test checks the seven cases, the Draft
+  tag, the grid link and the PEIS quote.
+- **Checked** at desktop width and at 400 px in dark mode, with no console errors. On a phone the
+  case table scrolls sideways inside its box, like the page's other wide tables.
+- **Left out on purpose (press only):**
+  - Interior's Oct 14, 2025 statement that it "did not cancel the project".
+  - The "after the summer of 2027" interview.
+  - The Segment 2 airspace delay.
+  - Developer brand names (Leeward, NextEra and others). The table shows the applicant of record
+    from MLRS instead.
+
+  Leaving out Interior's statement is a judgment call: a reader who knows it may see "the joint
+  review ended" as one-sided. "Ended" is accurate for the joint EIS.
+- **Not deployed.**
+
 ## Ticket 4: the §225(g)(2) wording for you to judge
 
 Passed text (S.Amdt. 6883), identical in S. 5653:
@@ -148,8 +190,12 @@ Nothing. These are partial:
    - NorthernGrid lists "members", not "enrolled parties".
    - EDAM's exact launch day.
    - Whether the Esmeralda 7 projects depend on Greenlink West's Esmeralda substation: a search summary says so, but BLM's Nov 2023 release doesn't.
-5. **Featured project:** none qualifies yet. The leads, in order:
+5. **Featured project:** Esmeralda 7 is now a draft case on the solar page, as a BLM-process
+   case. It is not a transmission case. None qualifies as a transmission case yet. The leads, in order:
    - Battle Born's BLM correspondence.
-   - The Esmeralda 7 PEIS record on Greenlink timing.
+   - The Esmeralda 7 PEIS record on Greenlink timing. The draft PEIS gives no Greenlink schedule.
    - The Arizona variance-area denials (Mineral Park, Fragrant Sage, Sevenmile).
-6. **Copy is draft:** the two starting-point passages above, the Colorado wording, "17 utilities and grid operators", the §225 lines, and the front door now saying "Southwest" with Colorado included.
+6. **Esmeralda 7 case study:** should Interior's press-reported statement (applicants to file
+   individual proposals) go in, attributed as press? Before it goes live, the leads doc also
+   suggests asking NV Energy or the developers about queue positions.
+7. **Copy is draft:** the Esmeralda 7 case study, the two starting-point passages above, the Colorado wording, "17 utilities and grid operators", the §225 lines, and the front door now saying "Southwest" with Colorado included.

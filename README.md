@@ -356,7 +356,8 @@ they never contact FERC, BLM or Postgres.
 from the live database: a front door (`index.html`), the grid page (`grid/`) and
 the BLM solar page (`solar/`). Each page's numbers are in a `figures.json`:
 `solar/` and `grid/` beside the page, the front door's in `overview/`. The root
-`figures.json` stays the solar figures, as it was before the site had pages. The solar page is computed from a snapshot. Snapshots live in `snapshots/<date>/` and stay out of git:
+`figures.json` stays the solar figures, as it was before the site had pages. `solar/figures.json` is the same
+plus a draft case study under `esmeralda_7`. The solar page is computed from a snapshot. Snapshots live in `snapshots/<date>/` and stay out of git:
 
 ```bash
 S=snapshots/$(date +%F); mkdir -p $S

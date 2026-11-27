@@ -51,6 +51,13 @@
 .multiples .m .x:first-child { text-align: left; } .multiples .m .x:last-child { text-align: right; }
 .multiples .m .note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
 
+.case blockquote { margin: 0 0 14px; padding: 2px 0 2px 14px; border-left: 3px solid var(--axis); font-size: 15px; color: var(--ink-2); }
+.case td .who { display: block; font-size: 12px; color: var(--muted); }
+.case table.record th, .case table.record td { text-align: left; white-space: normal; vertical-align: top; }
+.case table.record td:first-child { white-space: nowrap; min-width: 0; }
+.case table.record td:last-child { font-size: 13px; color: var(--ink-2); min-width: 140px; }
+.case blockquote cite { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
 .tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: var(--ink); color: var(--page); font-size: 13px; line-height: 1.4; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; }
 .tip.on { opacity: 1; }
 {% endblock %}
@@ -125,6 +132,34 @@
       <li>Each application is one BLM case serial. Large projects often hold several.</li>
     </ul>
   </figure>
+
+  <section class="case" id="esmeralda7" aria-labelledby="e7h">
+    <h2 id="e7h"><span class="draft inline">Draft</span>A case: the Esmeralda 7</h2>
+    <p>Seven solar right-of-way applications, filed with BLM between {{ e7.filed_first|isodate }} and {{ e7.filed_last|isodate }}, were planned around the Esmeralda substation on NV Energy's proposed Greenlink West transmission line. BLM's August 2021 release placed them “in the vicinity of the Esmeralda Substation and the proposed 525-kilovolt GreenLink West transmission line.” Each applicant's 2021 plan of development names the substation or the line as its planned connection; one, Smoky Valley, also names existing facilities as an option. All seven sit about 30 miles west of Tonopah, Nevada, in NV Energy's service territory and the NorthernGrid planning region (see <a href="{{ root }}grid/#mapcard">The grid</a>).</p>
+    <p>On {{ e7.as_of|isodate }}, {{ ('all ' ~ e7.pending) if e7.pending == e7.cases|length else (e7.pending ~ ' of the ' ~ e7.cases|length) }} were still pending. On this page's §1402 measure, each has been past its deadline since {{ e7.overdue_years|join('–') }}. BLM's records give {{ 'none of them' if e7.with_review_tier == 0 else e7.with_review_tier ~ ' of them' }} a review tier, so the deadline is 1 year from filing; each would also be past the 2-year EIS deadline, since {{ e7.overdue_years_if_eis|join('–') }}.</p>
+    <div class="tablewrap big"><table>
+      <thead><tr><th>Project <span class="small">(applicant of record)</span></th><th>BLM case</th><th>Filed</th><th>Status</th><th>Overdue since</th></tr></thead>
+      <tbody>{% for c in e7.cases %}<tr><td>{{ c.project }}<span class="who">{{ c.applicant }}</span></td><td><a href="{{ c.source_url }}">{{ c.serial }}</a><span class="who">{{ c.legacy_serial }}</span></td><td>{{ c.filed|isodate }}</td><td>{{ c.outcome|capitalize }}</td><td>{{ c.overdue_from|isodate }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p style="margin-top:16px">BLM reviewed the seven together, in one programmatic environmental impact statement (PEIS), and published the draft in July 2024. The final EIS and record of decision, scheduled for April and July 2025, were not issued. The joint review ended in October 2025: BLM's project page records that on October 9, BLM, “in agreement with the project developers, cancelled the EIS process.” BLM has not decided any of the seven applications, and its case records show no action on them since mid-2024.</p>
+    <p>The draft PEIS says the projects intend to connect at the Esmeralda substation. BLM considered an alternative that would have limited permits to the substation's expected capacity, and dropped it:</p>
+    <blockquote>“{{ e7.draft_peis.quote }}”<cite>BLM, draft PEIS, July 2024</cite></blockquote>
+    <p>The draft gives no in-service date for Greenlink West. The line's own record of decision was signed in September 2024, and it is due in mid-2027: NV Energy's March 2026 progress report to WECC gives an in-service date of May 2027.</p>
+    <p><strong>What the record doesn't show</strong> is whether Greenlink West's schedule has affected BLM's review, or whether BLM's review has affected the projects' grid connections. We found no BLM statement of why the review was cancelled. The public queue data (Berkeley Lab's <i>Queued Up</i>) anonymizes NV Energy's interconnection requests, so none can be matched to these seven.</p>
+    <figure>
+      <figcaption><div class="t">The public record</div><div class="d">Dated actions by BLM, the Federal Register and NV Energy.</div></figcaption>
+      <div class="tablewrap"><table class="record">
+        <thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead>
+        <tbody>{% for r in e7.record %}<tr><td>{{ r.date|isodate }}</td><td>{{ r.event }}</td><td>{{ r.source }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <ul class="fnote notes">
+        <li>Overdue: more than 60 days past a deadline of 1 year from filing, as in the §1402 chart above.</li>
+        <li>As everywhere on this page, the clock starts when BLM received each application, not when it was complete.</li>
+        <li>Project names are from BLM's <a href="{{ e7.sources.blm_2023_release }}">November 2023 release</a>; applicants, filing dates and status are from MLRS, as of {{ e7.as_of|isodate }}. Legacy case numbers are in parentheses.</li>
+        <li>Sources: BLM's <a href="{{ e7.sources.blm_2021_release }}">August 2021 release</a>, the <a href="{{ e7.sources.eplanning }}">ePlanning project page and draft PEIS</a>, and NV Energy's <a href="{{ e7.sources.nv_energy_2026_progress_report }}">2026 progress report</a>. These figures are in <a href="figures.json">figures.json</a> under <code>esmeralda_7</code>.</li>
+      </ul>
+    </figure>
+  </section>
 
   <h2 id="types">Decision timing by project type</h2>
   <p>The same 12-month measure for each BLM project type tracked here. Pipelines and transmission are limited to cases with an environmental assessment (EA) or EIS, which separates large projects from the many small lines in BLM's records.</p>

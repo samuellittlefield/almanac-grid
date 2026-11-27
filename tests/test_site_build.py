@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -29,10 +30,42 @@ def test_builds_every_page(dist):
         assert (dist / page).is_file(), page
 
 
+# Keys added to solar/figures.json after the deployed file. They come last, after every original key.
+SOLAR_ADDED_KEYS = ("esmeralda_7",)
+
+
+def _dump(figures: dict) -> bytes:
+    # The same serialization as site/build.py's write_json.
+    return json.dumps(figures, separators=(",", ":"), default=str, ensure_ascii=False).encode("utf-8")
+
+
 def test_solar_figures_are_byte_identical(dist):
-    # /figures.json keeps its pre-v2 URL and bytes; the solar page also links its own copy.
-    for path in ("figures.json", "solar/figures.json"):
-        assert hashlib.sha256((dist / path).read_bytes()).hexdigest() == SOLAR_FIGURES_SHA256, path
+    # /figures.json keeps its pre-v2 URL and bytes, with no added keys.
+    assert hashlib.sha256((dist / "figures.json").read_bytes()).hexdigest() == SOLAR_FIGURES_SHA256
+
+
+def test_solar_page_figures_keep_existing_keys_byte_identical(dist):
+    # solar/figures.json is the deployed file plus SOLAR_ADDED_KEYS: without them, the bytes are unchanged.
+    figures = json.loads((dist / "solar" / "figures.json").read_text(encoding="utf-8"))
+    assert list(figures)[-len(SOLAR_ADDED_KEYS):] == list(SOLAR_ADDED_KEYS)
+    existing = {k: v for k, v in figures.items() if k not in SOLAR_ADDED_KEYS}
+    assert hashlib.sha256(_dump(existing)).hexdigest() == SOLAR_FIGURES_SHA256
+
+
+def test_esmeralda_7_case_study(dist):
+    e7 = json.loads((dist / "solar" / "figures.json").read_text(encoding="utf-8"))["esmeralda_7"]
+    cases = e7["cases"]
+    assert len(cases) == 7 and len({c["serial"] for c in cases}) == 7
+    assert all(c["filed"].startswith("2021-") and c["outcome"] == "pending" for c in cases)
+    assert all(c["overdue_from"].startswith("2022-") for c in cases)
+    assert e7["pending"] == e7["overdue_on_as_of"] == 7
+    html = (dist / "solar" / "index.html").read_text()
+    section = html[html.index('id="esmeralda7"'):html.index('id="types"')]
+    assert 'class="draft inline">Draft<' in section
+    assert 'href="../grid/' in section
+    assert e7["draft_peis"]["quote"] in section
+    for c in cases:
+        assert c["serial"] in section, c["serial"]
 
 
 def test_solar_anchors_survive(dist):
