@@ -230,5 +230,5 @@ None of the three can be featured as a transmission case.
   - [BLM Arizona Solar Variances 2023/24 (ePlanning)](https://eplanning.blm.gov/eplanning-ui/project/2024049/510): *Mineral Park Solar Draft VFAR*, April 2023, downloaded Nov 27, 2026
   - [E&E News, May 24, 2024](https://www.eenews.net/articles/blm-reviews-arizona-solar-projects-in-development-wary-county/)
 - **NV Energy queue:** LBNL *Queued Up 2026* (local copy, `data/external/lbnl_queued_up_2026`).
-- **Esmeralda 7 draft PEIS:** saved to Downloads and read on Nov 27. The Mineral Park and
-  White Hills variance slides (4.97 MB) were not read; the full Mineral Park report covers them.
+- **Esmeralda 7 draft PEIS:** [ePlanning](https://eplanning.blm.gov/eplanning-ui/project/2020804/510), July 2024, downloaded and read Nov 27, 2026.
+  (The Mineral Park and White Hills variance slides were not read; the full Mineral Park report covers them.)
