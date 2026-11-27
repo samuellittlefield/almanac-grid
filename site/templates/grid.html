@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% from "path.html" import path_mini %}
 {% set inside = g.regions[:3]|sum(attribute='providers', start=[])|length %}
 {% set outside = g.regions[3:]|sum(attribute='providers', start=[])|length %}
-{% block title %}Almanac Grid · Who plans the Southwest's transmission{% endblock %}
+{% block title %}Almanac Grid · Who studies grid connections and plans new lines in the Southwest{% endblock %}
 {% block description %}Proposed power plants in Arizona, Colorado, Nevada, New Mexico and Utah have asked to connect {{ g.active_gw|round|int }} GW to the grid. A map of who studies those requests and who plans the lines they may need.{% endblock %}
 {% block footer_note %}Queue data through {{ g.queue_as_of|isodate }}{% endblock %}
 {% block css %}
@@ -67,9 +68,16 @@ svg.map { width: 100%; height: auto; display: block; }
 @media (prefers-reduced-motion: reduce) { .ba { transition: none; } }
 {% endblock %}
 {% block main %}
-  <p class="draft">Draft</p>
+  <aside class="here" aria-label="Where this page fits">
+    {{ path_mini([2, 3], root) }}
+    <div>
+      <p class="draft">Draft</p>
+      <p>This page covers gates 2 and 3 on <a href="{{ root }}#path">the path to power</a>: the grid connection and the new lines behind it.</p>
+      <p>It answers one question: who studies a project's grid connection, and who plans the lines it may need?</p>
+    </div>
+  </aside>
   <p class="kicker">Grid-connection requests · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
-  <h1>Who plans the Southwest's transmission</h1>
+  <h1>Who studies grid connections and plans new lines in the Southwest</h1>
   <p class="lede"><span class="draft inline">Draft</span>Developers of {{ term('proposed_project', 'proposed power plants') }} in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, totaling {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}. Almost none are built yet. Today each request is studied by the {{ term('utility') }} or {{ term('grid_operator', 'grid operator') }} whose lines it would join. That provider plans new {{ term('transmission_line', 'transmission lines') }} within its {{ term('planning_region', 'planning region') }}, or on its own if it belongs to none. This page records that starting point, before {{ term('baaja', 'BAAJA') }}, so that changes after it can be measured.</p>
   <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
 
@@ -98,8 +106,9 @@ svg.map { width: 100%; height: auto; display: block; }
   <h2 id="table"><span id="tbl-h">Queue by planning region</span></h2>
   <p class="sub" id="tbl-sub">Capacity of active grid-connection requests in AZ, CO, NM, NV and UT, by the region that plans the provider's transmission.</p>
   <div class="tablewrap"><table id="tbl"></table></div>
+  <p class="small" style="margin-top:12px"><span class="draft inline">Draft</span>Where gates 1 and 3 meet: the <a href="{{ root }}solar/#esmeralda7">Esmeralda 7</a>, seven solar projects in Nevada waiting on BLM permits, planned around a new line, Greenlink West.</p>
 
-  <h2 id="baaja">What BAAJA would change</h2>
+  <h2 id="baaja">What BAAJA would change at gate 3</h2>
   <div class="bill">
     <p>BAAJA (the Bipartisan American Affordability and Jobs Act) would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines. It passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</p>
     <ul>
@@ -112,8 +121,8 @@ svg.map { width: 100%; height: auto; display: block; }
   </div>
 
   <div class="cards">
-    <a class="card" href="{{ root }}solar/"><div class="t">Solar</div><div class="d">How BLM decides solar applications on federal land.</div></a>
-    <a class="card" href="{{ root }}"><div class="t">Overview</div><div class="d">What's at stake, in four numbers.</div></a>
+    <a class="card" href="{{ root }}solar/"><div class="k">Gate 1</div><div class="t">Solar</div><div class="d">How long BLM takes to decide whether a solar project can use federal land.</div></a>
+    <a class="card" href="{{ root }}#path"><div class="k">All gates</div><div class="t">The path to power</div><div class="d">How the gates fit together, and what BAAJA would change at each.</div></a>
   </div>
 
   <section class="method" id="method">

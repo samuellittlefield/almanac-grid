@@ -138,3 +138,16 @@ def test_path_to_power_graphic(dist):
         assert tag in fig, tag
     gates = json.loads((dist / "overview" / "figures.json").read_text())["path_to_power"]
     assert [g["n"] for g in gates] == [1, 2, 3, 4]
+
+
+def test_pages_say_which_gate_they_cover(dist):
+    import re
+
+    for page, gates in (("grid/index.html", ["Grid connection", "New lines"]), ("solar/index.html", ["Land permit"])):
+        html = (dist / page).read_text()
+        aside = html[html.index('class="here"'):html.index("</aside>")]
+        here = re.findall(r'<g class="mgate here">.*?\d\s+([A-Za-z ]+)</text>', aside, re.S)
+        assert here == gates, (page, here)
+        assert 'href="../#path"' in aside
+    grid = (dist / "grid" / "index.html").read_text()
+    assert 'href="../solar/#esmeralda7"' in grid

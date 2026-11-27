@@ -1,10 +1,8 @@
 {% extends "base.html" %}
+{% from "path.html" import path_mini %}
 {% block title %}Almanac Grid · BLM solar permitting{% endblock %}
 {% block description %}How long the Bureau of Land Management takes to decide solar, wind, geothermal, transmission and pipeline applications, 2016 to {{ as_of.strftime('%B %Y') }}. Free, from public BLM records.{% endblock %}
 {% block css %}
-.journey { border-left: 3px solid var(--axis); padding: 2px 0 2px 14px; margin: 0 0 28px; font-size: 15px; color: var(--ink-2); }
-.journey p { margin: 0 0 6px; }
-.journey .draft { margin: 0 0 6px; }
 .key { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
 .key.s1 { background: var(--s1); } .key.s2 { background: var(--s2); }
 .key.s3 { background: repeating-linear-gradient(90deg, var(--s3) 0 5px, transparent 5px 8px); }
@@ -63,14 +61,18 @@
 {% endblock %}
 {% block footer_note %}Data from public BLM records, as of {{ as_of.strftime('%B %-d, %Y') }}{% endblock %}
 {% block main %}
-  <aside class="journey" aria-label="Where this page fits">
-    <p class="draft">Draft</p>
-    <p>Proposed power projects in the Southwest must ask to connect to the grid, which <a href="{{ root }}grid/">The grid</a> maps. Solar projects on federal land also need a right-of-way from the Bureau of Land Management. This page tracks how long BLM takes to decide those applications, and compares solar with the other project types BLM permits.</p>
+  <aside class="here" aria-label="Where this page fits">
+    {{ path_mini([1], root) }}
+    <div>
+      <p class="draft">Draft</p>
+      <p>This page covers gate 1 on <a href="{{ root }}#path">the path to power</a>: the {{ term('land_permit', 'land permit') }}. Gates 2 and 3 are on <a href="{{ root }}grid/">The grid</a>.</p>
+      <p>It answers one question: how long does {{ term('blm', 'BLM') }} take to decide whether a solar project can use federal land?</p>
+    </div>
   </aside>
   <p class="kicker">Federal permitting decisions · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
   <h1>How long BLM takes to decide solar right-of-way applications</h1>
   <p class="lede">Of solar applications filed with the Bureau of Land Management in {{ lead.early.first }}–{{ lead.early.last }}, {{ lead.early.pct|pct }} were decided within 12 months. Of those filed in {{ lead.late.first }}–{{ lead.late.last }}, {{ lead.late.pct|pct }} were.</p>
-  <p class="sub">Almanac Grid is a free tracker of federal permitting outcomes, built from public agency records. This page covers BLM rights-of-way for solar, wind, transmission and pipelines, and geothermal leases.</p>
+  <p class="sub"><span class="draft inline">Draft</span>Solar right-of-way applications on BLM land, from public agency records. Wind, transmission, pipelines and geothermal leases appear near the end of the page for comparison.</p>
 
   <section class="readfirst" aria-labelledby="rf">
     <h2 id="rf">Read this first</h2>
@@ -79,12 +81,12 @@
       <li><strong>Solar and wind denial and withdrawal rates are lower bounds.</strong> BLM closed {{ solar.outcomes.outcome_unclear_pct|pct }} of the solar decisions here, and {{ f.groups[1].outcomes.outcome_unclear_pct|pct }} of the wind decisions, without recording a grant, rejection or withdrawal. Some of those were likely rejections or withdrawals.</li>
       <li><strong>"Decided" means any final disposition:</strong> granted, rejected, withdrawn, or closed. It is not the same as approved.</li>
       <li><strong>The numbers are small.</strong> {{ solar.cohorts|map(attribute='filed')|min }} to {{ solar.cohorts|map(attribute='filed')|max }} solar applications a year, and {{ f.groups[1].cohorts|map(attribute='filed')|min }} to {{ f.groups[1].cohorts|map(attribute='filed')|max }} for wind. A few cases move a year's percentage by several points.</li>
-      <li><strong>§1402 is part of BAAJA, which passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</strong> The deadline comparison below applies the bill's test to past years. Under the bill only patterns after enactment would count, so these figures are not a finding under it.</li>
+      <li><strong>{{ term('s1402', '§1402') }} is part of {{ term('baaja', 'BAAJA') }}, which passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</strong> The deadline comparison below applies the bill's test to past years. Under the bill only patterns after enactment would count, so these figures are not a finding under it.</li>
     </ul>
     <p class="small" style="margin:10px 0 0">Full definitions, sources and exclusions are in <a href="#method">Methodology</a>.</p>
   </section>
 
-  <h2 id="solar">Solar: decided within 12 months, by filing year</h2>
+  <h2 id="solar">How many solar applications BLM decides within a year</h2>
   <div class="stats">
     <div class="stat"><div class="label">Filed {{ lead.early.first }}–{{ lead.early.last }}</div><div class="value">{{ lead.early.pct|pct }}</div><div class="ctx">{{ lead.early.within }} of {{ lead.early.filed }} decided within 12 months</div></div>
     <div class="stat"><div class="label">Filed {{ lead.late.first }}–{{ lead.late.last }}</div><div class="value">{{ lead.late.pct|pct }}</div><div class="ctx">{{ lead.late.within }} of {{ lead.late.filed }} decided within 12 months</div></div>
@@ -99,7 +101,7 @@
     </table></div></details>
   </figure>
 
-  <h2 id="s1402">Solar applications past the §1402 deadline</h2>
+  <h2 id="s1402">How many open solar applications are past the §1402 deadline</h2>
   <p>§1402 is part of BAAJA, which passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law. It would compare, for each project type, the share of applications pending more than 60 days past their deadline with the same share over a lookback period of earlier years. Here the deadline is 1 year from filing, or 2 years for cases with an environmental impact statement (EIS). The chart shows that share for the open queue at the end of each year, next to two baselines: the previous 5 year ends pooled, which is the introduced text's lookback, and the previous 10 year ends pooled, the lookback in the Senate-passed version (S.Amdt. 6883 to H.R. 2347: “the 10 most recent calendar years”). The data starts in {{ 2016 }}, so {{ as_of.year }} is the only year with a full 10-year window. The gap holds under either lookback.</p>
   {% macro base_ctx(o) %}{{ o.overdue }} of {{ o.open }} open applications overdue.<br>Baseline, 5 years ({{ o.year - 5 }}–{{ o.year - 1 }}): {{ o.baseline|pct }}<br>Baseline, 10 years ({{ o.baseline_10.first }}–{{ o.baseline_10.last }}{% if o.baseline_10.years < 10 %}, the {{ o.baseline_10.years }} available{% endif %}): {{ o.baseline_10.pct|pct }}{% endmacro %}
   <div class="stats">
@@ -134,7 +136,8 @@
   </figure>
 
   <section class="case" id="esmeralda7" aria-labelledby="e7h">
-    <h2 id="e7h"><span class="draft inline">Draft</span>A case: the Esmeralda 7</h2>
+    <h2 id="e7h"><span class="draft inline">Draft</span>Where gates 1 and 3 meet: the Esmeralda 7</h2>
+    <p><span class="draft inline">Draft</span>This is the one case on the site where gate 1, a BLM land permit (still pending), meets gate 3, a new {{ term('transmission_line', 'transmission line') }} (Greenlink West, due in 2027). BLM reviews them separately: the draft environmental review below covers the seven projects, and the line had its own.</p>
     <p>Seven solar right-of-way applications, filed with BLM between {{ e7.filed_first|isodate }} and {{ e7.filed_last|isodate }}, were planned around the Esmeralda substation on NV Energy's proposed Greenlink West transmission line. BLM's August 2021 release placed them “in the vicinity of the Esmeralda Substation and the proposed 525-kilovolt GreenLink West transmission line.” Each applicant's 2021 plan of development names the substation or the line as its planned connection; one, Smoky Valley, also names existing facilities as an option. All seven sit about 30 miles west of Tonopah, Nevada, in NV Energy's service territory and the NorthernGrid planning region (see <a href="{{ root }}grid/#mapcard">The grid</a>).</p>
     <p>On {{ e7.as_of|isodate }}, {{ ('all ' ~ e7.pending) if e7.pending == e7.cases|length else (e7.pending ~ ' of the ' ~ e7.cases|length) }} were still pending. On this page's §1402 measure, each has been past its deadline since {{ e7.overdue_years|join('–') }}. BLM's records give {{ 'none of them' if e7.with_review_tier == 0 else e7.with_review_tier ~ ' of them' }} a review tier, so the deadline is 1 year from filing; each would also be past the 2-year EIS deadline, since {{ e7.overdue_years_if_eis|join('–') }}.</p>
     <div class="tablewrap big"><table>
@@ -161,7 +164,7 @@
     </figure>
   </section>
 
-  <h2 id="types">Decision timing by project type</h2>
+  <h2 id="types">For comparison: other project types on BLM land</h2>
   <p>The same 12-month measure for each BLM project type tracked here. Pipelines and transmission are limited to cases with an environmental assessment (EA) or EIS, which separates large projects from the many small lines in BLM's records.</p>
   <figure>
     <figcaption><div class="t">Share decided within 12 months of filing, by year filed, {{ f.groups[0].cohorts[0].year }}–{{ f.groups[0].cohorts[-1].year }}</div><div class="d">Same scale in every panel. Hover or focus a column for its numbers.</div></figcaption>
