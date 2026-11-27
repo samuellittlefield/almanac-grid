@@ -2,8 +2,8 @@
 {% from "path.html" import path_full %}
 {% set c = o.completion_pct %}
 {% set cgep = ext.cgep %}
-{% block title %}Almanac Grid · New power in the Southwest{% endblock %}
-{% block description %}Proposed power plants in Arizona, Colorado, Nevada, New Mexico and Utah have asked to connect {{ o.active_gw.value|round|int }} GW to the grid. Almost none are built yet. Free, from public records.{% endblock %}
+{% block title %}Almanac Grid · The path to power in the Southwest{% endblock %}
+{% block description %}A new power plant has to clear several gates before it runs. Almanac Grid measures two of them in the Southwest, records how they work today, and will track whether BAAJA changes them. Free, from public records.{% endblock %}
 {% block sources_anchor %}sources{% endblock %}
 {% block footer_note %}Queue data through {{ o.queue_as_of|isodate }}{% endblock %}
 {% block head %}
@@ -17,8 +17,6 @@
 </script>
 {% endblock %}
 {% block css %}
-.headline { font-size: clamp(52px, 12vw, 84px); font-weight: 650; line-height: 1; letter-spacing: -0.03em; margin: 8px 0 4px; }
-.headline small { font-size: .45em; font-weight: 600; margin-left: 4px; letter-spacing: 0; }
 .funnel { display: grid; gap: 14px; margin: 4px 0 0; }
 .funnel .step { display: grid; gap: 4px; }
 .funnel .lab { font-size: 15px; }
@@ -30,6 +28,7 @@
 .funnel .group { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
 .bill-list { padding-left: 20px; }
 .bill-list li { margin-bottom: 10px; }
+.bill-list .gate { font-weight: 650; }
 .cite { font-size: 13px; color: var(--muted); }
 .status { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; margin: 20px 0 0; }
 #sources ul { padding-left: 20px; font-size: 14px; color: var(--ink-2); }
@@ -38,22 +37,22 @@
 {% block main %}
   <p class="draft">Draft</p>
   <p class="kicker">Grid connection and federal permitting · Arizona, Colorado, Nevada, New Mexico and Utah</p>
-  <h1>Proposed power plants asking to connect to the Southwest's grid</h1>
-  <p class="headline">{{ o.active_gw.value|round|int }}<small>GW</small></p>
-  <p class="lede">of {{ term('proposed_project', 'proposed power plants and batteries') }} had asked to connect to the grid in Arizona, Colorado, Nevada, New Mexico and Utah at the end of {{ o.queue_as_of[:4] }}, in {{ o.active_requests.value|num }} {{ term('interconnection_request', 'grid-connection requests') }}. Almost none are built yet.</p>
+  <h1>The path to power in the Southwest</h1>
+  <p class="lede">A new power plant has to clear several gates before it runs. Almanac Grid measures two of them in five Southwest states, records how they work today, and will track whether {{ term('baaja', 'BAAJA') }}, a bill now in Congress, changes them.</p>
 
   <figure id="path" class="pathfig">
-    <figcaption><div class="t"><span class="draft inline">Draft</span>The path to power</div><div class="d">What a proposed power plant has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
+    <figcaption><div class="t">The path to power</div><div class="d">What a {{ term('proposed_project', 'proposed power plant') }} has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
     {{ path_full(root) }}
     <p class="ptp-funnel" aria-label="How far today's requests get"><span><b>{{ o.active_gw.value|round|int }} GW</b> requested</span><span class="arrow" aria-hidden="true">→</span><span><b>{{ o.ia_executed_gw.value|round|int }} GW</b> with a signed agreement</span><span class="arrow" aria-hidden="true">→</span><span>about <b>{{ c.southwest.value|round|int }}%</b> of {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }} requests built</span></p>
   </figure>
 
-  <h2 id="funnel">How much gets built</h2>
-  <p>A request in the queue is a proposal, not a power plant. The chart shows how much of today's queue has reached the next step, a signed agreement, and how much of the capacity requested in earlier years was built.</p>
+  <h2 id="funnel">Gate 2 today: how far proposed plants get</h2>
+  <p>At the end of {{ o.queue_as_of[:4] }}, proposed power plants and batteries in Arizona, Colorado, Nevada, New Mexico and Utah had {{ o.active_requests.value|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, for {{ o.active_gw.value|round|int }} {{ term('gigawatt', 'gigawatts (GW)') }}. Together they are called {{ term('queue', 'the queue') }}.</p>
+  <p>These are proposals. Almost none are built yet, and they are not built plants waiting for a wire. In the past, about 1 in {{ o.plain.built_one_in }} gigawatts requested in these states got built.</p>
   <figure>
-    <figcaption><div class="t">From request to power plant, Southwest</div><div class="d">Capacity in {{ term('gigawatt', 'gigawatts (GW)') }}. The first two bars are today's queue; the last three are what happened to older requests.</div></figcaption>
+    <figcaption><div class="t">From request to power plant, Southwest</div><div class="d">Capacity in GW. The first two bars are today's queue. The last three show what happened to older requests.</div></figcaption>
     <div class="funnel">
-      <div class="step"><div class="lab"><b>{{ o.active_gw.value|round|int }} GW</b> requested by proposed projects still in {{ term('queue', 'the queue') }} (end of {{ o.queue_as_of[:4] }})</div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ o.active_gw.value|round|int }} GW</b> requested by proposed projects still in the queue (end of {{ o.queue_as_of[:4] }})</div><div class="track"><div class="fill" style="width:100%"></div></div></div>
       <div class="step"><div class="lab"><b>{{ o.ia_executed_gw.value|round|int }} GW</b> of it has a signed {{ term('interconnection_agreement', 'interconnection agreement') }} ({{ o.ia_executed_pct.value|pct }})</div><div class="track"><div class="fill" style="width:{{ o.ia_executed_pct.value }}%"></div></div></div>
       <hr>
       <div class="group">Of capacity requested {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }}, share built by the end of {{ o.queue_as_of[:4] }}</div>
@@ -61,25 +60,26 @@
       <div class="step"><div class="lab"><b>{{ c.us.value|pct(1) }}</b> United States</div><div class="track"><div class="fill alt" style="width:{{ c.us.value }}%"></div></div></div>
       <div class="step"><div class="lab"><b>{{ c.ercot.value|pct(1) }}</b> ERCOT (most of Texas)</div><div class="track"><div class="fill alt" style="width:{{ c.ercot.value }}%"></div></div></div>
     </div>
-    <p class="fnote">ERCOT also connects projects through a different, faster interconnection process than the rest of the country, so the gap between it and the Southwest does not show what causes the difference. Shares are by capacity, not by number of requests.</p>
+    <p class="fnote">ERCOT also connects projects through a different, faster process than the rest of the country, so the gap between it and the Southwest does not show what causes the difference. Shares are by capacity, not by number of requests.</p>
   </figure>
 
-  <h2 id="baaja">What BAAJA would change for transmission</h2>
-  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, would change how new interregional power lines are planned, sited and paid for. In both the introduced text (S. 5653) and the Senate-passed text, these are {{ bill.transmission_sections }}:</p>
+  <h2 id="baaja">What BAAJA would change, gate by gate</h2>
+  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, would change two of the gates:</p>
   <ul class="bill-list">
-    <li><strong>Joint planning between regions.</strong> Neighboring planning regions would have to plan lines between them together. FERC would set the standards; the regions would run the studies and pick the lines.</li>
-    <li><strong>FERC backstop siting.</strong> If states deny or do not act on a qualifying line, FERC could site it instead.</li>
-    <li><strong>Costs to those who benefit.</strong> The cost of a selected line would be allocated to the customers who benefit from it, under FERC review.</li>
+    <li><span class="gate">Gate 1, land permit.</span> {{ term('s1402', '§1402') }} would set deadlines for federal permit decisions, such as {{ term('blm', 'BLM') }}'s, and let developers sue over a pattern of missed deadlines. The <a href="solar/#s1402">Solar</a> page applies its test to BLM's past solar decisions.</li>
+    <li><span class="gate">Gate 3, new lines.</span> {{ term('s225', '§225') }} would require neighboring {{ term('planning_region', 'planning regions') }} to plan lines between them together, with costs assigned to the customers who benefit. Another section, §2101, would let {{ term('ferc', 'FERC') }} permit a qualifying line if states deny it or do not act.</li>
   </ul>
-  <p>How much this would change is uncertain. Columbia University's Center on Global Energy Policy cites estimates that, by {{ cgep.estimate.year }}, reforms similar to the bill's could enable about {{ cgep.estimate.wind_solar_storage_gw }} GW more wind, solar and battery storage and {{ cgep.estimate.interregional_transmission_gw }} GW more interregional transmission capacity than under business as usual. These are modeled estimates, not a forecast of this bill.</p>
-  <p><span class="draft inline">Draft</span>The bill's joint planning between regions has no track record yet, so Almanac Grid tracks <a href="grid/">the starting point</a>: how the Southwest plans transmission and connects new power today, before the bill.</p>
+  <p>How much this would change is uncertain. Columbia University's Center on Global Energy Policy cites estimates that, by {{ cgep.estimate.year }}, reforms like the bill's could enable about {{ cgep.estimate.wind_solar_storage_gw }} GW more wind, solar and battery storage, and {{ cgep.estimate.interregional_transmission_gw }} GW more transmission between regions. These are modeled estimates, not a forecast of this bill.</p>
   <p class="cite">Sources: bill text on congress.gov; <a href="{{ ext.ifp.url }}">{{ ext.ifp.publisher }}, “{{ ext.ifp.title }}”</a>; <a href="{{ cgep.url }}">{{ cgep.publisher }}</a>.</p>
   <p class="status"><strong>Status:</strong> passed the Senate on {{ bill.passed_senate|isodate }} ({{ bill.senate_vote }}), as an amendment ({{ bill.senate_amendment }}) to {{ bill.vehicle }}. The House has not voted on the Senate version. It is not law. <span class="small">Checked on <a href="{{ bill.status_url }}">congress.gov</a> {{ bill.status_checked|isodate }}.</span></p>
 
+  <h2 id="start">The starting point</h2>
+  <p>None of these changes has a track record yet. Almanac Grid records how the gates work today, before the bill, so that any change can be measured.</p>
+
   <h2 id="next">Where to next</h2>
   <div class="cards">
-    <a class="card" href="grid/"><div class="t">The grid</div><div class="d">Who plans the transmission every project needs: a map of the Southwest's grid territories and planning regions.</div></a>
-    <a class="card" href="solar/"><div class="t">Solar</div><div class="d">How long the Bureau of Land Management takes to decide solar applications on federal land.</div></a>
+    <a class="card" href="grid/"><div class="k">Gates 2 and 3</div><div class="t">The grid</div><div class="d">Who studies a project's grid connection, and who plans the lines it may need.</div></a>
+    <a class="card" href="solar/"><div class="k">Gate 1</div><div class="t">Solar</div><div class="d">How long BLM takes to decide whether a solar project can use federal land.</div></a>
   </div>
   <p class="small" id="moved" style="margin-top:20px">Looking for the BLM solar permitting page that used to be here? It is now <a href="solar/">Solar</a>, and links to its sections, such as <a href="solar/#s1402">§1402</a>, still work.</p>
 

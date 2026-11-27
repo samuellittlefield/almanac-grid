@@ -660,6 +660,9 @@ def main(argv: list[str] | None = None) -> None:
     shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
     # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
     over = overview_figures(grid) | {
+        # Plain-language restatements of figures above: 8.3% built is about 1 in 12.
+        "plain": {"built_one_in": round(100 / grid["completion"]["southwest"]["pct"]),
+                  "built_one_in_from": "completion_pct.southwest"},
         "path_to_power": [{k: g[k] for k in ("n", "name", "wide", "measured", "bill", "page")} for g in PATH_GATES],
         "glossary": glossary,
     }

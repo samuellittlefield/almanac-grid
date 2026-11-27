@@ -81,6 +81,7 @@ ul.fnote li { margin: 0 0 4px; }
 .card .t { font-weight: 650; font-size: 18px; }
 .card .t::after { content: " \2192"; }
 .card .d { font-size: 15px; color: var(--ink-2); margin-top: 4px; }
+.card .k { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--s1); margin-bottom: 2px; }
 
 details { margin-top: 10px; font-size: 14px; }
 summary { cursor: pointer; color: var(--ink-2); }
