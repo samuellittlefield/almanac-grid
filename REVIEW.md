@@ -124,8 +124,8 @@ documented (BLM, Federal Register, NV Energy, MLRS).
   - Developer brand names (Leeward, NextEra and others). The table shows the applicant of record
     from MLRS instead.
 
-  Leaving out Interior's statement is a judgment call: a reader who knows it may see "the joint
-  review ended" as one-sided. "Ended" is accurate for the joint EIS.
+  Interior's statement stays out (Samuel's call, Nov 27): it is press-only. "Ended" is accurate
+  for the joint EIS.
 - **Not deployed.**
 
 ## Ticket 4: the §225(g)(2) wording for you to judge
@@ -195,7 +195,6 @@ Nothing. These are partial:
    - Battle Born's BLM correspondence.
    - The Esmeralda 7 PEIS record on Greenlink timing. The draft PEIS gives no Greenlink schedule.
    - The Arizona variance-area denials (Mineral Park, Fragrant Sage, Sevenmile).
-6. **Esmeralda 7 case study:** should Interior's press-reported statement (applicants to file
-   individual proposals) go in, attributed as press? Before it goes live, the leads doc also
-   suggests asking NV Energy or the developers about queue positions.
+6. **Esmeralda 7 case study:** before it goes live, the leads doc suggests asking NV Energy or
+   the developers about queue positions. (Interior's press-reported statement stays out: decided.)
 7. **Copy is draft:** the Esmeralda 7 case study, the two starting-point passages above, the Colorado wording, "17 utilities and grid operators", the §225 lines, and the front door now saying "Southwest" with Colorado included.
