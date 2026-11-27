@@ -39,6 +39,10 @@ balancing_area:
   term: Balancing area (balancing authority)
   def: The territory in which one organization keeps electricity supply and demand matched minute by minute. A small utility often sits inside a larger utility’s balancing area.
 
+rto:
+  term: RTO (regional transmission organization)
+  def: A grid operator that also runs a wholesale power market across many utilities’ territories. SPP is one. Its RTO expanded into the West on April 1, 2026.
+
 land_permit:
   term: Land permit (right-of-way)
   def: Permission to build on and use a site. On federal land, a right-of-way from the Bureau of Land Management grants it. On other land, state or local governments decide.
