@@ -416,6 +416,22 @@ BILL_GATE_2 = {
                     "penalties under §316A"},
     ],
 }
+# SPP already runs a consolidated process: FERC accepted it before the bill. Order cited from NEPOOL counsel's
+# memo (Mar 25, 2026) and SPP's release (Mar 16, 2026); FERC's eLibrary copy needs a browser session.
+SPP_CPP = {
+    "name": "SPP Consolidated Planning Process",
+    "what": "merges SPP's regional transmission planning with its generator interconnection studies",
+    "accepted": "2026-03-13",
+    "effective": "2026-03-01",
+    "citation": "Southwest Power Pool, Inc., 194 FERC ¶ 61,192 (2026)",
+    "docket": "ER26-414",
+    "spp_release_url": "https://spp.org/news-list/ferc-approves-spp-s-groundbreaking-transmission-planning-proposal/",
+    "order_url": "https://elibrary.ferc.gov/eLibrary/filedownload?fileid=2C7F37C2-F6F0-C962-88BE-9CE9B7A00000",
+    "citation_source": "https://www.iso-ne.com/static-assets/documents/100033/nepool_counsel_memo_ferc_order_accepting_spp_consolidated_planning_proposal.pdf",
+    "rto_west_requests": "not confirmed: SPP's 2024 filings (ER24-2184/2185) said it would work to move expansion members' "
+                         "requests into its process from the April 1, 2026 effective date, possibly processing East and "
+                         "West separately; no SPP document found that says what happened",
+}
 GRID_BILL = {
     "section": "§2103: new Federal Power Act §225 (planning), in S. 5653 as introduced and in S.Amdt. 6883 as passed by the Senate",
     "checked": "2026-11-26",
@@ -569,16 +585,16 @@ def line_chart(group: dict) -> Markup:
 # The spine every page hangs on: the gates a proposed power plant has to clear. They run in parallel, and a
 # project can fail at any of them. Drawn by templates/path.html; listed in overview/figures.json. Draft copy.
 PATH_GATES = [
-    {"n": 1, "name": "Land permit", "measured": "measures", "bill": "BAAJA §1402", "href": "solar/", "page": "Solar",
+    {"n": 1, "name": "Land permit", "measured": "measures", "bill": "BAAJA: deadlines", "bill_sections": "BAAJA §1402", "href": "solar/", "page": "Solar",
      "wide": "Permission to use the site. BLM decides on federal land.",
      "sub": ["Permission to use the site.", "BLM decides on federal land."]},
-    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "BAAJA §2106, 2110, 2111", "href": "grid/", "page": "The grid",
+    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "BAAJA: queue rules", "bill_sections": "BAAJA §2106, §2110 and §2111", "href": "grid/", "page": "The grid",
      "wide": "The utility or grid operator studies it and signs an agreement.",
      "sub": ["The utility or grid operator studies", "the project and signs an agreement."]},
-    {"n": 3, "name": "New lines", "measured": "maps", "bill": "BAAJA §225", "href": "grid/#mapcard", "page": "The grid",
+    {"n": 3, "name": "New lines", "measured": "maps", "bill": "BAAJA: joint planning", "bill_sections": "BAAJA §225", "href": "grid/#mapcard", "page": "The grid",
      "wide": "When the grid is full, new transmission lines are needed.",
      "sub": ["When the grid is full, new", "transmission lines are needed."]},
-    {"n": 4, "name": "Buyer and financing", "measured": "", "bill": "", "href": "", "page": "",
+    {"n": 4, "name": "Buyer and financing", "measured": "", "bill": "", "bill_sections": "", "href": "", "page": "",
      "wide": "A utility or other customer signs to buy the power. Not measured.",
      "sub": ["A utility or other customer signs", "to buy the power. Not measured."]},
 ]
@@ -696,8 +712,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     verify(GRID_OUT)
     grid = json.loads((GRID_OUT / "figures.json").read_text())
-    grid_page = grid | {"bill": GRID_BILL, "bill_gate_2": BILL_GATE_2}
-    write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL, b2=BILL_GATE_2)
+    grid_page = grid | {"bill": GRID_BILL, "bill_gate_2": BILL_GATE_2, "spp_cpp": SPP_CPP}
+    write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL, b2=BILL_GATE_2, cpp=SPP_CPP)
     shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
     shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
     # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
@@ -706,7 +722,7 @@ def main(argv: list[str] | None = None) -> None:
         # Plain-language restatements of figures above: 8.3% built is about 1 in 12.
         "plain": {"built_one_in": round(100 / grid["completion"]["southwest"]["pct"]),
                   "built_one_in_from": "completion_pct.southwest"},
-        "path_to_power": [{k: g[k] for k in ("n", "name", "wide", "measured", "bill", "page")} for g in PATH_GATES],
+        "path_to_power": [{k: g[k] for k in ("n", "name", "wide", "measured", "bill", "bill_sections", "page")} for g in PATH_GATES],
         "glossary": glossary,
     }
     # The front door's figures live in overview/, so /figures.json can stay the solar figures it always was.

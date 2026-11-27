@@ -327,5 +327,23 @@
     "pct": 12.8
    }
   }
+ },
+ "transmission_organizations": {
+  "label": "Active queue held by CAISO and SPP, the Transmission Organizations (FPA §3(29)) that BAAJA §2106 would reach, end of 2025; and, separately, by the utilities that joined SPP's RTO on April 1, 2026",
+  "caiso_spp_gw": 50,
+  "caiso_spp_pct": 19.2,
+  "caiso_spp": {
+   "CAISO": 39.7,
+   "SPP": 10.3
+  },
+  "spp_rto_west_members_gw": 14.3,
+  "spp_rto_west_members_pct": 5.5,
+  "spp_rto_west_members": {
+   "Tri-State": 11.3,
+   "Platte River": 1.6,
+   "Colo. Springs": 1.4
+  },
+  "of_active_gw": 260.1,
+  "note": "Queue data predate SPP's RTO West (April 1, 2026). Whether requests in RTO West members' areas now go through SPP's generator interconnection process was not confirmed from SPP's tariff or documents."
  }
 }

@@ -294,7 +294,33 @@ def figures(df: pd.DataFrame, ent: dict, data: dict, sums: dict) -> dict:
             **four,
         },
     }
+    out["transmission_organizations"] = transmission_organizations(data["providers"], out["active_gw"])
     return jsnum(out)
+
+
+def transmission_organizations(providers: dict, active_gw: float) -> dict:
+    """BAAJA §2106 (new FPA §228 in the Senate-passed text) reaches Transmission Organizations only: here CAISO
+    and SPP. The queue is as of the end of 2025, before SPP's RTO expanded west (April 1, 2026), so the SPP RTO West
+    members' own queues are a separate line: whether their requests now go through SPP's process is not confirmed.
+    Provider totals are the rounded ones the page's headline adds up."""
+    q = {p["short"]: p["q"]["gw"] for p in providers.values() if p.get("q")}
+    own = {k: q[k] for k in ("CAISO", "SPP")}
+    west = {p["short"]: p["q"]["gw"] for p in providers.values()
+            if p.get("q") and p["market"] == "spprto" and p["short"] != "SPP"}
+    own_gw, west_gw = round1(sum(own.values())), round1(sum(west.values()))
+    return {
+        "label": "Active queue held by CAISO and SPP, the Transmission Organizations (FPA §3(29)) that BAAJA §2106 would "
+                 "reach, end of 2025; and, separately, by the utilities that joined SPP's RTO on April 1, 2026",
+        "caiso_spp_gw": own_gw,
+        "caiso_spp_pct": round(100 * own_gw / active_gw, 1),
+        "caiso_spp": own,
+        "spp_rto_west_members_gw": west_gw,
+        "spp_rto_west_members_pct": round(100 * west_gw / active_gw, 1),
+        "spp_rto_west_members": dict(sorted(west.items(), key=lambda kv: -kv[1])),
+        "of_active_gw": active_gw,
+        "note": "Queue data predate SPP's RTO West (April 1, 2026). Whether requests in RTO West members' areas now go "
+                "through SPP's generator interconnection process was not confirmed from SPP's tariff or documents.",
+    }
 
 
 def main() -> None:

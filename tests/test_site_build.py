@@ -135,8 +135,11 @@ def test_path_to_power_graphic(dist):
         assert f'id="{layout}-t"' in fig and f'id="{layout}-d"' in fig
     assert fig.count('href="solar/"') == 2 and fig.count('href="grid/"') == 2
     # pills, in both layouts: Almanac measures gates 1 and 2 and maps gate 3; the bill touches gates 1, 2 and 3
-    for tag, n in (("BAAJA §1402", 2), ("BAAJA §2106, 2110, 2111", 2), ("BAAJA §225", 2), ("Almanac measures", 4), ("Almanac maps", 2)):
+    for tag, n in (("BAAJA: deadlines", 2), ("BAAJA: queue rules", 2), ("BAAJA: joint planning", 2), ("Almanac measures", 4), ("Almanac maps", 2)):
         assert fig.count(f">{tag}</text>") == n, tag
+    # section numbers stay in the gates' link text
+    for sections in ("BAAJA §1402 would change it", "BAAJA §2106, §2110 and §2111 would change it", "BAAJA §225 would change it"):
+        assert fig.count(sections) == 2, sections
     assert "ptp-funnel" not in html  # the strip beside the graphic was removed; the funnel chart stays
     assert 'class="funnel"' in html
     gates = json.loads((dist / "overview" / "figures.json").read_text())["path_to_power"]
@@ -169,3 +172,15 @@ def test_gate_2_bill_sections(dist):
     section = grid[grid.index('id="baaja-gate2"'):grid.index('id="baaja-gate3"')]
     assert b2["passed_text_url"] in section and b2["introduced_text_url"] in section
     assert "sufficient to deter speculative projects" in section
+
+
+def test_transmission_organizations_share(dist):
+    # §2106 reaches Transmission Organizations only: CAISO and SPP. Their share is in grid/figures.json and on the page.
+    g = json.loads((dist / "grid" / "figures.json").read_text())
+    to = g["transmission_organizations"]
+    assert list(g)[-4:] == ["transmission_organizations", "bill", "bill_gate_2", "spp_cpp"]
+    assert to["caiso_spp_gw"] == round(sum(to["caiso_spp"].values()), 1)
+    assert to["caiso_spp_pct"] == round(100 * to["caiso_spp_gw"] / g["active_gw"], 1)
+    html = (dist / "grid" / "index.html").read_text()
+    section = html[html.index('id="baaja-gate2"'):html.index('id="baaja-gate3"')]
+    assert f'{to["caiso_spp_gw"]:.1f} GW' in section and "194 FERC ¶ 61,192" in section

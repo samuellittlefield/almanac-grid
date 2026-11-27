@@ -1,9 +1,9 @@
 # Review: One narrative spine (branch `narrative-spine`, from `grid-depth`)
 
 Worked Nov 27, 2026 from `docs/epic-narrative-spine.md`. There is one commit per ticket, plus a first commit adding the epic.
-**Not merged, not pushed, not deployed.** All 189 tests pass. (The grid-depth review is in that branch's history.)
+**Not merged, not pushed, not deployed.** All 190 tests pass. (The grid-depth review is in that branch's history.)
 
-- **Figures:** `/figures.json` and `/solar/figures.json` are byte-identical (tested). `grid/figures.json` keeps every existing key and adds `bill_gate_2` at the end.
+- **Figures:** `/figures.json` and `/solar/figures.json` are byte-identical (tested). `grid/figures.json` keeps every existing key byte for byte and adds `transmission_organizations` (computed by `build_grid.py`), `bill`, `bill_gate_2` and `spp_cpp` at the end.
 - **New keys:** `overview/figures.json` adds four keys at the end: `bill_gate_2`, `plain`, `path_to_power` and `glossary`. The front door's own test needs these, because every number on that page must appear in this file.
 - **Map data:** `grid/data.json` changes only Black Hills' note text (Ticket 5).
 
@@ -88,11 +88,43 @@ The gates live in one place, `PATH_GATES` in `site/build.py`. They feed the grap
 
 **Where it shows (all Draft):**
 - **Front door:** a gate 2 line in "What BAAJA would change, gate by gate" (now "three of the gates").
-- **Graphic:** a "BAAJA §2106, 2110, 2111" tag at gate 2. In the stacked layout it sits on its own row.
+- **Graphic:** a BAAJA tag at gate 2 (now "BAAJA: queue rules"; see the next follow-up).
 - **Funnel note:** "BAAJA §2106 would add withdrawal penalties meant to deter speculative requests. This chart does not show which requests are speculative, and Almanac Grid makes no forecast of what the penalties would change."
 - **Grid page:** a "Gate 2" subsection with quotes and a citation note on what changed between the texts.
 
 **Funnel strip** beside the graphic: removed. The full funnel chart stays.
+
+## Follow-up 2: §2106 in the Southwest, plain graphic tags (Nov 27)
+
+**Framing kept:** Transmission Organizations only, so CAISO and SPP here.
+
+**(a) SPP's existing process.** On March 13, 2026, FERC accepted SPP's Consolidated Planning Process, which merges SPP's regional transmission planning with its generator interconnection studies: *Southwest Power Pool, Inc.*, 194 FERC ¶ 61,192 (2026), Docket ER26-414.
+- **Where the details come from:**
+  - The date and the description are from SPP's March 16 release, which says the order was issued March 13 and took effect March 1, 2026.
+  - The FERC Reports citation and docket are from NEPOOL counsel's March 25 memo summarizing the order.
+  - FERC's eLibrary copy of the order returns a browser-only page, so I didn't read the order itself. Troutman's write-up dates the order March 19, which is the FERC open meeting where the commissioners discussed it. The other sources say March 13.
+- **On the Grid page** (Draft): one bullet states the acceptance and that the passed text lets FERC find a current or comparable process compliant (§228(d)). It makes no prediction.
+- **Data:** the details are in `SPP_CPP` in `site/build.py` and in `spp_cpp` in `grid/figures.json`.
+
+**(b) Requests in SPP's western members' areas: not confirmed, so the pages don't say.**
+- SPP's 2024 RTO-expansion filings (FERC's Oct 3, 2024 deficiency letter and SPP's July 24, 2024 answer, ER24-2184/2185) say SPP was "working to consolidate" the expansion members' requests into its own generator interconnection process "beginning on the effective date". They also say SPP might ask to process Eastern and Western requests separately until it cleared its backlog.
+- SPP's RTO Expansion page and its 2026 market-participant transition plan don't address generator interconnection at all.
+- I found no SPP document saying what actually happened after April 1, 2026.
+
+**(c) Share of the five-state queue** (end of 2025, new key `transmission_organizations` in `grid/figures.json`, computed in `build_grid.py`):
+
+| | GW | Share of 260.1 GW |
+|---|--:|--:|
+| CAISO 39.7 + SPP 10.3 | **50.0** | **19.2%** |
+| SPP RTO West members' own queues: Tri-State 11.3, Platte River 1.6, Colorado Springs 1.4 | 14.3 | 5.5% |
+
+- **Why the two rows are separate:** the queue data predate April 1, 2026, and (b) is unconfirmed. The page says "50.0 GW, 19%", then "another 14.3 GW (6%) … joined SPP's RTO on April 1, 2026, after these data". The totals add the same rounded provider figures the headline uses.
+- **No other keys changed:** every existing key in the grid figures is unchanged, checked by comparing the file before and after.
+
+**Graphic tags:**
+- The tags are now plain labels: gate 1 "BAAJA: deadlines", gate 2 "BAAJA: queue rules", gate 3 "BAAJA: joint planning". All three fit on one row at 400 px.
+- Section numbers stay in each gate's link text, for example "BAAJA §2106, §2110 and §2111 would change it", and on the Grid page.
+- The front door's gate 2 line now reads "each grid operator (here, CAISO and SPP)".
 
 ## Ticket 5: decided
 
@@ -117,11 +149,10 @@ Samuel confirmed all three defaults on Nov 27, 2026. They stand as built.
 - **Follow-up:** the graphic at 1200 px (dark) and 400 px (light) shows no overflow, and the Grid page has no console errors.
 - **Links:** all 100 internal links and anchors resolve, including the links on the SVG gates.
 - **Keyboard:** checked on term popups (Enter, Space, Escape) and on the graphic's gate links, which show a focus ring.
-- **Tests:** 189 pass. The new tests cover glossary links, "waiting to connect" staying gone, the graphic's structure, the "you are here" panels, and the gate 2 bill sections and their citations.
+- **Tests:** 190 pass. The new tests cover glossary links, "waiting to connect" staying gone, the graphic's structure, the "you are here" panels, the gate 2 bill sections and their citations, and the CAISO/SPP share (in the JSON and on the page).
 
 ## Open questions for Samuel
 
 1. **Glossary wording.** In particular, check gigawatt (the 810,000-homes comparison), grid operator, RTO, and the plain description of §1402.
-2. **§2106's reach in the Southwest.** The passed text applies it to grid operators only, so the pages say it reaches CAISO and SPP, not utilities like APS, PNM or NV Energy. Is that framing right? I did not check whether SPP now studies the grid-connection requests of its RTO West members (Tri-State and others), so the pages don't say.
-3. **The gate 2 pill** in the graphic reads "BAAJA §2106, 2110, 2111". A shorter label would mean dropping section numbers.
-4. **All new copy is Draft:** the thesis, the graphic, the glossary, the "you are here" panels, the Esmeralda opener, the headings, and the gate 2 copy on both pages and the funnel note.
+2. **SPP's western members' requests.** Not confirmed (see the second follow-up). If you want the page to say whether Tri-State's and the others' requests now go through SPP, the next sources are the FERC orders in ER24-2184/2185, or a question to SPP.
+3. **All new copy is Draft:** the thesis, the graphic, the glossary, the "you are here" panels, the Esmeralda opener, the headings, and the gate 2 copy on both pages and the funnel note.
