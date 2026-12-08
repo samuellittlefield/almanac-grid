@@ -1,0 +1,345 @@
+{
+ "source": {
+  "queue": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, project-level data through 2025 (CC BY 4.0)",
+  "queue_url": "https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics",
+  "input_sha256": {
+   "lbnl_queued_up_2026/lbnl_ix_queue_data_file_thru2025.xlsx": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6"
+  }
+ },
+ "queue_as_of": "2025-12-31",
+ "cohort": [
+  2000,
+  2020
+ ],
+ "ia_coverage_min_pct": 80,
+ "regions": [
+  {
+   "key": "southwest",
+   "label": "Southwest",
+   "covers": "Arizona, Colorado, Nevada, New Mexico and Utah",
+   "active_gw": 260.3,
+   "active_requests": 918,
+   "by_type_gw": {
+    "solar": 131.7,
+    "wind": 20.9,
+    "storage": 65.2,
+    "gas": 16.9,
+    "other": 25.6
+   },
+   "ia_phase_known_pct": 82.9,
+   "ia_executed_pct": 20.8,
+   "built_pct": 8.3,
+   "withdrawn_pct": 71.4,
+   "cohort_requested_gw": 359.3,
+   "median_years_waiting": 2.9,
+   "solar_requests": 480,
+   "solar_with_battery": 363,
+   "solar_with_battery_pct": 76,
+   "solar_signed": 127,
+   "solar_signed_with_battery": 78,
+   "standalone_storage_gw": 31.9
+  },
+  {
+   "key": "CAISO",
+   "label": "CAISO",
+   "covers": "most of California",
+   "active_gw": 190.7,
+   "active_requests": 432,
+   "by_type_gw": {
+    "solar": 69.3,
+    "wind": 7.7,
+    "storage": 110.9,
+    "gas": 2.2,
+    "other": 0.6
+   },
+   "ia_phase_known_pct": 100.0,
+   "ia_executed_pct": 51.1,
+   "built_pct": 8.2,
+   "withdrawn_pct": 76.4,
+   "cohort_requested_gw": 451.9,
+   "median_years_waiting": 4.7,
+   "solar_requests": 221,
+   "solar_with_battery": 196,
+   "solar_with_battery_pct": 89,
+   "solar_signed": 123,
+   "solar_signed_with_battery": 118,
+   "standalone_storage_gw": 47.5
+  },
+  {
+   "key": "West",
+   "label": "West, other",
+   "covers": "the West outside CAISO",
+   "active_gw": 448.6,
+   "active_requests": 1603,
+   "by_type_gw": {
+    "solar": 200.0,
+    "wind": 58.0,
+    "storage": 126.3,
+    "gas": 24.2,
+    "other": 40.1
+   },
+   "ia_phase_known_pct": 86.6,
+   "ia_executed_pct": 13.5,
+   "built_pct": 8.8,
+   "withdrawn_pct": 75.0,
+   "cohort_requested_gw": 672.6,
+   "median_years_waiting": 3.0,
+   "solar_requests": 801,
+   "solar_with_battery": 580,
+   "solar_with_battery_pct": 72,
+   "solar_signed": 175,
+   "solar_signed_with_battery": 99,
+   "standalone_storage_gw": 66.8
+  },
+  {
+   "key": "ERCOT",
+   "label": "ERCOT",
+   "covers": "most of Texas",
+   "active_gw": 408.0,
+   "active_requests": 1796,
+   "by_type_gw": {
+    "solar": 152.0,
+    "wind": 44.7,
+    "storage": 165.3,
+    "gas": 44.2,
+    "other": 1.8
+   },
+   "ia_phase_known_pct": 100.0,
+   "ia_executed_pct": 29.2,
+   "built_pct": 24.3,
+   "withdrawn_pct": 57.2,
+   "cohort_requested_gw": 343.4,
+   "median_years_waiting": 2.3,
+   "solar_requests": 873,
+   "solar_with_battery": 524,
+   "solar_with_battery_pct": 60,
+   "solar_signed": 296,
+   "solar_signed_with_battery": 150,
+   "standalone_storage_gw": 120.9
+  },
+  {
+   "key": "SPP",
+   "label": "SPP",
+   "covers": "the central plains",
+   "active_gw": 151.2,
+   "active_requests": 683,
+   "by_type_gw": {
+    "solar": 54.9,
+    "wind": 27.3,
+    "storage": 30.8,
+    "gas": 35.0,
+    "other": 3.1
+   },
+   "ia_phase_known_pct": 100.0,
+   "ia_executed_pct": 24.9,
+   "built_pct": 13.8,
+   "withdrawn_pct": 75.5,
+   "cohort_requested_gw": 320.3,
+   "median_years_waiting": 1.7,
+   "solar_requests": 269,
+   "solar_with_battery": 78,
+   "solar_with_battery_pct": 29,
+   "solar_signed": 92,
+   "solar_signed_with_battery": 8,
+   "standalone_storage_gw": 30.8
+  },
+  {
+   "key": "MISO",
+   "label": "MISO",
+   "covers": "the Midwest and part of the South",
+   "active_gw": 350.1,
+   "active_requests": 1646,
+   "by_type_gw": {
+    "solar": 165.7,
+    "wind": 46.7,
+    "storage": 55.0,
+    "gas": 70.9,
+    "other": 11.8
+   },
+   "ia_phase_known_pct": 68.6,
+   "ia_executed_pct": null,
+   "built_pct": 14.0,
+   "withdrawn_pct": 75.1,
+   "cohort_requested_gw": 508.1,
+   "median_years_waiting": 3.3,
+   "solar_requests": 913,
+   "solar_with_battery": 147,
+   "solar_with_battery_pct": 16,
+   "solar_signed": 131,
+   "solar_signed_with_battery": 12,
+   "standalone_storage_gw": 54.9
+  },
+  {
+   "key": "PJM",
+   "label": "PJM",
+   "covers": "the Mid-Atlantic and Ohio Valley",
+   "active_gw": 130.6,
+   "active_requests": 1134,
+   "by_type_gw": {
+    "solar": 67.8,
+    "wind": 19.3,
+    "storage": 29.0,
+    "gas": 12.7,
+    "other": 1.8
+   },
+   "ia_phase_known_pct": 100.0,
+   "ia_executed_pct": 26.8,
+   "built_pct": 13.3,
+   "withdrawn_pct": 77.8,
+   "cohort_requested_gw": 626.1,
+   "median_years_waiting": 3.8,
+   "solar_requests": 785,
+   "solar_with_battery": 146,
+   "solar_with_battery_pct": 19,
+   "solar_signed": 267,
+   "solar_signed_with_battery": 28,
+   "standalone_storage_gw": 29.0
+  },
+  {
+   "key": "Southeast",
+   "label": "Southeast",
+   "covers": "the Southeast outside a grid operator",
+   "active_gw": 143.8,
+   "active_requests": 957,
+   "by_type_gw": {
+    "solar": 52.6,
+    "wind": 2.6,
+    "storage": 17.4,
+    "gas": 63.5,
+    "other": 7.8
+   },
+   "ia_phase_known_pct": 98.2,
+   "ia_executed_pct": 26.3,
+   "built_pct": 11.2,
+   "withdrawn_pct": 82.6,
+   "cohort_requested_gw": 422.1,
+   "median_years_waiting": 2.2,
+   "solar_requests": 541,
+   "solar_with_battery": 65,
+   "solar_with_battery_pct": 12,
+   "solar_signed": 106,
+   "solar_signed_with_battery": 15,
+   "standalone_storage_gw": 17.4
+  },
+  {
+   "key": "NYISO",
+   "label": "NYISO",
+   "covers": "New York",
+   "active_gw": 27.1,
+   "active_requests": 190,
+   "by_type_gw": {
+    "solar": 8.8,
+    "wind": 7.3,
+    "storage": 11.1,
+    "gas": 0.0,
+    "other": 0.0
+   },
+   "ia_phase_known_pct": 42.4,
+   "ia_executed_pct": null,
+   "built_pct": 12.0,
+   "withdrawn_pct": 81.3,
+   "cohort_requested_gw": 156.3,
+   "median_years_waiting": 4.6,
+   "solar_requests": 83,
+   "solar_with_battery": 11,
+   "solar_with_battery_pct": 13,
+   "solar_signed": 0,
+   "solar_signed_with_battery": 0,
+   "standalone_storage_gw": 11.1
+  },
+  {
+   "key": "ISO-NE",
+   "label": "ISO-NE",
+   "covers": "New England",
+   "active_gw": 14.6,
+   "active_requests": 72,
+   "by_type_gw": {
+    "solar": 1.6,
+    "wind": 6.0,
+    "storage": 6.9,
+    "gas": 0.1,
+    "other": 0.0
+   },
+   "ia_phase_known_pct": 96.8,
+   "ia_executed_pct": 58.9,
+   "built_pct": 17.6,
+   "withdrawn_pct": 76.5,
+   "cohort_requested_gw": 89.8,
+   "median_years_waiting": 4.4,
+   "solar_requests": 28,
+   "solar_with_battery": 1,
+   "solar_with_battery_pct": 4,
+   "solar_signed": 23,
+   "solar_signed_with_battery": 1,
+   "standalone_storage_gw": 6.8
+  }
+ ],
+ "us": {
+  "key": "us",
+  "label": "United States",
+  "covers": "all regions",
+  "active_gw": 1864.8,
+  "active_requests": 8513,
+  "by_type_gw": {
+   "solar": 772.6,
+   "wind": 219.7,
+   "storage": 552.7,
+   "gas": 252.8,
+   "other": 66.9
+  },
+  "ia_phase_known_pct": 89.9,
+  "ia_executed_pct": 22.8,
+  "built_pct": 12.8,
+  "withdrawn_pct": 75.2,
+  "cohort_requested_gw": 3590.7,
+  "median_years_waiting": 3.0,
+  "solar_requests": 4514,
+  "solar_with_battery": 1748,
+  "solar_with_battery_pct": 39,
+  "solar_signed": 1213,
+  "solar_signed_with_battery": 431,
+  "standalone_storage_gw": 385.3
+ },
+ "built_rank": {
+  "lowest": "CAISO",
+  "highest": "ERCOT",
+  "southwest_below": [
+   "West",
+   "Southeast",
+   "NYISO",
+   "PJM",
+   "SPP",
+   "MISO",
+   "ISO-NE",
+   "ERCOT"
+  ]
+ },
+ "stuck_batteries": {
+  "2149@CAISO": {
+   "type": "Solar+Battery",
+   "solar_mw": 508.6,
+   "battery_mw": 515.1,
+   "queue_name": "SUNBAKED SOLAR"
+  },
+  "1643@CAISO": {
+   "type": "Solar+Battery",
+   "solar_mw": 400.0,
+   "battery_mw": 400.0,
+   "queue_name": "LYCAN SOLAR"
+  },
+  "1636@CAISO": {
+   "type": "Solar+Battery",
+   "solar_mw": 400.0,
+   "battery_mw": 400.0,
+   "queue_name": "CALYPSO SOLAR"
+  },
+  "2036@CAISO": {
+   "type": "Solar+Battery",
+   "solar_mw": 273.0,
+   "battery_mw": 268.7,
+   "queue_name": "REDONDA"
+  }
+ },
+ "stuck_battery_mw": 1584,
+ "stuck_solar_mw": 1582
+}

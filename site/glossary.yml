@@ -15,6 +15,14 @@ interconnection_agreement:
   term: Interconnection agreement
   def: A signed contract between the developer and the utility or grid operator that sets the terms of the connection and the upgrades the developer pays for. It is a late step, but it does not mean the plant will be built.
 
+battery_storage:
+  term: Battery storage
+  def: Batteries that charge from the grid or a solar plant and discharge later, often into the evening peak. Most new solar in the West is proposed with batteries at the same site, sharing one grid connection; those plants are called solar-plus-battery or hybrid projects.
+
+iso_region:
+  term: Grid region
+  def: "The regions Berkeley Lab uses to sort grid-connection requests: the seven grid operators (CAISO, ERCOT, SPP, MISO, PJM, NYISO, ISO-NE) and two regions without one, the West outside CAISO and the Southeast."
+
 queue:
   term: The queue
   def: The list of grid-connection requests a utility or grid operator is studying, in the order they arrived. The projects in it are proposals, not built plants waiting for a wire.

@@ -23,7 +23,7 @@
   </aside>
   <p class="kicker">Stuck between gates · BLM solar right-of-way applications · data as of {{ s.as_of|isodate }}</p>
   <h1>Grid-ready solar projects still waiting on BLM</h1>
-  <p class="lede">At least {{ s.confirmed_n }} solar projects on federal land, about {{ s.confirmed_gw }} {{ term('gigawatt', 'GW') }} in all, hold a signed {{ term('interconnection_agreement', 'interconnection agreement') }} and have waited {{ s.confirmed_months_min }} to {{ s.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} decision. Up to {{ s.plausible_n }} more may be in the same position; public records don't settle it yet.</p>
+  <p class="lede">At least {{ s.confirmed_n }} solar projects on federal land, about {{ s.confirmed_gw }} {{ term('gigawatt', 'GW') }} in all, hold a signed {{ term('interconnection_agreement', 'interconnection agreement') }} and have waited {{ s.confirmed_months_min }} to {{ s.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} decision. {% if s.confirmed_with_battery_n == s.confirmed_n %}Every one is a solar-plus-battery project, so about {{ s.confirmed_battery_gw }} GW of {{ term('battery_storage', 'battery storage') }} is waiting with them. {% endif %}Up to {{ s.plausible_n }} more may be in the same position; public records don't settle it yet.</p>
 
   <div class="callout">
     <p><strong>Why these projects.</strong> Many applications in a long BLM backlog may never be built. These {{ s.confirmed_n }} have done the expensive grid-side work: a utility or grid operator has studied them and signed an agreement to connect them. For them, the land permit is the gate that is still closed.</p>
@@ -32,6 +32,14 @@
 
   <h2 id="confirmed">Confirmed: a signed agreement and a pending BLM application</h2>
   <p class="sub">Each BLM case is matched to a named request in the grid operator's public queue, with an executed interconnection agreement. Longest-waiting first. Months pending are counted from the date BLM received the application to {{ s.as_of|isodate }}.</p>
+  <div class="tablewrap"><table class="counts" aria-label="Confirmed projects: solar and battery capacity">
+    <thead><tr><th>Project</th><th>Solar MW</th><th>Battery MW</th><th>Months waiting on BLM</th></tr></thead>
+    <tbody>
+      {% for r in s.confirmed %}<tr><td><a href="#{{ r.cse_nr|lower }}">{{ r.public_project_name.split(' (')[0] }}</a></td><td>{{ r.queue_mw|float|round|int|num }}</td><td>{{ r.battery_mw|round|int|num if r.battery_mw else '—' }}</td><td>{{ r.months_pending_at_snapshot }}</td></tr>
+      {% endfor %}<tr><td><strong>Total</strong></td><td><strong>{{ s.confirmed_mw|num }}</strong></td><td><strong>{{ s.confirmed_battery_mw|num }}</strong></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Solar and battery capacity as listed on each project's grid-connection request in Berkeley Lab's queue data.</p>
   {% for r in s.confirmed %}
   <section class="proj" id="{{ r.cse_nr|lower }}">
     <h3>{{ r.public_project_name.split(' (')[0] }}</h3>
@@ -40,7 +48,7 @@
       <dt>Developer</dt><dd>{{ r.developer }}</dd>
       <dt>BLM case</dt><dd>{{ r.cse_nr }}, filed {{ r.filed|isodate }}, {{ r.blm_acres|float|round|int|num }} acres</dd>
       <dt>Waiting on BLM</dt><dd><strong>{{ r.months_pending_at_snapshot }} months</strong>. {{ r.blm_status_now }}</dd>
-      <dt>Grid</dt><dd>{{ r.utility }} area, {{ r.queue_id.split('@')[1] }} queue request {{ r.queue_id.split('@')[0] }}, {{ r.queue_mw|float|round|int }} MW. Interconnection agreement signed {{ r.ia_executed|isodate }}.</dd>
+      <dt>Grid</dt><dd>{{ r.utility }} area, {{ r.queue_id.split('@')[1] }} queue request {{ r.queue_id.split('@')[0] }}, {{ r.queue_mw|float|round|int }} MW of solar{% if r.battery_mw %} and {{ r.battery_mw|round|int }} MW of battery storage{% endif %}. Interconnection agreement signed {{ r.ia_executed|isodate }}.</dd>
       <dt>Sources</dt><dd>{% for u in r.evidence_url.split(' | ') %}{% set url = u.split(': ')[-1] %}<a href="{{ url }}">{{ u.split(': ')[0] if ': ' in u else url.split('/')[2] }}</a>{{ ', ' if not loop.last }}{% endfor %}{% if r.blm_source_url %}, <a href="{{ r.blm_source_url }}">BLM</a>{% endif %}</dd>
     </dl>
   </section>
@@ -64,7 +72,7 @@
     <h2>Sources and method</h2>
     <ul>
       <li><strong>BLM applications:</strong> the Almanac Grid snapshot of BLM's public case records, data as of {{ s.as_of|isodate }}, the same data as <a href="{{ root }}permit/">Land permit</a>. "Pending" is as BLM records it.</li>
-      <li><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition (CC BY 4.0), then each grid operator's public queue report and the sources linked on each project.</li>
+      <li><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition (CC BY 4.0), then each grid operator's public queue report and the sources linked on each project. Solar and battery megawatts are the ones listed on each request in Berkeley Lab's data.</li>
       <li><strong>Limits:</strong> NV Energy's queue on its OASIS site, FERC's filings of interconnection agreements and BLM's NEPA register were not read directly. They are the best routes to settle the plausible cases either way. A project's BLM case can also lag the developer's plans: a pending case does not prove the developer still intends to build on that site.</li>
       <li>Every number on this page is in <a href="figures.json">figures.json</a>; the confirmed projects are in <a href="stuck.csv">stuck.csv</a>.</li>
     </ul>

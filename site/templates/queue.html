@@ -15,6 +15,14 @@
 .funnel hr { border: 0; border-top: 1px dashed var(--axis); margin: 6px 0 0; }
 .funnel .group { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
 .stats.q4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.bench { font-size: 14px; }
+.bench td, .bench th { padding-left: 6px; padding-right: 6px; }
+.bench td:not(:first-child), .bench th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.bench td { white-space: nowrap; }
+.bench th { vertical-align: bottom; }
+.bench tr.sw td { background: var(--callout); font-weight: 600; }
+.bench tr.us td { border-top: 2px solid var(--axis); font-weight: 600; }
+.bench .na { color: var(--ink-2); }
 .bill ul { padding-left: 20px; }
 .bill li { margin-bottom: 10px; }
 {% endblock %}
@@ -52,6 +60,34 @@
     <p class="fnote">BAAJA §{{ b2.sections[0].section }} adds withdrawal penalties meant to deter speculative requests. This chart does not show which requests are speculative, and Almanac Grid makes no forecast of what the penalties would change.</p>
   </figure>
 
+  {% set sw, us = nb.by_key.southwest, nb.us %}
+  <h2 id="storage">Most proposed solar here comes with batteries</h2>
+  <p>In these five states, {{ sw.solar_with_battery|num }} of {{ sw.solar_requests|num }} active solar requests ({{ sw.solar_with_battery_pct }}%) include {{ term('battery_storage', 'battery storage') }} at the same site. Across the country the share is {{ us.solar_with_battery_pct }}%. Among Southwest solar requests that already have a signed agreement, {{ sw.solar_signed_with_battery }} of {{ sw.solar_signed }} include a battery. So storage is not a separate line of projects here: it mostly rides with the solar, and when a solar project is stuck, its batteries are stuck too. The <a href="{{ root }}stuck/">stuck projects</a> are all of this kind.</p>
+  <p>Batteries make up {{ sw.by_type_gw.storage|round|int }} GW of the Southwest's {{ sw.active_gw|round|int }} GW queue: the battery half of hybrid projects, plus {{ sw.standalone_storage_gw|round|int }} GW of battery-only projects.</p>
+
+  <h2 id="national">How the Southwest compares</h2>
+  <p>The same measures for every {{ term('iso_region', 'grid region') }} in Berkeley Lab's data. The Southwest, CAISO and the rest of the West build the smallest share of what they queue: of capacity requested {{ nb.cohort[0] }}–{{ nb.cohort[1] }}, {{ sw.built_pct|pct(1) }} in the Southwest became working plants, against {{ us.built_pct|pct(1) }} nationally and {{ nb.by_key.ERCOT.built_pct|pct(1) }} in ERCOT.</p>
+  <div class="tablewrap"><table class="bench" aria-label="Interconnection queues by grid region, end of {{ nb.queue_as_of[:4] }}">
+    <thead><tr><th>Region</th><th>Active GW</th><th>Solar</th><th>Wind</th><th>Storage</th><th>Solar with battery</th><th>Signed</th><th>Built</th><th>Years waiting</th></tr></thead>
+    <tbody>
+    {% for r in nb.regions + [us] %}
+      <tr class="{{ 'sw' if r.key == 'southwest' else ('us' if r.key == 'us' else '') }}">
+        <td title="{{ r.covers }}">{{ r.label }}</td>
+        <td>{{ r.active_gw|round|int|num }}</td>
+        <td>{{ r.by_type_gw.solar|round|int|num }}</td>
+        <td>{{ r.by_type_gw.wind|round|int|num }}</td>
+        <td>{{ r.by_type_gw.storage|round|int|num }}</td>
+        <td>{{ r.solar_with_battery_pct }}%</td>
+        <td>{% if r.ia_executed_pct is none %}<span class="na">not reported</span>{% else %}{{ r.ia_executed_pct|pct }}{% endif %}</td>
+        <td>{{ r.built_pct|pct(1) }}</td>
+        <td>{{ '%.1f'|format(r.median_years_waiting) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="fnote">Active requests at the end of {{ nb.queue_as_of[:4] }}, in GW. Solar with battery: share of active solar requests that include a battery. Signed: share of active capacity with a signed interconnection agreement. Built: share of capacity requested {{ nb.cohort[0] }}–{{ nb.cohort[1] }} that became working plants. Years waiting: median age of active requests. Regions: {% for r in nb.regions[1:] %}{{ r.label }}, {{ r.covers }}{{ "; " if not loop.last else "." }}{% endfor %} Solar, wind and storage count each request's listed parts, so a hybrid project's solar and battery fall in their own columns; gas and other types are in the total only. The Southwest row overlaps the West, CAISO and SPP rows: it is the five states on this page, across whichever region studies each request.</p>
+  <p class="fnote">Read across with care. ERCOT connects projects through a faster process than the rest of the country. Some grid operators take a hybrid plant's solar and battery as separate requests, and many requests outside the West list no battery size, so the eastern battery figures likely run low. Signed-agreement shares are left out where Berkeley Lab has no study phase for more than {{ 100 - nb.ia_coverage_min_pct }}% of the queue (MISO, NYISO). Years waiting is the age of today's requests, not how long built plants took.</p>
+
   <h2 id="baaja">What BAAJA changes at gate 2</h2>
   <div class="bill">
     <p>{{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}. Three sections change how grid-connection requests are studied. FERC writes the rules first, so none of this has taken effect yet.</p>
@@ -78,6 +114,7 @@
     <h2>Sources and method</h2>
     <ul>
       <li><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, <a href="{{ g.source.queue_url }}">Queued Up: 2026 Edition</a>, project-level data through the end of {{ g.queue_as_of[:4] }} (CC BY 4.0). Capacity sums each request's listed generation and storage; it excludes the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures.</li>
+      <li><strong>Regions and storage:</strong> computed by <code>analysis/queue_benchmark/build_benchmark.py</code> from the same file. A request counts as solar with a battery when Berkeley Lab types it as a solar and battery hybrid.</li>
       <li><strong>Built:</strong> the completion rate is capacity-weighted: of the capacity requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, the share operational by the end of {{ g.queue_as_of[:4] }}.</li>
       <li><strong>Who studies each request</strong>, by provider and planning region, is on <a href="{{ root }}transmission/#table">Transmission</a>, with the full method.</li>
       <li>Every number on this page is in <a href="figures.json">figures.json</a>.</li>

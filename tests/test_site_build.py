@@ -191,7 +191,8 @@ def test_transmission_organizations_share(dist):
     # §2106 reaches Transmission Organizations only: CAISO and SPP. Their share is in grid/figures.json and on the page.
     g = json.loads((dist / "queue" / "figures.json").read_text())
     to = g["transmission_organizations"]
-    assert list(g)[-4:] == ["transmission_organizations", "bill", "bill_gate_2", "spp_cpp"]
+    # The queue page adds the national benchmark last, so the grid keys keep their order.
+    assert list(g)[-5:] == ["transmission_organizations", "bill", "bill_gate_2", "spp_cpp", "benchmark"]
     assert to["caiso_spp_gw"] == round(sum(to["caiso_spp"].values()), 1)
     assert to["caiso_spp_pct"] == round(100 * to["caiso_spp_gw"] / g["active_gw"], 1)
     html = (dist / "queue" / "index.html").read_text()
@@ -224,3 +225,30 @@ def test_stuck_page_names_only_confirmed(dist):
 def test_baaja_is_law_everywhere(dist):
     for page in ("index.html", "permit/index.html", "queue/index.html", "transmission/index.html", "stuck/index.html"):
         assert "not law" not in (dist / page).read_text(), page
+
+
+def test_queue_page_compares_regions_and_storage(dist):
+    g = json.loads((dist / "queue" / "figures.json").read_text())
+    b = g["benchmark"]
+    keys = [r["key"] for r in b["regions"]]
+    assert keys == ["southwest", "CAISO", "West", "ERCOT", "SPP", "MISO", "PJM", "Southeast", "NYISO", "ISO-NE"]
+    sw = b["regions"][0]
+    # The benchmark's Southwest is the queue page's five states: same active GW and completion rate.
+    assert sw["active_gw"] == g["active_gw_exact"] and sw["built_pct"] == g["completion"]["southwest"]["pct"]
+    assert b["us"]["built_pct"] == g["completion"]["us"]["pct"]
+    # Signed-agreement shares are withheld where the study phase is mostly unknown.
+    by = {r["key"]: r for r in b["regions"]}
+    assert by["MISO"]["ia_executed_pct"] is None and by["NYISO"]["ia_executed_pct"] is None
+    assert by["PJM"]["ia_executed_pct"] is not None
+    html = (dist / "queue" / "index.html").read_text()
+    assert 'id="national"' in html and 'id="storage"' in html and "not reported" in html
+    assert f'{sw["solar_with_battery"]} of {sw["solar_requests"]} active solar requests' in html
+
+
+def test_stuck_page_has_battery_column(dist):
+    s = json.loads((dist / "stuck" / "figures.json").read_text())
+    assert s["confirmed_battery_mw"] == round(sum(r["battery_mw"] for r in s["confirmed"]))
+    assert all(r["battery_mw"] > 0 for r in s["confirmed"])
+    html = (dist / "stuck" / "index.html").read_text()
+    assert "<th>Battery MW</th>" in html and f'{s["confirmed_battery_gw"]} GW of' in html
+    assert "battery_mw" in (dist / "stuck" / "stuck.csv").read_text().splitlines()[0]

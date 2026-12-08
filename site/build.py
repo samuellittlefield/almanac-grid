@@ -55,6 +55,7 @@ MOVED = {
     "grid": ("transmission/", {"baaja-gate2": "queue/#baaja", "baaja": "queue/#baaja"}),
 }
 STUCK_FILE = ROOT / "analysis" / "stuck" / "grid_ready_confirmed.csv"  # from the match-confirmation pass, Dec 8, 2026
+BENCH_FILE = ROOT / "analysis" / "queue_benchmark" / "out" / "benchmark.json"  # analysis/queue_benchmark/build_benchmark.py
 GLOSSARY_FILE = SITE / "glossary.yml"  # plain definitions; each page links a term's first use to it
 FIRST_YEAR = 2016
 TIMING_LAST_FILING_YEAR = 2023  # every filing through 2023 has had > 34 months
@@ -379,7 +380,18 @@ STUCK_PUBLIC = ("cse_nr", "public_project_name", "applicant", "developer_parent"
                 "evidence_url", "blm_source_url")
 
 
-def stuck_figures(path: Path = STUCK_FILE) -> dict:
+def load_benchmark(path: Path = BENCH_FILE) -> dict:
+    """The national queue benchmark and storage figures. The queue page's copy names the regions that build the
+    smallest share of what they queue, so stop if the data no longer says so."""
+    b = json.loads(path.read_text(encoding="utf-8"))
+    lowest = [r["key"] for r in sorted(b["regions"], key=lambda r: r["built_pct"])[:3]]
+    if sorted(lowest) != sorted(["southwest", "CAISO", "West"]):
+        sys.exit(f"{path.name}: the three lowest built shares are now {lowest}; update the copy in queue.html")
+    b["by_key"] = {r["key"]: r for r in b["regions"]} | {"us": b["us"]}
+    return b
+
+
+def stuck_figures(path: Path = STUCK_FILE, bench: dict | None = None) -> dict:
     """Long-pending BLM solar cases checked against interconnection queues. Only confirmed matches are named;
     plausible and ruled-out cases are counted. A plausible match rests on county, utility and size alone."""
     with open(path, newline="", encoding="utf-8") as f:
@@ -396,6 +408,12 @@ def stuck_figures(path: Path = STUCK_FILE) -> dict:
         return dict(sorted(out.items(), key=lambda kv: -kv[1]))
     # Ruled out because BLM already decided (or finished its review of) the case: Elisabeth, Mosey, Purple Sage.
     decided = [r for r in by["rejected"] if any(w in r["blm_status_now"] for w in ("DECIDED", "APPROVED", "Final EIS"))]
+    # Battery MW of each confirmed project's queue request, from Berkeley Lab's queue data (benchmark.json).
+    batteries = (bench or load_benchmark())["stuck_batteries"]
+    missing = [r["queue_id"] for r in confirmed if r["queue_id"] not in batteries]
+    if missing:
+        sys.exit(f"benchmark.json has no battery figures for {missing}; rerun analysis/queue_benchmark/build_benchmark.py")
+    battery_mw = sum(batteries[r["queue_id"]]["battery_mw"] for r in confirmed)
     return {
         "as_of": "2026-11-17",
         "checked": "2026-12-08",
@@ -409,13 +427,17 @@ def stuck_figures(path: Path = STUCK_FILE) -> dict:
         "rejected_already_decided_n": len(decided),
         "confirmed_mw": round(sum(float(r["queue_mw"]) for r in confirmed)),
         "confirmed_gw": round(sum(float(r["queue_mw"]) for r in confirmed) / 1000, 1),
+        "confirmed_battery_mw": round(battery_mw),
+        "confirmed_battery_gw": round(battery_mw / 1000, 1),
+        "confirmed_with_battery_n": sum(batteries[r["queue_id"]]["battery_mw"] > 0 for r in confirmed),
         "confirmed_months_min": min(months),
         "confirmed_months_max": max(months),
         "confirmed_states": states(confirmed),
         "plausible_states": states(by["plausible"]),
         "confirmed": [{k: r[k] for k in STUCK_PUBLIC}
                       | {"ia_executed": re.search(r"IA executed (\d{4}-\d{2}-\d{2})", r["ia_status"]).group(1),
-                         "developer": (r["developer_parent"] or r["applicant"]).split(";")[0].split(" (")[0]}
+                         "developer": (r["developer_parent"] or r["applicant"]).split(";")[0].split(" (")[0],
+                         "battery_mw": batteries[r["queue_id"]]["battery_mw"]}
                       for r in confirmed],
         "note": "Calypso: BLM has two cases, Calypso I and II; only one holds queue request 1636 (Calypso Solar 2's request "
                 "2256 is withdrawn). The row is listed under Calypso I.",
@@ -799,8 +821,10 @@ def main(argv: list[str] | None = None) -> None:
     shutil.copyfile(GRID_OUT / "data.json", args.out / "transmission" / "data.json")
     shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "transmission" / "memberships.csv")
     over = overview_figures(grid)  # the queue figures, shared by the queue page and the front door
-    write_page("queue", "queue.html", grid_page, g=grid, o=over, b2=BILL_GATE_2, cpp=SPP_CPP, bill=BILL)
-    stuck = stuck_figures()
+    bench = load_benchmark()
+    queue_page = grid_page | {"benchmark": {k: v for k, v in bench.items() if k != "by_key"}}
+    write_page("queue", "queue.html", queue_page, g=grid, o=over, b2=BILL_GATE_2, cpp=SPP_CPP, bill=BILL, nb=bench)
+    stuck = stuck_figures(bench=bench)
     write_page("stuck", "stuck.html", stuck, s=stuck, bill=BILL)
     with open(args.out / "stuck" / "stuck.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(stuck["confirmed"][0]))
