@@ -1,0 +1,349 @@
+{
+ "source": {
+  "queue": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, project-level data through 2025 (CC BY 4.0)",
+  "queue_url": "https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics",
+  "territories": "HIFLD Open, Electric Retail Service Territories, archived on DataLumos",
+  "territories_url": "https://www.datalumos.org/datalumos/project/239091",
+  "input_sha256": {
+   "lbnl_queued_up_2026/lbnl_ix_queue_data_file_thru2025.xlsx": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6",
+   "hifld_retail_territories_2025/electric-retail-service-territories-geojson.geojson": "045d8d25b7779704b65208320e1c316ab6009b5c1954aee4cf89a0734e2caecf"
+  }
+ },
+ "queue_as_of": "2025-12-31",
+ "memberships_checked": "2026-11-26",
+ "states": [
+  "AZ",
+  "CO",
+  "NM",
+  "NV",
+  "UT"
+ ],
+ "active_gw": 260.1,
+ "active_gw_exact": 260.3,
+ "active_requests": 918,
+ "ia_executed_gw": 54.1,
+ "ia_executed_gw_exact": 54.1,
+ "ia_executed_pct": 20.8,
+ "active_solar_gw": 131.6,
+ "active_gw_by_state": {
+  "AZ": 106.6,
+  "CO": 38.9,
+  "NM": 27.9,
+  "NV": 55,
+  "UT": 31.9
+ },
+ "operational_gw_all_years": 32.3,
+ "map_total_gw": 260.1,
+ "regions": [
+  {
+   "key": "westconnect",
+   "label": "WestConnect",
+   "gw": 99.7,
+   "providers": [
+    {
+     "short": "APS",
+     "gw": 46.8
+    },
+    {
+     "short": "PSCo",
+     "gw": 24.1
+    },
+    {
+     "short": "PNM",
+     "gw": 13.4
+    },
+    {
+     "short": "TEP",
+     "gw": 11
+    },
+    {
+     "short": "EPE",
+     "gw": 3.4
+    },
+    {
+     "short": "Black Hills",
+     "gw": 1
+    }
+   ]
+  },
+  {
+   "key": "northerngrid",
+   "label": "NorthernGrid",
+   "gw": 55.1,
+   "providers": [
+    {
+     "short": "NV Energy",
+     "gw": 34.2
+    },
+    {
+     "short": "PacifiCorp",
+     "gw": 20.7
+    },
+    {
+     "short": "Idaho Power",
+     "gw": 0.2
+    }
+   ]
+  },
+  {
+   "key": "operator",
+   "label": "CAISO and SPP (grid operators)",
+   "gw": 64.3,
+   "providers": [
+    {
+     "short": "CAISO",
+     "gw": 39.7
+    },
+    {
+     "short": "Tri-State",
+     "gw": 11.3
+    },
+    {
+     "short": "SPP",
+     "gw": 10.3
+    },
+    {
+     "short": "Platte River",
+     "gw": 1.6
+    },
+    {
+     "short": "Colo. Springs",
+     "gw": 1.4
+    }
+   ]
+  },
+  {
+   "key": "federal",
+   "label": "No region: federal",
+   "gw": 10.4,
+   "providers": [
+    {
+     "short": "WAPA DSW",
+     "gw": 10.4
+    }
+   ]
+  },
+  {
+   "key": "exempt",
+   "label": "No region: state or city utility",
+   "gw": 27.9,
+   "providers": [
+    {
+     "short": "SRP",
+     "gw": 14.5
+    },
+    {
+     "short": "LADWP",
+     "gw": 13.4
+    }
+   ]
+  }
+ ],
+ "unplaced_gw": 2.7,
+ "unplaced": {
+  "Navajo-Crystal": 2.7
+ },
+ "in_a_region_gw": 219.1,
+ "outside_any_region_gw": 38.3,
+ "providers_with_queue": 17,
+ "planning_regions_with_queue": [
+  "CAISO",
+  "SPP",
+  "northerngrid",
+  "westconnect"
+ ],
+ "completion": {
+  "cohort": [
+   2000,
+   2020
+  ],
+  "measure": "share of requested capacity (MW) that was operational by the end of 2025",
+  "southwest": {
+   "requested_gw": 359.3,
+   "operational_gw": 29.7,
+   "requests": 2044,
+   "pct": 8.3
+  },
+  "ercot": {
+   "requested_gw": 343.4,
+   "operational_gw": 83.6,
+   "requests": 1553,
+   "pct": 24.3
+  },
+  "us": {
+   "requested_gw": 3590.7,
+   "operational_gw": 460.6,
+   "requests": 22348,
+   "pct": 12.8
+  }
+ },
+ "four_state": {
+  "label": "Arizona, Nevada, New Mexico and Utah only: the grid page's scope before Colorado was added on Nov 26, 2026. Classifications are current, so Tri-State's 0.5 GW in New Mexico counts with SPP, not WestConnect.",
+  "states": [
+   "AZ",
+   "NM",
+   "NV",
+   "UT"
+  ],
+  "active_gw": 221.2,
+  "active_gw_exact": 221.3,
+  "active_requests": 731,
+  "ia_executed_gw": 43.2,
+  "ia_executed_gw_exact": 43.1,
+  "ia_executed_pct": 19.5,
+  "active_solar_gw": 112.4,
+  "active_gw_by_state": {
+   "AZ": 106.6,
+   "NM": 27.9,
+   "NV": 55,
+   "UT": 31.9
+  },
+  "operational_gw_all_years": 30.5,
+  "map_total_gw": 221.2,
+  "regions": [
+   {
+    "key": "westconnect",
+    "label": "WestConnect",
+    "gw": 74.6,
+    "providers": [
+     {
+      "short": "APS",
+      "gw": 46.8
+     },
+     {
+      "short": "PNM",
+      "gw": 13.4
+     },
+     {
+      "short": "TEP",
+      "gw": 11
+     },
+     {
+      "short": "EPE",
+      "gw": 3.4
+     }
+    ]
+   },
+   {
+    "key": "northerngrid",
+    "label": "NorthernGrid",
+    "gw": 55.1,
+    "providers": [
+     {
+      "short": "NV Energy",
+      "gw": 34.2
+     },
+     {
+      "short": "PacifiCorp",
+      "gw": 20.7
+     },
+     {
+      "short": "Idaho Power",
+      "gw": 0.2
+     }
+    ]
+   },
+   {
+    "key": "operator",
+    "label": "CAISO and SPP (grid operators)",
+    "gw": 50.5,
+    "providers": [
+     {
+      "short": "CAISO",
+      "gw": 39.7
+     },
+     {
+      "short": "SPP",
+      "gw": 10.3
+     },
+     {
+      "short": "Tri-State",
+      "gw": 0.5
+     }
+    ]
+   },
+   {
+    "key": "federal",
+    "label": "No region: federal",
+    "gw": 10.4,
+    "providers": [
+     {
+      "short": "WAPA DSW",
+      "gw": 10.4
+     }
+    ]
+   },
+   {
+    "key": "exempt",
+    "label": "No region: state or city utility",
+    "gw": 27.9,
+    "providers": [
+     {
+      "short": "SRP",
+      "gw": 14.5
+     },
+     {
+      "short": "LADWP",
+      "gw": 13.4
+     }
+    ]
+   }
+  ],
+  "unplaced_gw": 2.7,
+  "unplaced": {
+   "Navajo-Crystal": 2.7
+  },
+  "in_a_region_gw": 180.2,
+  "outside_any_region_gw": 38.3,
+  "providers_with_queue": 13,
+  "planning_regions_with_queue": [
+   "CAISO",
+   "SPP",
+   "northerngrid",
+   "westconnect"
+  ],
+  "completion": {
+   "cohort": [
+    2000,
+    2020
+   ],
+   "measure": "share of requested capacity (MW) that was operational by the end of 2025",
+   "southwest": {
+    "requested_gw": 291.4,
+    "operational_gw": 28.3,
+    "requests": 1699,
+    "pct": 9.7
+   },
+   "ercot": {
+    "requested_gw": 343.4,
+    "operational_gw": 83.6,
+    "requests": 1553,
+    "pct": 24.3
+   },
+   "us": {
+    "requested_gw": 3590.7,
+    "operational_gw": 460.6,
+    "requests": 22348,
+    "pct": 12.8
+   }
+  }
+ },
+ "transmission_organizations": {
+  "label": "Active queue held by CAISO and SPP, the Transmission Organizations (FPA §3(29)) that BAAJA §2106 would reach, end of 2025; and, separately, by the utilities that joined SPP's RTO on April 1, 2026",
+  "caiso_spp_gw": 50,
+  "caiso_spp_pct": 19.2,
+  "caiso_spp": {
+   "CAISO": 39.7,
+   "SPP": 10.3
+  },
+  "spp_rto_west_members_gw": 14.3,
+  "spp_rto_west_members_pct": 5.5,
+  "spp_rto_west_members": {
+   "Tri-State": 11.3,
+   "Platte River": 1.6,
+   "Colo. Springs": 1.4
+  },
+  "of_active_gw": 260.1,
+  "note": "Queue data predate SPP's RTO West (April 1, 2026). Whether requests in RTO West members' areas now go through SPP's generator interconnection process was not confirmed from SPP's tariff or documents."
+ }
+}

@@ -1,0 +1,81 @@
+provider,field,value,effective_date,source_url,date_checked
+APS,plan,westconnect,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+APS,market,marketsplus,2027-10,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+APS,market_note,"Markets+ (SPP), planned for October 2027",2027-10,https://www.spp.org/western-services/marketsplus/,2026-11-26
+APS,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+TEP,plan,westconnect,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+TEP,market,marketsplus,2027-10,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+TEP,market_note,"Markets+ (SPP), planned for October 2027",2027-10,https://www.spp.org/western-services/marketsplus/,2026-11-26
+TEP,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+PNM,plan,westconnect,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+PNM,market,edam,2027,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+PNM,market_note,"EDAM (CAISO), planned entry 2027",2027,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+PNM,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+EPE,plan,westconnect,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+EPE,market,none,,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+EPE,market_note,No day-ahead market commitment found (not listed by EDAM or Markets+),,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+EPE,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+PSCo,plan,westconnect,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+PSCo,market,marketsplus,2027-10,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+PSCo,market_note,"Markets+ (SPP), planned for October 2027",2027-10,https://www.spp.org/western-services/marketsplus/,2026-11-26
+PSCo,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+Black Hills,plan,westconnect,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+Black Hills,market,none,,https://www.spp.org/news-list/black-hills-energy-s-colorado-electric-utility-joins-southwest-power-pool-s-western-regional-transmission-organization/,2026-11-26
+Black Hills,market_note,"No market yet. Announced to join SPP's grid operator (late 2027, pending approvals)",2027,https://www.spp.org/news-list/black-hills-energy-s-colorado-electric-utility-joins-southwest-power-pool-s-western-regional-transmission-organization/,2026-11-26
+Black Hills,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+NV Energy,plan,northerngrid,,https://www.northerngrid.net/northerngrid/organizations/,2026-11-26
+NV Energy,market,edam,2028,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+NV Energy,market_note,"EDAM (CAISO), planned entry 2028",2028,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+NV Energy,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+PacifiCorp,plan,northerngrid,,https://www.northerngrid.net/northerngrid/organizations/,2026-11-26
+PacifiCorp,market,edam,2026-05,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+PacifiCorp,market_note,"EDAM (CAISO), since its May 2026 launch",2026-05,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+PacifiCorp,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+PacifiCorp West,plan,northerngrid,,https://www.northerngrid.net/northerngrid/organizations/,2026-11-26
+PacifiCorp West,market,edam,2026-05,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+PacifiCorp West,market_note,"EDAM (CAISO), since its May 2026 launch",2026-05,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+PacifiCorp West,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+Idaho Power,plan,northerngrid,,https://www.northerngrid.net/northerngrid/organizations/,2026-11-26
+Idaho Power,market,none,,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+Idaho Power,market_note,"No commitment found (Markets+ Phase Two participant; said in 2024 it was leaning toward EDAM)",,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+Idaho Power,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+CAISO,plan,operator,,https://www.caiso.com/,2026-11-26
+CAISO,market,edam,2026-05,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+CAISO,market_note,Runs EDAM,2026-05,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+CAISO,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+SPP,plan,operator,,https://www.spp.org/western-services/rto-expansion/,2026-11-26
+SPP,market,spprto,,https://www.spp.org/western-services/rto-expansion/,2026-11-26
+SPP,market_note,Full RTO market,,https://www.spp.org/western-services/rto-expansion/,2026-11-26
+SPP,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+WAPA Rocky Mtn,plan,operator,2026-04-01,https://www.wapa.gov/about-wapa/the-source/key-topics/southwest-power-pool-membership/,2026-11-26
+WAPA Rocky Mtn,market,spprto,2026-04-01,https://www.wapa.gov/about-wapa/the-source/key-topics/southwest-power-pool-membership/,2026-11-26
+WAPA Rocky Mtn,market_note,"Joined SPP RTO April 1, 2026",2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+WAPA Rocky Mtn,s225,region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+Tri-State,plan,operator,2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Tri-State,market,spprto,2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Tri-State,market_note,"Joined SPP RTO April 1, 2026",2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Tri-State,s225,region,,https://www.sec.gov/Archives/edgar/data/1637880/000163788026000052/tris-20260930.htm,2026-11-26
+Colo. Springs,plan,operator,2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Colo. Springs,market,spprto,2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Colo. Springs,market_note,"Joined SPP RTO April 1, 2026",2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Colo. Springs,s225,exempt_in_region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+Platte River,plan,operator,2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Platte River,market,spprto,2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Platte River,market_note,"Joined SPP RTO April 1, 2026",2026-04-01,https://www.spp.org/news-list/spp-and-member-utilities-successfully-complete-historic-western-expansion/,2026-11-26
+Platte River,s225,exempt_in_region,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+WAPA DSW,plan,federal,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+WAPA DSW,market,none,,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+WAPA DSW,market_note,No day-ahead market commitment found (not listed by EDAM or Markets+),,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+WAPA DSW,s225,covered,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+SRP,plan,exempt,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+SRP,market,marketsplus,2027-10,https://www.marketsplus.org/current-participants/phase-two-participants,2026-11-26
+SRP,market_note,"Markets+ (SPP), planned for October 2027",2027-10,https://www.spp.org/western-services/marketsplus/,2026-11-26
+SRP,s225,exempt,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+LADWP,plan,exempt,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+LADWP,market,edam,2027,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+LADWP,market_note,"EDAM (CAISO), planned entry 2027",2027,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+LADWP,s225,exempt,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26
+IID,plan,exempt,,http://regplanning.westconnect.com/pmc_members.htm,2026-11-26
+IID,market,edam,2028,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+IID,market_note,"EDAM (CAISO), planned entry 2028",2028,https://www.westernenergymarkets.com/extended-day-ahead-market-edam,2026-11-26
+IID,s225,exempt,,https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text,2026-11-26

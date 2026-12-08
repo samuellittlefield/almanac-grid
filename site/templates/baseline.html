@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Almanac Grid · Pre-BAAJA baseline, {{ b.date|isodate }}{% endblock %}
+{% block description %}Where Southwest clean energy projects stood at each gate on {{ b.date|isodate }}, before BAAJA was signed: BLM and FERC permit timing, the interconnection queue and transmission planning. A frozen, dated record.{% endblock %}
+{% block css %}
+.cite { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 20px 0; }
+.cite p { margin: 0 0 6px; font-size: 14px; }
+.cite code { font-size: 12px; word-break: break-all; }
+.gate { margin-top: 44px; }
+.gate > .k { font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 4px; }
+td.num, th.num { text-align: right; }
+td .who { display: block; font-size: 12px; color: var(--muted); }
+tr.total td { font-weight: 600; }
+{% endblock %}
+{% block footer_note %}Baseline frozen {{ b.date|isodate }}{% endblock %}
+{% macro n(v, d=1) %}{% if v is none %}—{% else %}{{ "%.*f"|format(d, v) }}{% endif %}{% endmacro %}
+{% block main %}
+  <p class="kicker">Pre-BAAJA baseline · data as of {{ b.date|isodate }} · {{ term('baaja') }} signed {{ b.bill.signed|isodate }}</p>
+  <h1>Where Southwest clean energy projects stood before BAAJA</h1>
+  <p class="lede">A frozen record of each gate a project has to clear, as it stood on {{ b.date|isodate }}, 16 days before the law was signed. It is a reference point, not an argument: each later refresh is measured against these numbers.</p>
+  <p class="sub">Three gates: the federal {{ term('land_permit', 'land permit') }}, the grid-connection {{ term('queue', 'queue') }}, and the planning of new {{ term('transmission_line', 'transmission lines') }}. Queue data runs through December 31, 2025, the latest published on {{ b.date|isodate }}.</p>
+
+  <div class="cite">
+    <p><strong>Cite as:</strong> {{ b.cite }}</p>
+    <p><strong>Download:</strong> <a href="{{ zip_name }}">{{ zip_name }}</a> (every figure, the input files, a manifest and checksums) · <a href="figures.json">figures.json</a></p>
+    <p class="small">SHA256 of the download: <code>{{ zip_sha }}</code></p>
+  </div>
+
+  {# ------------------------------------------------------------ gate 1 #}
+  <section class="gate" id="permit" aria-labelledby="permit-h">
+    <p class="k">Gate 1 · Land permit</p>
+    <h2 id="permit-h">BLM rights-of-way and leases</h2>
+    {% set gr = blm.grid_ready_long_pending %}
+    {% set ia = gr.status[0] %}
+    <p>On {{ blm.as_of|isodate }}, {{ gr.applications }} BLM solar applications in the West had been pending for three years or more and could be placed in a county. <strong>{{ ia.applications }} of them ({{ ia.pct|pct }}) had a likely match in the grid queue with a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</strong>, about {{ "{:,}".format(ia.solar_mw_matched_approx) }} MW of solar. Those projects look ready for the grid and were waiting on BLM.</p>
+    <div class="tablewrap"><table>
+      <caption class="small" style="text-align:left;caption-side:top;padding-bottom:6px">BLM solar applications pending 36 months or more, by grid status of the best one-to-one queue match</caption>
+      <thead><tr><th>Grid status</th><th class="num">Applications</th><th class="num">Share</th><th class="num">Solar MW matched</th></tr></thead>
+      <tbody>
+      {% for s in gr.status %}<tr><td>{{ s.label }}</td><td class="num">{{ s.applications }}</td><td class="num">{{ s.pct|pct }}</td><td class="num">{% if s.solar_mw_matched_approx %}~{{ "{:,}".format(s.solar_mw_matched_approx) }}{% else %}—{% endif %}</td></tr>
+      {% endfor %}<tr class="total"><td>All</td><td class="num">{{ gr.applications }}</td><td class="num">100%</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Confirmed by name (California, where CAISO publishes project names): {% for c in gr.confirmed_by_name %}{{ c.name }} ({{ c.county }} County, filed {{ c.filed[:4] }}){% if not loop.last %}, {% endif %}{% endfor %}. {{ gr.caveat }}{% for m in gr.name_vs_county_mismatch %} {{ m.case }} ({{ m.name_match.split(' [')[0]|title }}) is classed "{{ m.county_match_status }}" by the county match{% if 'IA Executed' in m.name_match %} but has a signed agreement by name{% else %} but its named request was withdrawn{% endif %}.{% endfor %}</p>
+
+    <h3 id="permit-1402">The §1402 measure: share of open applications overdue</h3>
+    <p class="small">BAAJA §1402 compares the share of applications more than 60 days past their deadline with the 10 most recent calendar years. Open applications at year end; {{ blm.as_of[:4] }} is as of {{ blm.as_of|isodate }}. Claims a mid-2027 filing would face are measured against 2017–2026.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Type</th><th class="num">{{ blm.as_of[:4] }} overdue</th><th class="num">Open</th><th class="num">10-year baseline<br>2016–2025</th><th class="num">Baseline for 2027 claims<br>2017–2026</th></tr></thead>
+      <tbody>
+      {% for t in blm.types %}{% set s = t.s1402_overdue %}<tr><td>{{ t.label }}{% if t.note %}<span class="who">{{ t.note }}</span>{% endif %}</td><td class="num">{{ s.current.pct|pct(1) }}</td><td class="num">{{ s.current.open|num }}</td><td class="num">{{ s.baseline_10yr.pct|pct(1) }}</td><td class="num">{{ s.baseline_for_2027_claims.pct|pct(1) }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+
+    <h3 id="permit-timing">How long BLM took to decide</h3>
+    <p class="small">Applications filed {{ blm.types[0].timing.filed_years[0] }}–{{ blm.types[0].timing.filed_years[1] }}, so each has had at least 34 months.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Type</th><th class="num">Filed</th><th class="num">Decided within 12 months</th><th class="num">Within 24 months</th><th class="num">Median months to decision</th><th class="num">Still pending</th></tr></thead>
+      <tbody>
+      {% for t in blm.types %}{% set m = t.timing %}<tr><td>{{ t.label }}</td><td class="num">{{ m.filed|num }}</td><td class="num">{{ m.within_12_months_pct|pct }}</td><td class="num">{{ m.within_24_months_pct|pct }}</td><td class="num">{{ n(m.median_months_to_decision) }}</td><td class="num">{{ m.pending_pct|pct }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+
+    {% set s36 = blm.solar_status_36_months %}
+    <h3 id="permit-36">Solar applications 36 months after filing</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Filed</th><th class="num">Applications</th><th class="num">Approved</th><th class="num">Denied</th><th class="num">Withdrawn</th><th class="num">Unclear</th><th class="num">Still pending</th></tr></thead>
+      <tbody>
+      {% for p in s36.periods %}<tr><td>{{ p.label }}</td><td class="num">{{ p.applications }}</td><td class="num">{{ p.approved_pct|pct }}</td><td class="num">{{ p.denied_pct|pct }}</td><td class="num">{{ p.withdrawn_pct|pct }}</td><td class="num">{{ p.outcome_unclear_pct|pct }}</td><td class="num">{{ p.pending_pct|pct }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+
+    <h3 id="permit-ferc">FERC certificates: pipelines and LNG</h3>
+    <p class="small">{{ ferc.scope_note }} Applications filed {{ ferc.types[0].timing.filed_years[0] }}–{{ ferc.types[0].timing.filed_years[1] }}; open counts as of {{ ferc.as_of|isodate }}.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Type</th><th class="num">Filed</th><th class="num">Within 12 months</th><th class="num">Within 24 months</th><th class="num">Median months</th><th class="num">Open on {{ ferc.as_of|isodate }}</th></tr></thead>
+      <tbody>
+      {% for t in ferc.types %}{% set m = t.timing %}<tr><td>{{ t.label }}</td><td class="num">{{ m.filed }}</td><td class="num">{{ m.within_12_months_pct|pct }}</td><td class="num">{{ m.within_24_months_pct|pct }}</td><td class="num">{{ n(m.median_months_to_decision) }}</td><td class="num">{{ t.open_on_as_of.applications }}<span class="who">{{ t.open_on_as_of.over_24_months }} over 24 months</span></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+
+  {# ------------------------------------------------------------ gate 2 #}
+  <section class="gate" id="interconnection" aria-labelledby="ix-h">
+    <p class="k">Gate 2 · Grid connection</p>
+    <h2 id="ix-h">The interconnection queue in {{ ix.states|join(', ') }}</h2>
+    <div class="stats">
+      <div class="stat"><div class="label">Active requests</div><div class="value">{{ ix.active_gw|round|int }} GW</div><div class="ctx">{{ ix.active_requests|num }} requests; {{ ix.active_solar_gw|round|int }} GW solar</div></div>
+      <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ ix.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ ix.ia_executed_pct|pct(1) }} of active</div></div>
+      <div class="stat"><div class="label">Requested {{ ix.completion.cohort[0] }}–{{ ix.completion.cohort[1] }}, built</div><div class="value">{{ ix.completion.southwest.pct|pct(1) }}</div><div class="ctx">ERCOT {{ ix.completion.ercot.pct|pct(1) }}, U.S. {{ ix.completion.us.pct|pct(1) }}</div></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Queue entity</th><th class="num">Active GW</th><th class="num">Solar GW</th><th class="num">Signed agreement GW</th><th class="num">Requests</th></tr></thead>
+      <tbody>
+      {% for p in ix.providers %}<tr><td>{{ p.entity }}<span class="who">{% for s, gw in p.states.items() %}{{ s }} {{ gw }}{% if not loop.last %} · {% endif %}{% endfor %}</span></td><td class="num">{{ p.active_gw }}</td><td class="num">{{ p.solar_gw }}</td><td class="num">{{ p.ia_executed_gw }}</td><td class="num">{{ p.requests }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    <p class="small">{{ ix.note }}</p>
+  </section>
+
+  {# ------------------------------------------------------------ gate 3 #}
+  <section class="gate" id="transmission" aria-labelledby="tx-h">
+    <p class="k">Gate 3 · New lines</p>
+    <h2 id="tx-h">Who plans transmission, and who §225 now covers</h2>
+    <p>BAAJA's new Federal Power Act §225 gives FERC planning authority over every transmitting utility except ERCOT and exempt utilities that don't opt in. Here is the active queue by how §225 treats the provider that holds it.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>How §225 treats the provider</th><th class="num">Active queue GW</th></tr></thead>
+      <tbody>
+      {% for c in tx.s225_classes if c.providers %}<tr><td>{{ c.label }}<span class="who">{{ c.providers|join(', ') }}</span></td><td class="num">{{ c.active_gw }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% for p in tx.providers if p.note %}<p class="small"><strong>{{ p.provider }}:</strong> {{ p.note }}</p>{% endfor %}
+    <h3>Queue by {{ term('planning_region', 'planning region') }}</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Region</th><th class="num">Active GW</th></tr></thead>
+      <tbody>{% for r in tx.regions %}<tr><td>{{ r.label }}</td><td class="num">{{ r.active_gw }}</td></tr>{% endfor %}
+      <tr><td>No territory on map</td><td class="num">{{ tx.unplaced_gw }}</td></tr></tbody>
+    </table></div>
+    <p class="small">{{ tx.s225_text }} Memberships checked {{ tx.memberships_checked|isodate }}; each source is in the download.</p>
+  </section>
+
+  <section class="gate" id="refresh" aria-labelledby="refresh-h">
+    <h2 id="refresh-h">When this gets compared</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Gate</th><th>Cadence</th><th>First comparison</th><th>Why</th></tr></thead>
+      <tbody>{% for r in f.refresh %}<tr><td>{{ {'permit_blm': 'BLM permits', 'permit_ferc': 'FERC certificates', 'interconnection': 'Queue', 'transmission': 'Planning'}[r.gate] }}</td><td>{{ r.cadence }}</td><td>{% if r.first_comparison[:2] == '20' %}{{ r.first_comparison|isodate }}{% else %}{{ r.first_comparison }}{% endif %}</td><td>{{ r.why }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+
+  <section class="method" id="method">
+    <h2>Sources and method</h2>
+    <ul>
+      <li><strong>BLM:</strong> {{ blm.source }}. "Overdue" uses BAAJA's test: more than 60 days past one year (two with an EIS) from filing. The law counts from a <em>complete</em> application; BLM records only when it arrived, so this overstates delay. Records with a decision dated after {{ blm.as_of|isodate }} or before filing are left out.</li>
+      <li><strong>Grid-ready matching:</strong> {{ gr.definition }} No queue request counts for two applications. Solar MW from {{ gr.mw_source }}.</li>
+      <li><strong>FERC:</strong> {{ ferc.source }}.</li>
+      <li><strong>Queue:</strong> {{ ix.source }} (<a href="{{ ix.source_url }}">source</a>). Capacity sums listed generation and storage, without the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures.</li>
+      <li><strong>Bill:</strong> {{ b.bill.number }}, {{ b.bill.text }} (<a href="{{ b.bill.text_url }}">GovInfo</a>), signed {{ b.bill.signed|isodate }}.</li>
+      <li><strong>Frozen:</strong> every input is checked against its SHA256 before this page is built; a changed input stops the build. Checksums of the inputs:
+        <div class="sums"><code>{% for k, v in b.inputs_sha256.items() %}{{ v }}  {{ k }}
+{% endfor %}</code></div></li>
+    </ul>
+  </section>
+{% endblock %}
