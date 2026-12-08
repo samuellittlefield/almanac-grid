@@ -53,7 +53,7 @@
   <section class="finding" id="finding" aria-labelledby="finding-k">
     <div class="k" id="finding-k">First finding · stuck between gates</div>
     <p class="big">At least {{ st.confirmed_n }} solar projects on federal land, about {{ st.confirmed_gw }} GW, have a signed grid-connection agreement and have waited {{ st.confirmed_months_min }} to {{ st.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} permit. Up to {{ st.plausible_n }} more may be in the same position.</p>
-    <p>They are {{ o.stuck_names|join(', ') }}, all in California. {{ term('s1402', '§1402') }} lets developers sue over a pattern of missed permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. <a href="stuck/">See the projects and how they were checked</a>.</p>
+    <p>They are {{ o.stuck_names[:-1]|join(', ') }} and {{ o.stuck_names[-1] }}{% if o.stuck.confirmed_states|length == 1 %}, all in {{ {'CA': 'California', 'AZ': 'Arizona', 'NV': 'Nevada'}[o.stuck.confirmed_states|first] }}{% endif %}. {{ term('s1402', '§1402') }} lets developers sue over a pattern of missed permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. <a href="stuck/">See the projects and how they were checked</a>.</p>
   </section>
 
   <h2 id="gates">The three gates today</h2>
