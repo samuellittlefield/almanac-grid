@@ -832,6 +832,14 @@ def main(argv: list[str] | None = None) -> None:
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:
         print(f"  36-month status, filed {p['label']}: {p['applications']} of {p['filed_in_period']} old enough")
+    # The pre-BAAJA baseline (dist/baseline/): self-contained in site/baseline_page.py.
+    # Loaded by path: a bare "import baseline" would find the baseline/ data directory first.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("baseline_page", SITE / "baseline_page.py")
+    baseline = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(baseline)
+    baseline.build(args.out, snapshot, fig, fig["solar_status_36_months"], env, common, Terms(glossary))
+    print("  baseline/: pre-BAAJA baseline, data as of 2026-11-17")
     if not args.linkedin:
         print("  No --linkedin given: the byline has no link yet.")
 

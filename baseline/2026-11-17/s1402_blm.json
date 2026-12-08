@@ -1,0 +1,1007 @@
+{
+ "as_of": "2026-11-17",
+ "types": {
+  "solar": {
+   "by_year": {
+    "2016": {
+     "filed": 17,
+     "approved": 2,
+     "denied": 2,
+     "withdrawn": 2,
+     "outcome_unclear": 0,
+     "decided": 6,
+     "open_at_year_end": 61,
+     "overdue_at_year_end": 44,
+     "median_days_to_grant": 272.0
+    },
+    "2017": {
+     "filed": 11,
+     "approved": 0,
+     "denied": 4,
+     "withdrawn": 5,
+     "outcome_unclear": 8,
+     "decided": 9,
+     "open_at_year_end": 55,
+     "overdue_at_year_end": 43,
+     "median_days_to_grant": null
+    },
+    "2018": {
+     "filed": 18,
+     "approved": 4,
+     "denied": 6,
+     "withdrawn": 4,
+     "outcome_unclear": 1,
+     "decided": 14,
+     "open_at_year_end": 59,
+     "overdue_at_year_end": 41,
+     "median_days_to_grant": 450.0
+    },
+    "2019": {
+     "filed": 11,
+     "approved": 2,
+     "denied": 2,
+     "withdrawn": 3,
+     "outcome_unclear": 1,
+     "decided": 7,
+     "open_at_year_end": 62,
+     "overdue_at_year_end": 53,
+     "median_days_to_grant": 2339.0
+    },
+    "2020": {
+     "filed": 43,
+     "approved": 7,
+     "denied": 1,
+     "withdrawn": 8,
+     "outcome_unclear": 8,
+     "decided": 16,
+     "open_at_year_end": 81,
+     "overdue_at_year_end": 45,
+     "median_days_to_grant": 1980
+    },
+    "2021": {
+     "filed": 65,
+     "approved": 11,
+     "denied": 5,
+     "withdrawn": 11,
+     "outcome_unclear": 3,
+     "decided": 27,
+     "open_at_year_end": 116,
+     "overdue_at_year_end": 51,
+     "median_days_to_grant": 105
+    },
+    "2022": {
+     "filed": 76,
+     "approved": 12,
+     "denied": 6,
+     "withdrawn": 7,
+     "outcome_unclear": 6,
+     "decided": 25,
+     "open_at_year_end": 164,
+     "overdue_at_year_end": 84,
+     "median_days_to_grant": 798
+    },
+    "2023": {
+     "filed": 65,
+     "approved": 12,
+     "denied": 4,
+     "withdrawn": 14,
+     "outcome_unclear": 3,
+     "decided": 30,
+     "open_at_year_end": 197,
+     "overdue_at_year_end": 123,
+     "median_days_to_grant": 1120
+    },
+    "2024": {
+     "filed": 51,
+     "approved": 4,
+     "denied": 1,
+     "withdrawn": 10,
+     "outcome_unclear": 8,
+     "decided": 15,
+     "open_at_year_end": 226,
+     "overdue_at_year_end": 174,
+     "median_days_to_grant": 1152.0
+    },
+    "2025": {
+     "filed": 29,
+     "approved": 3,
+     "denied": 4,
+     "withdrawn": 9,
+     "outcome_unclear": 4,
+     "decided": 16,
+     "open_at_year_end": 239,
+     "overdue_at_year_end": 201,
+     "median_days_to_grant": 2042
+    },
+    "2026": {
+     "filed": 13,
+     "approved": 3,
+     "denied": 2,
+     "withdrawn": 10,
+     "outcome_unclear": 3,
+     "decided": 15,
+     "open_at_year_end": 235,
+     "overdue_at_year_end": 215,
+     "median_days_to_grant": 2180
+    }
+   },
+   "filing_cohorts": {
+    "2016": {
+     "filed": 17,
+     "decided_within_12_months": 6
+    },
+    "2017": {
+     "filed": 11,
+     "decided_within_12_months": 1
+    },
+    "2018": {
+     "filed": 18,
+     "decided_within_12_months": 8
+    },
+    "2019": {
+     "filed": 11,
+     "decided_within_12_months": 4
+    },
+    "2020": {
+     "filed": 43,
+     "decided_within_12_months": 17
+    },
+    "2021": {
+     "filed": 65,
+     "decided_within_12_months": 13
+    },
+    "2022": {
+     "filed": 76,
+     "decided_within_12_months": 6
+    },
+    "2023": {
+     "filed": 65,
+     "decided_within_12_months": 7
+    },
+    "2024": {
+     "filed": 51,
+     "decided_within_12_months": 5
+    },
+    "2025": {
+     "filed": 29,
+     "decided_within_12_months": 3
+    }
+   }
+  },
+  "onshore_wind": {
+   "by_year": {
+    "2016": {
+     "filed": 2,
+     "approved": 1,
+     "denied": 1,
+     "withdrawn": 1,
+     "outcome_unclear": 1,
+     "decided": 3,
+     "open_at_year_end": 18,
+     "overdue_at_year_end": 15,
+     "median_days_to_grant": 2596
+    },
+    "2017": {
+     "filed": 5,
+     "approved": 1,
+     "denied": 0,
+     "withdrawn": 2,
+     "outcome_unclear": 3,
+     "decided": 3,
+     "open_at_year_end": 17,
+     "overdue_at_year_end": 11,
+     "median_days_to_grant": 3470
+    },
+    "2018": {
+     "filed": 2,
+     "approved": 2,
+     "denied": 2,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 4,
+     "open_at_year_end": 14,
+     "overdue_at_year_end": 12,
+     "median_days_to_grant": 800.0
+    },
+    "2019": {
+     "filed": 2,
+     "approved": 0,
+     "denied": 1,
+     "withdrawn": 1,
+     "outcome_unclear": 0,
+     "decided": 2,
+     "open_at_year_end": 14,
+     "overdue_at_year_end": 12,
+     "median_days_to_grant": null
+    },
+    "2020": {
+     "filed": 3,
+     "approved": 1,
+     "denied": 0,
+     "withdrawn": 1,
+     "outcome_unclear": 3,
+     "decided": 2,
+     "open_at_year_end": 12,
+     "overdue_at_year_end": 9,
+     "median_days_to_grant": 1250
+    },
+    "2021": {
+     "filed": 3,
+     "approved": 0,
+     "denied": 1,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 1,
+     "open_at_year_end": 14,
+     "overdue_at_year_end": 11,
+     "median_days_to_grant": null
+    },
+    "2022": {
+     "filed": 3,
+     "approved": 0,
+     "denied": 1,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 1,
+     "open_at_year_end": 15,
+     "overdue_at_year_end": 12,
+     "median_days_to_grant": null
+    },
+    "2023": {
+     "filed": 5,
+     "approved": 0,
+     "denied": 1,
+     "withdrawn": 1,
+     "outcome_unclear": 2,
+     "decided": 2,
+     "open_at_year_end": 17,
+     "overdue_at_year_end": 12,
+     "median_days_to_grant": null
+    },
+    "2024": {
+     "filed": 4,
+     "approved": 1,
+     "denied": 1,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 2,
+     "open_at_year_end": 19,
+     "overdue_at_year_end": 13,
+     "median_days_to_grant": 1759
+    },
+    "2025": {
+     "filed": 1,
+     "approved": 0,
+     "denied": 0,
+     "withdrawn": 1,
+     "outcome_unclear": 1,
+     "decided": 1,
+     "open_at_year_end": 18,
+     "overdue_at_year_end": 16,
+     "median_days_to_grant": null
+    },
+    "2026": {
+     "filed": 1,
+     "approved": 0,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 0,
+     "open_at_year_end": 18,
+     "overdue_at_year_end": 16,
+     "median_days_to_grant": null
+    }
+   },
+   "filing_cohorts": {
+    "2016": {
+     "filed": 2,
+     "decided_within_12_months": 1
+    },
+    "2017": {
+     "filed": 5,
+     "decided_within_12_months": 2
+    },
+    "2018": {
+     "filed": 2,
+     "decided_within_12_months": 1
+    },
+    "2019": {
+     "filed": 2,
+     "decided_within_12_months": 0
+    },
+    "2020": {
+     "filed": 3,
+     "decided_within_12_months": 0
+    },
+    "2021": {
+     "filed": 3,
+     "decided_within_12_months": 1
+    },
+    "2022": {
+     "filed": 3,
+     "decided_within_12_months": 0
+    },
+    "2023": {
+     "filed": 5,
+     "decided_within_12_months": 1
+    },
+    "2024": {
+     "filed": 4,
+     "decided_within_12_months": 0
+    },
+    "2025": {
+     "filed": 1,
+     "decided_within_12_months": 0
+    }
+   }
+  },
+  "geothermal": {
+   "by_year": {
+    "2016": {
+     "filed": 17,
+     "approved": 19,
+     "denied": 0,
+     "withdrawn": 2,
+     "outcome_unclear": 0,
+     "decided": 21,
+     "open_at_year_end": 10,
+     "overdue_at_year_end": 10,
+     "median_days_to_grant": 35
+    },
+    "2017": {
+     "filed": 11,
+     "approved": 10,
+     "denied": 1,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 11,
+     "open_at_year_end": 9,
+     "overdue_at_year_end": 9,
+     "median_days_to_grant": 7.0
+    },
+    "2018": {
+     "filed": 7,
+     "approved": 3,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 3,
+     "open_at_year_end": 13,
+     "overdue_at_year_end": 9,
+     "median_days_to_grant": 10
+    },
+    "2019": {
+     "filed": 77,
+     "approved": 80,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 80,
+     "open_at_year_end": 9,
+     "overdue_at_year_end": 9,
+     "median_days_to_grant": 28.0
+    },
+    "2020": {
+     "filed": 85,
+     "approved": 41,
+     "denied": 3,
+     "withdrawn": 0,
+     "outcome_unclear": 18,
+     "decided": 44,
+     "open_at_year_end": 34,
+     "overdue_at_year_end": 8,
+     "median_days_to_grant": 24
+    },
+    "2021": {
+     "filed": 58,
+     "approved": 80,
+     "denied": 2,
+     "withdrawn": 1,
+     "outcome_unclear": 2,
+     "decided": 83,
+     "open_at_year_end": 7,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 52.0
+    },
+    "2022": {
+     "filed": 85,
+     "approved": 83,
+     "denied": 1,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 84,
+     "open_at_year_end": 8,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 62
+    },
+    "2023": {
+     "filed": 40,
+     "approved": 42,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 42,
+     "open_at_year_end": 5,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 76.0
+    },
+    "2024": {
+     "filed": 78,
+     "approved": 69,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 69,
+     "open_at_year_end": 13,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 112
+    },
+    "2025": {
+     "filed": 148,
+     "approved": 135,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 135,
+     "open_at_year_end": 27,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 90
+    },
+    "2026": {
+     "filed": 66,
+     "approved": 95,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 3,
+     "decided": 95,
+     "open_at_year_end": 3,
+     "overdue_at_year_end": 3,
+     "median_days_to_grant": 116
+    }
+   },
+   "filing_cohorts": {
+    "2016": {
+     "filed": 17,
+     "decided_within_12_months": 17
+    },
+    "2017": {
+     "filed": 11,
+     "decided_within_12_months": 11
+    },
+    "2018": {
+     "filed": 7,
+     "decided_within_12_months": 6
+    },
+    "2019": {
+     "filed": 77,
+     "decided_within_12_months": 77
+    },
+    "2020": {
+     "filed": 85,
+     "decided_within_12_months": 84
+    },
+    "2021": {
+     "filed": 58,
+     "decided_within_12_months": 58
+    },
+    "2022": {
+     "filed": 85,
+     "decided_within_12_months": 84
+    },
+    "2023": {
+     "filed": 40,
+     "decided_within_12_months": 40
+    },
+    "2024": {
+     "filed": 78,
+     "decided_within_12_months": 76
+    },
+    "2025": {
+     "filed": 148,
+     "decided_within_12_months": 148
+    }
+   }
+  },
+  "transmission (EA/EIS)": {
+   "by_year": {
+    "2016": {
+     "filed": 11,
+     "approved": 13,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 13,
+     "open_at_year_end": 31,
+     "overdue_at_year_end": 19,
+     "median_days_to_grant": 357
+    },
+    "2017": {
+     "filed": 15,
+     "approved": 7,
+     "denied": 2,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 9,
+     "open_at_year_end": 36,
+     "overdue_at_year_end": 22,
+     "median_days_to_grant": 930
+    },
+    "2018": {
+     "filed": 17,
+     "approved": 15,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 15,
+     "open_at_year_end": 38,
+     "overdue_at_year_end": 24,
+     "median_days_to_grant": 516
+    },
+    "2019": {
+     "filed": 23,
+     "approved": 18,
+     "denied": 0,
+     "withdrawn": 1,
+     "outcome_unclear": 0,
+     "decided": 19,
+     "open_at_year_end": 42,
+     "overdue_at_year_end": 25,
+     "median_days_to_grant": 450.0
+    },
+    "2020": {
+     "filed": 25,
+     "approved": 24,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 24,
+     "open_at_year_end": 43,
+     "overdue_at_year_end": 27,
+     "median_days_to_grant": 306.0
+    },
+    "2021": {
+     "filed": 23,
+     "approved": 21,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 21,
+     "open_at_year_end": 45,
+     "overdue_at_year_end": 26,
+     "median_days_to_grant": 311
+    },
+    "2022": {
+     "filed": 14,
+     "approved": 15,
+     "denied": 0,
+     "withdrawn": 2,
+     "outcome_unclear": 0,
+     "decided": 17,
+     "open_at_year_end": 42,
+     "overdue_at_year_end": 28,
+     "median_days_to_grant": 367
+    },
+    "2023": {
+     "filed": 25,
+     "approved": 14,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 14,
+     "open_at_year_end": 52,
+     "overdue_at_year_end": 29,
+     "median_days_to_grant": 505.5
+    },
+    "2024": {
+     "filed": 45,
+     "approved": 26,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 1,
+     "decided": 26,
+     "open_at_year_end": 70,
+     "overdue_at_year_end": 32,
+     "median_days_to_grant": 279.5
+    },
+    "2025": {
+     "filed": 34,
+     "approved": 59,
+     "denied": 0,
+     "withdrawn": 1,
+     "outcome_unclear": 4,
+     "decided": 60,
+     "open_at_year_end": 42,
+     "overdue_at_year_end": 29,
+     "median_days_to_grant": 233.5
+    },
+    "2026": {
+     "filed": 10,
+     "approved": 24,
+     "denied": 0,
+     "withdrawn": 8,
+     "outcome_unclear": 0,
+     "decided": 32,
+     "open_at_year_end": 20,
+     "overdue_at_year_end": 15,
+     "median_days_to_grant": 338.5
+    }
+   },
+   "filing_cohorts": {
+    "2016": {
+     "filed": 11,
+     "decided_within_12_months": 1
+    },
+    "2017": {
+     "filed": 15,
+     "decided_within_12_months": 5
+    },
+    "2018": {
+     "filed": 17,
+     "decided_within_12_months": 7
+    },
+    "2019": {
+     "filed": 23,
+     "decided_within_12_months": 11
+    },
+    "2020": {
+     "filed": 25,
+     "decided_within_12_months": 14
+    },
+    "2021": {
+     "filed": 23,
+     "decided_within_12_months": 13
+    },
+    "2022": {
+     "filed": 14,
+     "decided_within_12_months": 4
+    },
+    "2023": {
+     "filed": 25,
+     "decided_within_12_months": 11
+    },
+    "2024": {
+     "filed": 45,
+     "decided_within_12_months": 30
+    },
+    "2025": {
+     "filed": 34,
+     "decided_within_12_months": 29
+    }
+   }
+  },
+  "oil/gas pipeline (EA/EIS)": {
+   "by_year": {
+    "2016": {
+     "filed": 7,
+     "approved": 7,
+     "denied": 0,
+     "withdrawn": 4,
+     "outcome_unclear": 0,
+     "decided": 11,
+     "open_at_year_end": 10,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 301
+    },
+    "2017": {
+     "filed": 7,
+     "approved": 5,
+     "denied": 0,
+     "withdrawn": 2,
+     "outcome_unclear": 0,
+     "decided": 7,
+     "open_at_year_end": 10,
+     "overdue_at_year_end": 6,
+     "median_days_to_grant": 107
+    },
+    "2018": {
+     "filed": 22,
+     "approved": 7,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 7,
+     "open_at_year_end": 25,
+     "overdue_at_year_end": 6,
+     "median_days_to_grant": 296
+    },
+    "2019": {
+     "filed": 38,
+     "approved": 37,
+     "denied": 0,
+     "withdrawn": 1,
+     "outcome_unclear": 0,
+     "decided": 38,
+     "open_at_year_end": 25,
+     "overdue_at_year_end": 8,
+     "median_days_to_grant": 116
+    },
+    "2020": {
+     "filed": 27,
+     "approved": 31,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 31,
+     "open_at_year_end": 21,
+     "overdue_at_year_end": 12,
+     "median_days_to_grant": 113
+    },
+    "2021": {
+     "filed": 40,
+     "approved": 33,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 0,
+     "decided": 33,
+     "open_at_year_end": 29,
+     "overdue_at_year_end": 10,
+     "median_days_to_grant": 127.5
+    },
+    "2022": {
+     "filed": 25,
+     "approved": 27,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 2,
+     "decided": 27,
+     "open_at_year_end": 25,
+     "overdue_at_year_end": 10,
+     "median_days_to_grant": 153
+    },
+    "2023": {
+     "filed": 68,
+     "approved": 30,
+     "denied": 0,
+     "withdrawn": 2,
+     "outcome_unclear": 0,
+     "decided": 32,
+     "open_at_year_end": 61,
+     "overdue_at_year_end": 7,
+     "median_days_to_grant": 154.5
+    },
+    "2024": {
+     "filed": 182,
+     "approved": 124,
+     "denied": 0,
+     "withdrawn": 0,
+     "outcome_unclear": 2,
+     "decided": 124,
+     "open_at_year_end": 118,
+     "overdue_at_year_end": 11,
+     "median_days_to_grant": 158
+    },
+    "2025": {
+     "filed": 126,
+     "approved": 169,
+     "denied": 0,
+     "withdrawn": 6,
+     "outcome_unclear": 0,
+     "decided": 175,
+     "open_at_year_end": 77,
+     "overdue_at_year_end": 13,
+     "median_days_to_grant": 165.0
+    },
+    "2026": {
+     "filed": 87,
+     "approved": 126,
+     "denied": 0,
+     "withdrawn": 8,
+     "outcome_unclear": 2,
+     "decided": 134,
+     "open_at_year_end": 29,
+     "overdue_at_year_end": 5,
+     "median_days_to_grant": 146.0
+    }
+   },
+   "filing_cohorts": {
+    "2016": {
+     "filed": 7,
+     "decided_within_12_months": 2
+    },
+    "2017": {
+     "filed": 7,
+     "decided_within_12_months": 4
+    },
+    "2018": {
+     "filed": 22,
+     "decided_within_12_months": 11
+    },
+    "2019": {
+     "filed": 38,
+     "decided_within_12_months": 36
+    },
+    "2020": {
+     "filed": 27,
+     "decided_within_12_months": 24
+    },
+    "2021": {
+     "filed": 40,
+     "decided_within_12_months": 30
+    },
+    "2022": {
+     "filed": 25,
+     "decided_within_12_months": 17
+    },
+    "2023": {
+     "filed": 68,
+     "decided_within_12_months": 52
+    },
+    "2024": {
+     "filed": 182,
+     "decided_within_12_months": 162
+    },
+    "2025": {
+     "filed": 126,
+     "decided_within_12_months": 118
+    }
+   }
+  },
+  "transmission (all)": {
+   "by_year": {
+    "2016": {
+     "filed": 435,
+     "approved": 464,
+     "denied": 7,
+     "withdrawn": 52,
+     "outcome_unclear": 10,
+     "decided": 523,
+     "open_at_year_end": 907,
+     "overdue_at_year_end": 634,
+     "median_days_to_grant": 246.5
+    },
+    "2017": {
+     "filed": 342,
+     "approved": 305,
+     "denied": 12,
+     "withdrawn": 42,
+     "outcome_unclear": 12,
+     "decided": 359,
+     "open_at_year_end": 878,
+     "overdue_at_year_end": 612,
+     "median_days_to_grant": 265
+    },
+    "2018": {
+     "filed": 396,
+     "approved": 301,
+     "denied": 5,
+     "withdrawn": 83,
+     "outcome_unclear": 25,
+     "decided": 389,
+     "open_at_year_end": 860,
+     "overdue_at_year_end": 579,
+     "median_days_to_grant": 193
+    },
+    "2019": {
+     "filed": 407,
+     "approved": 293,
+     "denied": 11,
+     "withdrawn": 46,
+     "outcome_unclear": 33,
+     "decided": 350,
+     "open_at_year_end": 887,
+     "overdue_at_year_end": 568,
+     "median_days_to_grant": 223
+    },
+    "2020": {
+     "filed": 395,
+     "approved": 451,
+     "denied": 8,
+     "withdrawn": 27,
+     "outcome_unclear": 21,
+     "decided": 486,
+     "open_at_year_end": 785,
+     "overdue_at_year_end": 534,
+     "median_days_to_grant": 315.0
+    },
+    "2021": {
+     "filed": 305,
+     "approved": 262,
+     "denied": 16,
+     "withdrawn": 32,
+     "outcome_unclear": 10,
+     "decided": 310,
+     "open_at_year_end": 773,
+     "overdue_at_year_end": 551,
+     "median_days_to_grant": 266.0
+    },
+    "2022": {
+     "filed": 350,
+     "approved": 236,
+     "denied": 6,
+     "withdrawn": 38,
+     "outcome_unclear": 34,
+     "decided": 280,
+     "open_at_year_end": 809,
+     "overdue_at_year_end": 543,
+     "median_days_to_grant": 228.0
+    },
+    "2023": {
+     "filed": 312,
+     "approved": 236,
+     "denied": 3,
+     "withdrawn": 18,
+     "outcome_unclear": 13,
+     "decided": 257,
+     "open_at_year_end": 855,
+     "overdue_at_year_end": 615,
+     "median_days_to_grant": 226.5
+    },
+    "2024": {
+     "filed": 364,
+     "approved": 197,
+     "denied": 5,
+     "withdrawn": 37,
+     "outcome_unclear": 53,
+     "decided": 239,
+     "open_at_year_end": 936,
+     "overdue_at_year_end": 639,
+     "median_days_to_grant": 251.5
+    },
+    "2025": {
+     "filed": 298,
+     "approved": 290,
+     "denied": 3,
+     "withdrawn": 36,
+     "outcome_unclear": 61,
+     "decided": 329,
+     "open_at_year_end": 856,
+     "overdue_at_year_end": 639,
+     "median_days_to_grant": 268.0
+    },
+    "2026": {
+     "filed": 224,
+     "approved": 262,
+     "denied": 4,
+     "withdrawn": 63,
+     "outcome_unclear": 130,
+     "decided": 329,
+     "open_at_year_end": 673,
+     "overdue_at_year_end": 504,
+     "median_days_to_grant": 308
+    }
+   },
+   "filing_cohorts": {
+    "2016": {
+     "filed": 435,
+     "decided_within_12_months": 271
+    },
+    "2017": {
+     "filed": 342,
+     "decided_within_12_months": 212
+    },
+    "2018": {
+     "filed": 396,
+     "decided_within_12_months": 219
+    },
+    "2019": {
+     "filed": 407,
+     "decided_within_12_months": 235
+    },
+    "2020": {
+     "filed": 395,
+     "decided_within_12_months": 231
+    },
+    "2021": {
+     "filed": 305,
+     "decided_within_12_months": 200
+    },
+    "2022": {
+     "filed": 350,
+     "decided_within_12_months": 163
+    },
+    "2023": {
+     "filed": 312,
+     "decided_within_12_months": 160
+    },
+    "2024": {
+     "filed": 364,
+     "decided_within_12_months": 183
+    },
+    "2025": {
+     "filed": 298,
+     "decided_within_12_months": 195
+    }
+   }
+  }
+ }
+}
