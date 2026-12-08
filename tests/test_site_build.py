@@ -274,3 +274,13 @@ def test_wind_page(dist):
     rows = (dist / "wind" / "named_projects.csv").read_text(encoding="utf-8").splitlines()
     assert len(rows) == 26
     assert 'href="wind/"' in (dist / "index.html").read_text()
+
+
+def test_front_door_is_national(dist):
+    html = (dist / "index.html").read_text()
+    assert "Where U.S. clean energy projects get stuck" in html and "Where Southwest" not in html
+    main = html[html.index("<main"):html.index("</main>")]
+    assert 'href="stuck/"' in main and 'href="wind/"' in main and 'id="reach"' in main
+    o = json.loads((dist / "overview" / "figures.json").read_text())
+    assert o["national"]["built_one_in"] == round(100 / o["national"]["built_pct"])
+    assert o["wind_finding"]["grid_ready_waiting"] == ["Homestead Wind"]

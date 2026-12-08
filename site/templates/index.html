@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% from "path.html" import path_full %}
 {% set c = o.completion_pct %}
-{% block title %}Almanac Grid · Where Southwest clean energy projects get stuck{% endblock %}
-{% block description %}A new power plant in the Southwest has to clear three public gates: a land permit, a grid connection and transmission. Almanac Grid measures where projects get stuck at each, from public records, starting before BAAJA became law.{% endblock %}
+{% block title %}Almanac Grid · Where U.S. clean energy projects get stuck{% endblock %}
+{% block description %}A new power plant has to clear public gates before it is built: a land permit, a grid connection, transmission and, for wind, a military radar review. Almanac Grid tracks where projects get stuck at each, from public records, starting before BAAJA became law.{% endblock %}
 {% block sources_anchor %}sources{% endblock %}
-{% block footer_note %}Queue data through {{ o.queue_as_of|isodate }}{% endblock %}
+{% block footer_note %}Queue data through {{ o.queue_as_of|isodate }}; DoD counts as filed {{ o.gate_4.after_date|isodate }}{% endblock %}
 {% block head %}
 <script>
 /* Old links: the BLM solar page used to live here. Send its section anchors to its new address. */
@@ -36,6 +36,11 @@
 .gates .t { font-weight: 650; margin: 2px 0 6px; }
 .gates .v { font-size: 28px; font-weight: 620; line-height: 1.15; }
 .gates .d { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 20px 0 8px; }
+.findings .finding { margin: 0; }
+.findings .finding .big { font-size: 18px; }
+.reach td, .reach th { text-align: left; white-space: normal; vertical-align: top; }
+.reach td:first-child { font-weight: 600; min-width: 120px; }
 .bill-list { padding-left: 20px; }
 .bill-list li { margin-bottom: 10px; }
 .bill-list .gate { font-weight: 650; }
@@ -45,32 +50,51 @@
 #sources li { margin-bottom: 6px; }
 {% endblock %}
 {% block main %}
-  <p class="kicker">Land permits, grid connections and transmission · Arizona, California, Colorado, Nevada, New Mexico and Utah</p>
-  <h1>Where Southwest clean energy projects get stuck</h1>
-  <p class="lede">A new solar, wind or battery project has to clear three public gates before it can be built: a {{ term('land_permit', 'land permit') }}, a grid connection and, where the grid is full, new transmission. Almanac Grid measures where projects stall at each gate, from public records, starting from before {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</p>
+  {% set nat = o.national %}
+  <p class="kicker">Land permits, grid connections, transmission and military review · United States · from public records</p>
+  <h1>Where U.S. clean energy projects get stuck</h1>
+  <p class="lede">A new solar, wind or battery project has to clear several public gates before it can be built: a {{ term('land_permit', 'land permit') }}, a grid connection, new transmission where the grid is full and, for wind, a military radar review. Almanac Grid tracks where projects stall at each gate, starting from before {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</p>
+  <p>At the end of {{ nat.queue_as_of[:4] }}, {{ nat.active_gw|round|int|num }} GW of proposed plants were waiting in the country's grid-connection {{ term('queue', 'queues') }}. Of what was requested from {{ nat.cohort[0] }} to {{ nat.cohort[1] }}, about 1 gigawatt in {{ nat.built_one_in }} got built.</p>
 
+  <h2 id="finding">Stuck between gates</h2>
+  <p class="sub">Projects that have cleared the grid connection and are held at a federal gate. These are the cases only joined records can show.</p>
   {% set st = o.stuck %}
-  <section class="finding" id="finding" aria-labelledby="finding-k">
-    <div class="k" id="finding-k">First finding · stuck between gates</div>
-    <p class="big">At least {{ st.confirmed_n }} solar projects on federal land, about {{ st.confirmed_gw }} GW, have a signed grid-connection agreement and have waited {{ st.confirmed_months_min }} to {{ st.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} permit. Up to {{ st.plausible_n }} more may be in the same position.</p>
-    <p>They are {{ o.stuck_names[:-1]|join(', ') }} and {{ o.stuck_names[-1] }}{% if o.stuck.confirmed_states|length == 1 %}, all in {{ {'CA': 'California', 'AZ': 'Arizona', 'NV': 'Nevada'}[o.stuck.confirmed_states|first] }}{% endif %}. {{ term('s1402', '§1402') }} lets developers sue over a pattern of missed permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. <a href="stuck/">See the projects and how they were checked</a>.</p>
-  </section>
-
-  <section class="finding" id="finding-wind" aria-labelledby="finding-wind-k">
-    <div class="k" id="finding-wind-k">New · wind, nationally · gate 4</div>
-    <p class="big">The Defense Department says about {{ o.gate_4.total_after }} onshore wind projects are still in its radar review, down from about {{ o.gate_4.total_before }} a month earlier. {{ o.gate_4.past_deadline_latest }} are past the review's {{ o.gate_4.review_deadline_days }}-day deadline.</p>
-    <p>Of the wind projects that sued over the review by name, {{ o.gate_4.named_waiting_n }}, about {{ o.gate_4.named_waiting_gw }} GW, were further back than waiting for a signature. <a href="wind/">See the review stage by stage and the named projects</a>.</p>
-  </section>
+  {% set g4 = o.gate_4 %}
+  {% set wf = o.wind_finding.projects[0] if o.wind_finding.projects else none %}
+  <div class="findings">
+    <section class="finding" aria-labelledby="finding-k">
+      <div class="k" id="finding-k">Solar · waiting on BLM · gate 1</div>
+      <p class="big">At least {{ st.confirmed_n }} solar projects on federal land, about {{ st.confirmed_gw }} GW, have a signed grid-connection agreement and have waited {{ st.confirmed_months_min }} to {{ st.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} permit.</p>
+      <p>They are {{ o.stuck_names[:-1]|join(', ') }} and {{ o.stuck_names[-1] }}{% if o.stuck.confirmed_states|length == 1 %}, all in {{ {'CA': 'California', 'AZ': 'Arizona', 'NV': 'Nevada'}[o.stuck.confirmed_states|first] }}{% endif %}. Up to {{ st.plausible_n }} more may be in the same position. <a href="stuck/">The projects and how they were checked</a>.</p>
+    </section>
+    <section class="finding" id="finding-wind" aria-labelledby="finding-wind-k">
+      <div class="k" id="finding-wind-k">Wind · waiting on the military · gate 4</div>
+      {% if wf %}<p class="big">{{ wf.project }} ({{ wf.state }}, {{ wf.mw }} MW) signed its grid-connection agreement in {{ o.wind_finding.ia_signed[:4] }} and, a year later, was still waiting for the Defense Department's draft mitigation agreement, by the developers' June 2026 complaint.</p>{% endif %}
+      <p>By the department's own count in court, about {{ g4.total_after }} onshore wind projects were still in its radar review on {{ g4.after_date|isodate }}, down from about {{ g4.total_before }} a month earlier; {{ g4.past_deadline_latest }} are past the review's {{ g4.review_deadline_days }}-day deadline. <a href="wind/">The review stage by stage and the named projects</a>.</p>
+    </section>
+  </div>
+  <p class="small">{{ term('s1402', '§1402') }} lets developers sue over a pattern of missed federal permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. Almanac Grid makes no judgment on whether any project has a claim.</p>
 
   <h2 id="gates">The gates today</h2>
   {% set g1 = o.gate_1.overdue_2026 %}
   <div class="gates">
-    <a href="permit/"><div class="n">Gate 1</div><div class="t">Land permit</div><div class="v">{{ g1.pct|pct }}</div><div class="d">of open BLM solar applications were more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}.</div></a>
-    <a href="queue/"><div class="n">Gate 2</div><div class="t">Grid connection</div><div class="v">{{ o.active_gw.value|round|int }} GW</div><div class="d">requested by proposed plants in AZ, CO, NM, NV and UT at the end of {{ o.queue_as_of[:4] }}. About 1 in {{ o.plain.built_one_in }} gigawatts requested in the past got built.</div></a>
-    <a href="transmission/"><div class="n">Gate 3</div><div class="t">Transmission</div><div class="v">{{ o.gate_3.exempt_gw }} GW</div><div class="d">of that queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, which BAAJA's joint planning rules leave out unless they opt in.</div></a>
-    {% set g4 = o.gate_4 %}
-    <a href="wind/"><div class="n">Gate 4 · all states</div><div class="t">Radar review: wind</div><div class="v">~{{ g4.total_after }}</div><div class="d">wind projects still in the Defense Department's radar review on {{ g4.after_date|isodate }}, by its own count in court, after it released {{ g4.released_latest }} in a month.</div></a>
+    <a href="permit/"><div class="n">Gate 1 · federal land</div><div class="t">Land permit</div><div class="v">{{ g1.pct|pct }}</div><div class="d">of open BLM solar applications were more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}.</div></a>
+    <a href="queue/"><div class="n">Gate 2 · all regions</div><div class="t">Grid connection</div><div class="v">{{ nat.built_pct|pct(1) }}</div><div class="d">of capacity requested {{ nat.cohort[0] }}–{{ nat.cohort[1] }} got built, from {{ nat.built_lowest.built_pct|pct(1) }} in {{ nat.built_lowest.label }} to {{ nat.built_highest.built_pct|pct(1) }} in {{ nat.built_highest.label }}.</div></a>
+    <a href="transmission/"><div class="n">Gate 3 · Southwest map</div><div class="t">Transmission</div><div class="v">{{ o.gate_3.exempt_gw }} GW</div><div class="d">of the Southwest queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, which BAAJA's joint planning rules leave out unless they opt in.</div></a>
+    <a href="wind/"><div class="n">Gate 4 · all states</div><div class="t">Radar review</div><div class="v">~{{ g4.total_after }}</div><div class="d">wind projects still in the Defense Department's review on {{ g4.after_date|isodate }}, after it released {{ g4.released_latest }} in a month.</div></a>
   </div>
+
+  <h2 id="reach">Where the records reach</h2>
+  <p class="sub">Each gate has its own public record, and they don't all cover the same ground.</p>
+  <div class="tablewrap"><table class="reach">
+    <thead><tr><th>Gate</th><th>Record</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td>1 Land permit</td><td>BLM case records</td><td>Federal land, which is mostly in the West. Elsewhere, siting is a state and county decision with no single public record.</td></tr>
+      <tr><td>2 Grid connection</td><td>Berkeley Lab's queue data, through {{ nat.queue_as_of[:4] }}</td><td>Every region, compared on <a href="queue/">Grid connection</a>, with the Southwest in depth.</td></tr>
+      <tr><td>3 Transmission</td><td>Utility territories and planning regions</td><td>The Southwest: Arizona, Colorado, Nevada, New Mexico, Utah, and California's grid operator.</td></tr>
+      <tr><td>4 Radar review</td><td>The Defense Department's filings in court</td><td>Onshore wind in every state, counted by review stage, plus the projects named in the lawsuit.</td></tr>
+    </tbody>
+  </table></div>
 
   <figure id="path" class="pathfig">
     <figcaption><div class="t">The path to power</div><div class="d">What a {{ term('proposed_project', 'proposed power plant') }} has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
@@ -78,10 +102,10 @@
   </figure>
 
   <h2 id="baaja">What BAAJA changes, gate by gate</h2>
-  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, was signed on {{ bill.signed|isodate }}. It changes the first three gates. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
+  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, was signed on {{ bill.signed|isodate }}. It changes gates 1 to 3. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
   <ul class="bill-list">
     <li><span class="gate">Gate 1, land permit.</span> §1402 sets deadlines for federal permit decisions, such as BLM's, and lets developers sue over a pattern of missed deadlines, compared with the previous {{ bill.s1402_lookback_years }} years. The first claims can be filed on {{ bill.s1402_first_claims|isodate }}, or {{ bill.s1402_first_claims_eis|isodate }} for projects with an environmental review. <a href="permit/#s1402">Land permit</a> applies the test to BLM's past solar decisions.</li>
-    <li><span class="gate">Gate 2, grid connection.</span> §{{ b2.sections[0].section }} has {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (here, CAISO and SPP) to study requests with a single decision point, nonrefundable financial security and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} and §{{ b2.sections[2].section }} cover faster study tools and grid data. <a href="queue/#baaja">Grid connection</a> has the details.</li>
+    <li><span class="gate">Gate 2, grid connection.</span> §{{ b2.sections[0].section }} has {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (in the Southwest, CAISO and SPP) to study requests with a single decision point, nonrefundable financial security and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} and §{{ b2.sections[2].section }} cover faster study tools and grid data. <a href="queue/#baaja">Grid connection</a> has the details.</li>
     <li><span class="gate">Gate 3, transmission.</span> {{ term('s225', '§225') }} requires neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, lets FERC permit a qualifying line if states deny it or do not act. <a href="transmission/#baaja">Transmission</a> maps who it reaches.</li>
   </ul>
   <p class="status"><strong>Status:</strong> signed into law on {{ bill.signed|isodate }} as {{ bill.vehicle }}. <span class="small">§1402 and §225 checked against the <a href="{{ bill.enacted_text_url }}">enrolled text</a> on {{ bill.enacted_checked|isodate }}.</span></p>
@@ -91,7 +115,8 @@
     <ul>
       <li>Land permits: BLM's public case records, in the Almanac Grid snapshot with data as of {{ o.stuck.as_of|isodate }}. Method on <a href="permit/#method">Land permit</a>.</li>
       <li>Stuck projects: those BLM records matched to public queue reports, state filings and developer records, checked {{ o.stuck.checked|isodate }}. Method on <a href="stuck/#method">Stuck projects</a>.</li>
-      <li>Queue and completion rates: Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, project-level data through {{ o.queue_as_of[:4] }} (CC BY 4.0). Method and the regional breakdown are on <a href="transmission/#method">Transmission</a>.</li>
+      <li>Wind and the radar review: the Defense Department's filings in <em>Renewable Northwest v. Hegseth</em>, the plaintiffs' complaint, and Berkeley Lab's queue data. Method on <a href="wind/#method">Radar review</a>.</li>
+      <li>Queue and completion rates: Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, project-level data through {{ o.queue_as_of[:4] }} (CC BY 4.0). The regional comparison is on <a href="queue/">Grid connection</a>; the Southwest breakdown on <a href="transmission/#method">Transmission</a>.</li>
       <li>Law text: <a href="{{ bill.enacted_text_url }}">{{ bill.enacted_text }}</a>, signed {{ bill.signed|isodate }}. Earlier versions: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and the <a href="{{ b2.passed_text_url }}">Senate-passed text</a>.</li>
       <li>Every number on this page is in <a href="overview/figures.json">overview/figures.json</a>, with its source.</li>
     </ul>

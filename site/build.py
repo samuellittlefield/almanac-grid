@@ -961,6 +961,22 @@ def main(argv: list[str] | None = None) -> None:
                      "named_waiting_n": wind["named"]["waiting_n"], "named_waiting_mw": wind["named"]["waiting_mw"],
                      "named_waiting_gw": round(wind["named"]["waiting_mw"] / 1000, 1),
                      "wind_active_gw": wind["queue"]["active_gw"], "source": "wind/figures.json"},
+        # The national picture the front door leads with (queue/figures.json, benchmark).
+        "national": {
+            "queue_as_of": bench["queue_as_of"], "cohort": bench["cohort"],
+            "active_gw": bench["us"]["active_gw"], "active_requests": bench["us"]["active_requests"],
+            "built_pct": bench["us"]["built_pct"], "ia_executed_pct": bench["us"]["ia_executed_pct"],
+            "median_years_waiting": bench["us"]["median_years_waiting"],
+            "built_one_in": round(100 / bench["us"]["built_pct"]),
+            "built_highest": {k: next(r for r in bench["regions"] if r["key"] == bench["built_rank"]["highest"])[k] for k in ("label", "built_pct")},
+            "built_lowest": {k: next(r for r in bench["regions"] if r["key"] == bench["built_rank"]["lowest"])[k] for k in ("label", "built_pct")},
+            "source": "queue/figures.json, benchmark",
+        },
+        "wind_finding": {"grid_ready_waiting": wind["named"]["grid_ready_waiting"],
+                         "projects": [{k: r[k] for k in ("project", "state", "mw", "queue_region", "queue_id", "ia_status")}
+                                      for r in wind["named"]["projects"] if r["project"] in wind["named"]["grid_ready_waiting"]],
+                         "ia_signed": "2025-06", "ia_signed_source": "North Dakota PSC case 26-0086, siting application",
+                         "source": "wind/figures.json, named"},
         "path_to_power": [{k: g[k] for k in ("n", "name", "wide", "measured", "bill", "bill_sections", "page")} for g in PATH_GATES],
         "glossary": glossary,
     }
