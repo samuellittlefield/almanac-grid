@@ -1,0 +1,13 @@
+project,plaintiff,state,location,mw,queue_id,queue_region,queue_mw,ia_status,match_basis
+Horse Thief Wind,"Horse Thief Wind Project, LLC",KS,"Finney, Gray, Hodgeman and Ford counties",650,GEN-2017-183+GEN-2019-030,SPP,652,IA Executed,"Two SPP wind requests in Hodgeman and Ford counties (400 + 252 MW, both IA Executed) sum to the project size; no public record ties them to Horse Thief"
+Prairie Phoenix Wind Repower,"Prairie Phoenix Wind Project, LLC",TX,Limestone and McLennan counties,,19INR0100,ERCOT,297.2,IA Executed,"A repower; ERCOT request 19INR0100 (Prairie Hill Wind, McLennan County) is the likely original project; not confirmed"
+Crider Valley Wind,Crider Valley Wind Energy LLC,WA,near Bickleton (Klickitat County),450,G0585+G0936,West (BPA),463,Studies in progress,Two BPA wind requests in Klickitat County (313 + 150 MW); no public record ties them to Crider Valley
+Lazbuddie Wind II,Lazbuddie Wind Energy II LLC,TX,near Friona (Parmer County),300,GEN-2018-099,SPP,300,IA Executed,"SPP request GEN-2018-099: 300 MW in Parmer County, IA Executed; SPP's study does not name the customer"
+Towner Wind II,Towner Wind Energy II LLC,CO,near Lamar (Prowers County),500,5RSC-2024-15,West (PSCo),500,Studies in progress,"Public Service Co. of Colorado request 5RSC-2024-15, 500 MW in Kiowa County, next to Prowers; not confirmed"
+Ramble Wind,Ramble Wind Energy LLC,IL,near Bloomington (McLean County),180,J3566,MISO,198,Studies in progress,Several MISO and PJM wind requests in McLean County; J3566 (198 MW) is closest in size; not confirmed
+Pecos County Phase II,"Nova Clean Energy, LLC",TX,Pecos County,193.8,27INR0510,ERCOT,191,Facility Study,"ERCOT request 27INR0510 (Pecos Wind, 191 MW wind plus battery); not confirmed"
+Big River Wind,"Big River Wind, LLC",OR,Gilliam County,500,G0344,West (BPA),488,Facility Study,"BPA request G0344, 488 MW in Gilliam County; not confirmed"
+Lariat Wind,"Lariat Project, LLC (Apex Clean Energy)",TX,Bailey and Parmer counties,800,GEN-2024-109,SPP,400.5,System Impact Study,SPP requests in Bailey and Parmer counties; none matches 800 MW alone; not confirmed
+Goldrush Apple Wind,"Goldrush Apple Energy, LLC (Apex Clean Energy)",IL,Peoria County,200,J2275,MISO,250,Cluster Study,Five MISO wind requests in Peoria County; none at 200 MW; not confirmed
+Windswept Plain Wind,"Windswept Plain Wind, LLC (Apex Clean Energy)",IL,Shelby County,200,J2049,MISO,200,Cluster Study,"MISO request J2049, 200 MW in Shelby County; not confirmed"
+Pecos Flats Wind,"Pecos Flats Wind, LLC (Apex Clean Energy)",TX,Pecos County,1500,30INR0018,ERCOT,1500,Facility Study,"ERCOT request 30INR0018 (Big Canyon Wind, 1,500 MW, Pecos County) matches the size but carries a different name; not confirmed"

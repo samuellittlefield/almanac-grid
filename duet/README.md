@@ -1,6 +1,6 @@
 # Duet work streams for Almanac Grid
 
-Set up Dec 8, 2026. Almanac Grid tracks where Southwest clean energy projects get stuck: BLM permits, the interconnection queue and transmission planning. The Building American Abundance and Jobs Act (BAAJA) was signed Dec 3, 2026.
+Set up Dec 8, 2026. Almanac Grid tracks where U.S. clean energy projects get stuck: BLM permits, the interconnection queue, transmission planning and DoD's radar review of wind projects. The Building American Abundance and Jobs Act (BAAJA) was signed Dec 3, 2026.
 
 Each stream is a repeatable research job. Every stream folder holds its own `BRIEF.md`: read that one first. Each brief stands on its own.
 
@@ -8,6 +8,7 @@ Each stream is a repeatable research job. Every stream folder holds its own `BRI
 |---|---|---|
 | `stream-1-settle-plausible/` | Settle the 15 "plausible" grid-ready solar matches, one row at a time | Until all 15 are settled |
 | `stream-2-blm-decisions/` | Find long-pending BLM solar cases that BLM has decided since Dec 3, 2026 | Every 1–2 weeks |
+| `stream-3-dod-reports/` | Add each DoD status report in Renewable Northwest v. Hegseth; re-check 12 possible wind queue matches | Monthly (next report ~early Jan 2027) |
 
 ## Rules for every stream
 
