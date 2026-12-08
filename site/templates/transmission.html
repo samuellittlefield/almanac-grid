@@ -2,8 +2,8 @@
 {% from "path.html" import path_mini %}
 {% set inside = g.regions[:3]|sum(attribute='providers', start=[])|length %}
 {% set outside = g.regions[3:]|sum(attribute='providers', start=[])|length %}
-{% block title %}Almanac Grid · Who studies grid connections and plans new lines in the Southwest{% endblock %}
-{% block description %}Proposed power plants in Arizona, Colorado, Nevada, New Mexico and Utah have asked to connect {{ g.active_gw|round|int }} GW to the grid. A map of who studies those requests and who plans the lines they may need.{% endblock %}
+{% block title %}Almanac Grid · Gate 3, transmission: who plans new lines in the Southwest{% endblock %}
+{% block description %}Proposed power plants in Arizona, Colorado, Nevada, New Mexico and Utah have asked to connect {{ g.active_gw|round|int }} GW to the grid. A map of who plans the transmission lines they may need, and which utilities BAAJA's joint planning reaches.{% endblock %}
 {% block footer_note %}Queue data through {{ g.queue_as_of|isodate }}{% endblock %}
 {% block css %}
 /* Map category colors come from the draft map and passed a colorblind check; keep them. */
@@ -70,23 +70,16 @@ svg.map { width: 100%; height: auto; display: block; }
 {% endblock %}
 {% block main %}
   <aside class="here" aria-label="Where this page fits">
-    {{ path_mini([2, 3], root) }}
+    {{ path_mini([3], root) }}
     <div>
-      <p>This page covers gates 2 and 3 on <a href="{{ root }}#path">the path to power</a>: the grid connection and the new lines behind it.</p>
-      <p>It answers one question: who studies a project's grid connection, and who plans the lines it may need?</p>
+      <p>Gate 3 of three on <a href="{{ root }}#path">the path to power</a>: transmission. Before it: the <a href="{{ root }}permit/">land permit</a> and the <a href="{{ root }}queue/">grid connection</a>.</p>
+      <p>It answers one question: who plans the new lines a project may need, and who is outside that planning?</p>
     </div>
   </aside>
-  <p class="kicker">Grid-connection requests · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
-  <h1>Who studies grid connections and plans new lines in the Southwest</h1>
-  <p class="lede">Developers of {{ term('proposed_project', 'proposed power plants') }} in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, totaling {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}. Almost none are built yet. Today each request is studied by the {{ term('utility') }} or {{ term('grid_operator', 'grid operator') }} whose lines it would join. That provider plans new {{ term('transmission_line', 'transmission lines') }} within its {{ term('planning_region', 'planning region') }}, or on its own if it belongs to none. This page records that starting point, before {{ term('baaja', 'BAAJA') }}, so that changes after it can be measured.</p>
+  <p class="kicker">Gate 3, transmission · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+  <h1>Who plans new transmission lines in the Southwest</h1>
+  <p class="lede">When the grid near a {{ term('proposed_project', 'proposed power plant') }} is full, the plant needs new {{ term('transmission_line', 'transmission lines') }}. In Arizona, Colorado, Nevada, New Mexico and Utah, those lines are planned by the {{ term('utility', 'utility') }} or {{ term('grid_operator', 'grid operator') }} whose system the plant would join, within its {{ term('planning_region', 'planning region') }}, or on its own if it belongs to none. Its {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }} total {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}; {{ g.outside_any_region_gw }} GW of them sit with providers outside any planning region. This page records that starting point, from before {{ term('baaja', 'BAAJA') }} became law, so that changes after it can be measured.</p>
   <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
-
-  <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
-    <div class="stat"><div class="label">Proposed, asking to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests; almost none built yet</div></div>
-    <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ g.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ g.ia_executed_pct|pct }} of {{ term('queue', 'the queue') }} has a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</div></div>
-    <div class="stat"><div class="label">Built from these queues</div><div class="value">{{ g.operational_gw_all_years }} GW</div><div class="ctx">requests of any year that became working plants</div></div>
-    <div class="stat"><div class="label">Requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, built</div><div class="value">{{ g.completion.southwest.pct|pct }}</div><div class="ctx">{{ g.completion.southwest.operational_gw }} of {{ g.completion.southwest.requested_gw }} GW requested</div></div>
-  </div>
 
   <figure class="mapcard" id="mapcard" aria-label="Map of grid territories">
     <div class="mapbar">
@@ -106,36 +99,26 @@ svg.map { width: 100%; height: auto; display: block; }
   <h2 id="table"><span id="tbl-h">Queue by planning region</span></h2>
   <p class="sub" id="tbl-sub">Capacity of active grid-connection requests in AZ, CO, NM, NV and UT, by the region that plans the provider's transmission.</p>
   <div class="tablewrap"><table id="tbl"></table></div>
-  <p class="small" style="margin-top:12px">Where gates 1 and 3 meet: the <a href="{{ root }}solar/#esmeralda7">Esmeralda 7</a>, seven solar projects in Nevada waiting on BLM permits, planned around a new line, Greenlink West.</p>
+  <p class="small" style="margin-top:12px">Where gates 1 and 3 meet: the <a href="{{ root }}permit/#esmeralda7">Esmeralda 7</a>, seven solar projects in Nevada waiting on BLM permits, planned around a new line, Greenlink West.</p>
 
-  <h2 id="baaja">What BAAJA would change at gates 2 and 3</h2>
+  <h2 id="baaja">What BAAJA changes at gate 3</h2>
   <div class="bill">
-    <p>BAAJA (the Bipartisan American Affordability and Jobs Act) passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</p>
-    {% set s2106, s2110, s2111 = b2.sections %}
-    <h3 id="baaja-gate2">Gate 2: how grid-connection requests are studied</h3>
-    <ul>
-      <li><strong>§{{ s2106.section }}, one planning process.</strong> Within {{ s2106.rule_due_months }} months, FERC would require each grid operator to file a single process for grid connections and regional planning. (The bill says “Transmission Organization”: an RTO, ISO or other organization FERC approves to run transmission.) The process would publish planned connection points for generation and storage, each with “an upfront, fixed, subregional, per-megawatt fee.” It would study requests with “a single decision point,” “meaningful and nonrefundable financial security,” and withdrawal penalties “sufficient to deter speculative projects.”</li>
-      {% set to = g.transmission_organizations %}
-      <li><strong>Who it reaches here:</strong> grid operators only, so on this map CAISO and SPP. At the end of {{ g.queue_as_of[:4] }} they held {{ '%.1f'|format(to.caiso_spp_gw) }} GW, {{ to.caiso_spp_pct|pct }} of the five-state queue. Another {{ to.spp_rto_west_members_gw }} GW ({{ to.spp_rto_west_members_pct|pct }}) sat with Tri-State, Platte River and Colorado Springs Utilities, which joined SPP's RTO on April 1, 2026, after these data. Utilities that study their own requests, such as APS, PNM and NV Energy, are not grid operators, so §{{ s2106.section }} would not reach them directly.</li>
-      <li><strong>SPP already has such a process.</strong> On {{ cpp.accepted|isodate }}, FERC accepted SPP's <a href="{{ cpp.spp_release_url }}">Consolidated Planning Process</a>, which {{ cpp.what }} ({{ cpp.citation }}, Docket {{ cpp.docket }}). The passed text lets FERC find that a current process, or a comparable one, complies (§{{ s2106.fpa_section_passed }}(d)).</li>
-      <li><strong>§{{ s2110.section }}, faster studies.</strong> Within {{ s2110.rulemaking_due_years }} year, FERC would start a rulemaking to make utilities under its rules share and, where appropriate, use computing tools, including artificial intelligence, to speed up interconnection studies. It would repeat that at least every {{ s2110.repeat_years }} years.</li>
-      <li><strong>§{{ s2111.section }}, grid data.</strong> Utilities and grid operators that study requests would have to keep the grid data those studies need. They could ask any owner, user or operator of the high-voltage grid for data, who would have {{ s2111.data_request_days }} days to provide it. Like §225, it leaves out exempt utilities, such as SRP and LADWP, unless they opt in.</li>
-    </ul>
-    <p class="small">Bill text: §§{{ s2106.section }}, {{ s2110.section }} and {{ s2111.section }} in <a href="{{ b2.introduced_text_url }}">S. 5653 as introduced</a> and in the Senate-passed text, read in the <a href="{{ b2.passed_text_url }}">engrossed Senate amendment to H.R. 2347</a> (compared {{ b2.checked|isodate }}). All three are in both. The passed text changed §{{ s2106.section }}: it applies to Transmission Organizations (FPA §3(29)) instead of planning regions, becomes new FPA §{{ s2106.fpa_section_passed }} (§{{ s2106.fpa_section_introduced }} as introduced), adds storage and transmission-service requests, and applies withdrawal penalties only after a customer is given its total interconnection costs. §{{ s2111.section }} becomes new FPA §{{ s2111.fpa_section_passed }}.</p>
+    <p>BAAJA (the Bipartisan American Affordability and Jobs Act) became law on {{ bill.signed|isodate }}. How grid-connection requests are studied (gate 2) is on <a href="{{ root }}queue/#baaja">Grid connection</a>.</p>
     <h3 id="baaja-gate3">Gate 3: who plans new lines</h3>
-    <p>BAAJA would require neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions would still run the studies and pick the lines.</p>
+    <p>BAAJA requires neighboring planning regions to plan lines between them together, with FERC setting the standards. Regions still run the studies and pick the lines.</p>
     <ul>
-      <li><strong>In a region today ({{ g.in_a_region_gw }} GW):</strong> these providers would plan jointly with neighboring regions, not just within their own.</li>
-      <li><strong>Federal ({{ g.regions[3].gw }} GW):</strong> FERC's planning authority would reach federal utilities like WAPA, which sit outside any region today.</li>
-      <li><strong>State and municipal ({{ g.regions[4].gw }} GW):</strong> SRP and LADWP are exempt unless they choose to opt in. Colorado Springs Utilities and Platte River would be exempt too, but they already plan with SPP as members of its {{ term('rto', 'RTO') }}.</li>
+      <li><strong>In a region today ({{ g.in_a_region_gw }} GW):</strong> these providers will plan jointly with neighboring regions, not just within their own.</li>
+      <li><strong>Federal ({{ g.regions[3].gw }} GW):</strong> FERC's planning authority reaches federal utilities like WAPA, which sit outside any region today.</li>
+      <li><strong>State and municipal ({{ g.regions[4].gw }} GW):</strong> SRP and LADWP are exempt unless they choose to opt in. Colorado Springs Utilities and Platte River are exempt too, but they already plan with SPP as members of its {{ term('rto', 'RTO') }}.</li>
     </ul>
-    <p class="small">Bill text: new Federal Power Act §225, added by §2103 of both <a href="{{ b.introduced_text_url }}">S. 5653 as introduced</a> and the <a href="{{ b.amendment_text_url }}">Senate-passed text, S.Amdt. 6883</a> (compared {{ b.checked|isodate }}). Under §225(b)(2), FERC's planning jurisdiction reaches all transmitting utilities, including federal ones such as WAPA, except ERCOT utilities and "exempt transmitting utilities" that do not opt in. The Senate-passed text widens that exemption (§225(a)(3)). The introduced text covered a State or political subdivision and electric cooperatives selling less than 4,000,000 MWh a year. The passed text adds any cooperative with Rural Electrification Act financing, whatever its size, and agencies and wholly owned corporations of exempt entities. That does not change how the providers on this map are classified. SRP, LADWP and IID are political subdivisions or parts of one under either text. So are Colorado Springs Utilities and Platte River, which already plan with SPP. Tri-State, a cooperative, would be exempt under the passed text if it had that financing. Its latest SEC filing (quarter ending September 30, 2026) lists no Rural Utilities Service loans; it has signed USDA award letters for New ERA loans and grants with no disbursement assured. It is shown as not exempt, and it is in SPP's planning region either way.</p>
-    <p class="small">Exempt utilities would still have one duty. It applies when an exempt utility owns, controls or operates a line selected in a regional or joint interregional plan. Then, under §225(g)(2), FERC “shall require the exempt transmitting utility to provide transmission services over such facilities pursuant to section 211A.” That sentence is the same in both texts; which lines it covers differs (§225(g)(1)).</p>
+    <p class="small">Bill text: new Federal Power Act §225, added by §2103 of both <a href="{{ b.introduced_text_url }}">S. 5653 as introduced</a> and the <a href="{{ b.amendment_text_url }}">Senate-passed text, S.Amdt. 6883</a> (compared {{ b.checked|isodate }}), and the <a href="{{ bill.enacted_text_url }}">enacted text</a>, which keeps the Senate-passed definition of an exempt utility (checked {{ bill.enacted_checked|isodate }}). Under §225(b)(2), FERC's planning jurisdiction reaches all transmitting utilities, including federal ones such as WAPA, except ERCOT utilities and "exempt transmitting utilities" that do not opt in. The Senate-passed text widens that exemption (§225(a)(3)). The introduced text covered a State or political subdivision and electric cooperatives selling less than 4,000,000 MWh a year. The passed text adds any cooperative with Rural Electrification Act financing, whatever its size, and agencies and wholly owned corporations of exempt entities. That does not change how the providers on this map are classified. SRP, LADWP and IID are political subdivisions or parts of one under either text. So are Colorado Springs Utilities and Platte River, which already plan with SPP. Tri-State, a cooperative, would be exempt under the enacted text if it had that financing. Its latest SEC filing (quarter ending September 30, 2026) lists no Rural Utilities Service loans; it has signed USDA award letters for New ERA loans and grants with no disbursement assured. It is shown as not exempt, and it is in SPP's planning region either way.</p>
+    <p class="small">Exempt utilities still have one duty. It applies when an exempt utility owns, controls or operates a line selected in a regional or joint interregional plan. Then, under §225(g)(2), FERC “shall require the exempt transmitting utility to provide transmission services over such facilities pursuant to section 211A.” That sentence is the same in both texts; which lines it covers differs (§225(g)(1)).</p>
   </div>
 
   <div class="cards">
-    <a class="card" href="{{ root }}solar/"><div class="k">Gate 1</div><div class="t">Solar</div><div class="d">How long BLM takes to decide whether a solar project can use federal land.</div></a>
-    <a class="card" href="{{ root }}#path"><div class="k">All gates</div><div class="t">The path to power</div><div class="d">How the gates fit together, and what BAAJA would change at each.</div></a>
+    <a class="card" href="{{ root }}permit/"><div class="k">Gate 1</div><div class="t">Land permit</div><div class="d">How long BLM takes to decide whether a solar project can use federal land.</div></a>
+    <a class="card" href="{{ root }}queue/"><div class="k">Gate 2</div><div class="t">Grid connection</div><div class="d">How many proposed plants are in the queue, and how few get built.</div></a>
+    <a class="card" href="{{ root }}#path"><div class="k">All gates</div><div class="t">The path to power</div><div class="d">How the gates fit together, and what BAAJA changes at each.</div></a>
   </div>
 
   <section class="method" id="method">
@@ -189,7 +172,7 @@ svg.map { width: 100%; height: auto; display: block; }
   };
   const STLAB = { AZ: [-112.6, 36.65], CO: [-106.9, 40.75], NV: [-118.6, 40.95], NM: [-108.6, 33.05], UT: [-113.6, 41.75] };
   const REGION_NAME = { westconnect: 'WestConnect', northerngrid: 'NorthernGrid', operator: 'Grid operator (own planning region)', federal: 'None (federal utility)', exempt: 'None (state or city utility)', other: 'Outside this analysis' };
-  const BAAJA = { region: 'Already in a region; joint planning with neighbors would apply', covered: 'Would come under FERC planning rules', exempt: 'Exempt unless it opts in', exempt_in_region: 'Exempt from the new planning rules unless it opts in; already in SPP’s planning region', other: '' };
+  const BAAJA = { region: 'Already in a region; joint planning with neighbors applies', covered: 'Comes under FERC planning rules', exempt: 'Exempt unless it opts in', exempt_in_region: 'Exempt from the new planning rules unless it opts in; already in SPP’s planning region', other: '' };
 
   let view = 'plan', data, proj, W = 0, H = 0, selected = null, selCat = null;
   const svg = d3.select('#map'), card = document.getElementById('mapcard'), box = document.getElementById('mapbox'), tip = document.getElementById('gtip');
