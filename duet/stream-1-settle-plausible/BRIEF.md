@@ -36,6 +36,8 @@ Then give one verdict:
 - `UNCONFIRMED`: no public evidence either way after the sources below.
 - `RULED OUT`: the request belongs to another project, is withdrawn or suspended, the IA isn't executed, or BLM has already decided the case.
 
+**`RULED OUT` needs proof.** If the evidence leans against the match but nothing shows the request belongs to another project (sizes or voltages don't line up, or another project fits better), keep `UNCONFIRMED` at `low` confidence. Start `notes` with `SUSPECTED MISMATCH:` and say what doesn't fit and what would prove it. Before calling a size or voltage a mismatch, check every public figure for the project (FAST-41, PUCN dockets, BLM, the developer); they often differ by phase.
+
 ## Where to look (best first)
 
 - **PUCN "New Proposed Generation" list and dockets** (Public Utilities Commission of Nevada, pucweb1.state.nv.us). This list names the projects behind applicant LLCs. UEPA dockets give the project's MW and substation.
