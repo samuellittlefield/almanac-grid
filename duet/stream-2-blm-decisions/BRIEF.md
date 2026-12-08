@@ -8,7 +8,7 @@ Each run checks whether BLM decided, closed or advanced any case on the watch li
 
 ## Input
 
-`watchlist_long_pending.csv`: 177 BLM solar right-of-way cases that BLM's records listed as pending as of Nov 17, 2026, and that were filed on or before Nov 17, 2023 (pending 36+ months). Columns:
+`watchlist_long_pending.csv`: 152 BLM solar right-of-way cases that BLM's records listed as pending as of Nov 17, 2026, and that were filed on or before Nov 17, 2023 (pending 36+ months). Columns:
 - `cse_nr`: BLM case number (the row key).
 - `name`, `applicant`, `state`, `county`, `filed`.
 - `mlrs_url`: the case's page in BLM's MLRS (mlrs.blm.gov), the best first check.
@@ -19,7 +19,7 @@ Each run checks whether BLM decided, closed or advanced any case on the watch li
 
 Every 1–2 weeks:
 
-1. **For each case, check its status.** Start with `mlrs_url` (case disposition, action dates). Then look for news on the higher-value cases: first `confirmed`, then `plausible`, then the rest.
+1. **For each case, check its status.** Start with `mlrs_url` (case disposition, action dates). If MLRS is down, use BLM's Rights-of-Way case disposition map layer (nlsdbpubgis.blm.gov, `Land_Use_Authorizations/Rights_of_Way_Case_Disp`, Authorized / Pending / Closed layers, by `CSE_NR`) and say so in the run log. It can lag MLRS and shows no NEPA steps, so rate a change found only there `medium`. Then look for news on the higher-value cases: first `confirmed`, then `plausible`, then the rest.
 2. **Also sweep for news across all cases:**
    - BLM news releases (blm.gov/newsroom, state office pages for NV, AZ, CA, UT, NM, ID, OR, CO, WY).
    - Federal Register: Notices of Intent, Notices of Availability, Records of Decision for solar projects (federalregister.gov, agency "Land Management Bureau").
@@ -32,6 +32,8 @@ Every 1–2 weeks:
    - `other`: anything else material (e.g. FAST-41 coverage, a revised timetable). Explain in `notes`.
 4. **Set `after_baaja`** to `yes` only if the event's own date is on or after 2026-12-03. A decision dated before Dec 3 but found only now is `no`. That is easy to get wrong, so use the date on the decision document, not the date of the press release or the date you found it.
 5. **Log every run,** even when nothing changed, so a quiet week shows up as a result rather than a missed run.
+
+**A Record of Decision and the later ROW grant are two rows.** Log the ROD as `decision_approved` (or `decision_denied`) with its own date, and the grant's issuance later as `other` with "ROW grant issued" in `notes`. Count decisions by the ROD row only.
 
 Don't record a change twice. Before writing, check the earlier files in `outputs/` and skip events already logged.
 
