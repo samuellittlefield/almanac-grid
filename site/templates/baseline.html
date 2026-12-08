@@ -30,17 +30,25 @@ tr.total td { font-weight: 600; }
     <p class="k">Gate 1 · Land permit</p>
     <h2 id="permit-h">BLM rights-of-way and leases</h2>
     {% set gr = blm.grid_ready_long_pending %}
-    {% set ia = gr.status[0] %}
-    <p>On {{ blm.as_of|isodate }}, {{ gr.applications }} BLM solar applications in the West had been pending for three years or more and could be placed in a county. <strong>{{ ia.applications }} of them ({{ ia.pct|pct }}) had a likely match in the grid queue with a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</strong>, about {{ "{:,}".format(ia.solar_mw_matched_approx) }} MW of solar. Those projects look ready for the grid and were waiting on BLM.</p>
+    {% set ck = gr.check %}
+    {% set c = ck.status[0] %}
+    <p>On {{ blm.as_of|isodate }}, {{ gr.applications }} BLM solar applications in the West had been pending for three years or more and could be placed in a county. <strong>At least {{ c.applications }} of them, about {{ c.queue_gw }} GW, already held a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</strong>: they were ready on the grid side and waiting on BLM. {{ ck.status[1].applications }} more may be. See <a href="{{ root }}stuck/">the stuck projects</a>.</p>
     <div class="tablewrap"><table>
-      <caption class="small" style="text-align:left;caption-side:top;padding-bottom:6px">BLM solar applications pending 36 months or more, by grid status of the best one-to-one queue match</caption>
-      <thead><tr><th>Grid status</th><th class="num">Applications</th><th class="num">Share</th><th class="num">Solar MW matched</th></tr></thead>
+      <caption class="small" style="text-align:left;caption-side:top;padding-bottom:6px">BLM solar applications pending 36 months or more, by grid status of the best one-to-one queue match by county and utility</caption>
+      <thead><tr><th>Grid status (county match)</th><th class="num">Applications</th><th class="num">Share</th></tr></thead>
       <tbody>
-      {% for s in gr.status %}<tr><td>{{ s.label }}</td><td class="num">{{ s.applications }}</td><td class="num">{{ s.pct|pct }}</td><td class="num">{% if s.solar_mw_matched_approx %}~{{ "{:,}".format(s.solar_mw_matched_approx) }}{% else %}—{% endif %}</td></tr>
-      {% endfor %}<tr class="total"><td>All</td><td class="num">{{ gr.applications }}</td><td class="num">100%</td><td></td></tr>
+      {% for s in gr.county_match %}<tr><td>{{ s.label }}</td><td class="num">{{ s.applications }}</td><td class="num">{{ s.pct|pct }}</td></tr>
+      {% endfor %}<tr class="total"><td>All</td><td class="num">{{ gr.applications }}</td><td class="num">100%</td></tr>
       </tbody>
     </table></div>
-    <p class="small">Confirmed by name (California, where CAISO publishes project names): {% for c in gr.confirmed_by_name %}{{ c.name }} ({{ c.county }} County, filed {{ c.filed[:4] }}){% if not loop.last %}, {% endif %}{% endfor %}. {{ gr.caveat }}{% for m in gr.name_vs_county_mismatch %} {{ m.case }} ({{ m.name_match.split(' [')[0]|title }}) is classed "{{ m.county_match_status }}" by the county match{% if 'IA Executed' in m.name_match %} but has a signed agreement by name{% else %} but its named request was withdrawn{% endif %}.{% endfor %}</p>
+    <div class="tablewrap"><table>
+      <caption class="small" style="text-align:left;caption-side:top;padding-bottom:6px">The {{ gr.county_match[0].applications }} agreement matches{% if ck.added_by_name %}, plus {{ ck.added_by_name|length }} found by name that the county match missed{% endif %}, checked against named records on {{ ck.checked|isodate }}</caption>
+      <thead><tr><th>Result</th><th class="num">Applications</th><th class="num">Queue GW</th></tr></thead>
+      <tbody>
+      {% for s in ck.status %}<tr><td>{{ s.label }}</td><td class="num">{{ s.applications }}</td><td class="num">{{ s.queue_gw }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    <p class="small">Confirmed: {% for p in ck.confirmed %}<a href="{{ p.evidence_url }}">{{ p.name }}</a> ({{ p.county }} County, {{ p.state }}; {{ p.queue_mw|int }} MW; pending {{ p.months_pending }} months){% if not loop.last %}, {% endif %}{% endfor %}. {{ gr.caveat }}</p>
 
     <h3 id="permit-1402">The §1402 measure: share of open applications overdue</h3>
     <p class="small">BAAJA §1402 compares the share of applications more than 60 days past their deadline with the 10 most recent calendar years. Open applications at year end; {{ blm.as_of[:4] }} is as of {{ blm.as_of|isodate }}. Claims a mid-2027 filing would face are measured against 2017–2026.</p>
@@ -130,7 +138,7 @@ tr.total td { font-weight: 600; }
     <h2>Sources and method</h2>
     <ul>
       <li><strong>BLM:</strong> {{ blm.source }}. "Overdue" uses BAAJA's test: more than 60 days past one year (two with an EIS) from filing. The law counts from a <em>complete</em> application; BLM records only when it arrived, so this overstates delay. Records with a decision dated after {{ blm.as_of|isodate }} or before filing are left out.</li>
-      <li><strong>Grid-ready matching:</strong> {{ gr.definition }} No queue request counts for two applications. Solar MW from {{ gr.mw_source }}.</li>
+      <li><strong>Grid-ready matching:</strong> {{ gr.definition }} No queue request counts for two applications. {{ ck.method }}</li>
       <li><strong>FERC:</strong> {{ ferc.source }}.</li>
       <li><strong>Queue:</strong> {{ ix.source }} (<a href="{{ ix.source_url }}">source</a>). Capacity sums listed generation and storage, without the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures.</li>
       <li><strong>Bill:</strong> {{ b.bill.number }}, {{ b.bill.text }} (<a href="{{ b.bill.text_url }}">GovInfo</a>), signed {{ b.bill.signed|isodate }}.</li>

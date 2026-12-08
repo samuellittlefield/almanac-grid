@@ -42,8 +42,8 @@ def test_key_figures(built):
     assert (solar["current"]["pct"], solar["baseline_10yr"]["pct"], solar["baseline_for_2027_claims"]["pct"]) == (91.5, 68.2, 71.8)
     assert solar["baseline_10yr"]["first"] == 2016 and solar["baseline_10yr"]["last"] == 2025
     gr = f["permit_blm"]["grid_ready_long_pending"]
-    assert gr["applications"] == 133 and gr["status"][0]["applications"] == 34
-    assert {c["name"] for c in gr["confirmed_by_name"]} == {"Lycan Solar", "Redonda", "Sunbaked Solar"}
+    assert gr["applications"] == 133 and gr["county_match"][0]["applications"] == 34
+    assert [s["applications"] for s in gr["check"]["status"]] == [4, 15, 16]
 
 
 def test_zip_matches_its_checksums(built):

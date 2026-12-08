@@ -49,6 +49,7 @@ INPUTS = {
     "grid/entity_queue_totals.json": "baseline/2026-11-17/entity_queue_totals.json",
     "grid/memberships.csv": "baseline/2026-11-17/memberships.csv",
     "grid/grid_ready_long_pending.csv": "baseline/2026-11-17/grid_ready_long_pending.csv",
+    "grid/grid_ready_confirmed.csv": "baseline/2026-11-17/grid_ready_confirmed.csv",
 }
 # Where --freeze copies each frozen file from.
 FREEZE_FROM = {
@@ -57,6 +58,7 @@ FREEZE_FROM = {
     "baseline/2026-11-17/entity_queue_totals.json": "analysis/place_transmission/out/entity_queue_totals.json",
     "baseline/2026-11-17/memberships.csv": "analysis/place_transmission/memberships.csv",
     "baseline/2026-11-17/grid_ready_long_pending.csv": "analysis/place_transmission/out/grid_ready_long_pending.csv",
+    "baseline/2026-11-17/grid_ready_confirmed.csv": "analysis/stuck/grid_ready_confirmed.csv",
 }
 
 BILL = {
@@ -165,39 +167,48 @@ GRID_STATUS = [
     ("only withdrawn/other", "withdrawn_only", "Only withdrawn or older requests nearby"),
     ("none plausible", "none", "No plausible queue request"),
 ]
-# From docs/place-grid-ready-pending.md (Dec 7, 2026): solar MW of the matched queue requests. The CSV keeps
-# queue IDs, not MW, so these two are carried here with their source.
-GRID_READY_MW = {"ia_executed": 11200, "active_no_ia": 11600}
+CHECK_STATUS = [("confirmed", "Confirmed: named queue request with an executed agreement"),
+                ("plausible", "Plausible, not confirmed"), ("rejected", "Ruled out")]
+CHECKED = "2026-12-08"
 
 
-def grid_ready(path: Path) -> dict:
+def grid_ready(path: Path, confirmed_path: Path) -> dict:
+    """The county-and-utility match of Nov 17 data (Dec 7), and the Dec 8 check of its 34 agreement matches."""
     rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
     counts = Counter(r["grid_status"] for r in rows)
     unknown = set(counts) - {s for s, _, _ in GRID_STATUS}
     if unknown:
         sys.exit(f"grid_ready_long_pending.csv: unknown grid_status {sorted(unknown)}")
     n = len(rows)
-    # CAISO publishes names, so a name match is a confirmation in its own right, whatever the county match found.
-    named = [r for r in rows if "IA Executed" in r["name_match"]]
-    by_state = Counter(r["state"] for r in rows if r["grid_status"] == "IA executed (county match)")
+    checked = list(csv.DictReader(open(confirmed_path, newline="", encoding="utf-8")))
+    ia_cases = {r["cse_nr"] for r in rows if r["grid_status"] == "IA executed (county match)"}
+    if not ia_cases <= {r["cse_nr"] for r in checked}:
+        sys.exit("grid_ready_confirmed.csv does not cover every county-matched agreement case")
+    added = [r["cse_nr"] for r in checked if r["cse_nr"] not in ia_cases]  # found by name, missed by the county match
+    by = {k: [r for r in checked if r["match_status"] == k] for k, _ in CHECK_STATUS}
+    if sum(map(len, by.values())) != len(checked):
+        sys.exit("grid_ready_confirmed.csv: unknown match_status")
     return {
         "definition": "BLM solar right-of-way applications pending on Nov 17, 2026 and filed on or before Nov 17, 2023 "
                       "(36+ months), placed in a county, each matched one-to-one to the best interconnection request "
                       "in the same county and utility (Queued Up 2026, queues through 2025).",
         "applications": n,
-        "status": [{"key": k, "label": label, "applications": counts[s], "pct": share(counts[s], n),
-                    "solar_mw_matched_approx": GRID_READY_MW.get(k)} for s, k, label in GRID_STATUS],
-        "ia_executed_by_state": dict(sorted(by_state.items())),
-        "confirmed_by_name": [{"case": r["cse_nr"], "name": r["name_match"].split(" [")[0].title(),
-                               "county": r["county"], "state": r["state"], "filed": r["filed"],
-                               "county_match_status": r["grid_status"]} for r in named],
-        # Where the county match and the name match disagree; listed so a reader can see both.
-        "name_vs_county_mismatch": [{"case": r["cse_nr"], "name_match": r["name_match"], "county_match_status": r["grid_status"]}
-                                    for r in rows if r["name_match"] and
-                                    ("IA Executed" in r["name_match"]) != (r["grid_status"] == "IA executed (county match)")],
-        "mw_source": "docs/place-grid-ready-pending.md, Dec 7, 2026",
-        "caveat": "Outside CAISO, Berkeley Lab redacts project names, so these are plausible matches by county, utility "
-                  "and size, not confirmed ones. The confirmed-by-name list is the floor.",
+        "county_match": [{"key": k, "label": label, "applications": counts[s], "pct": share(counts[s], n)}
+                         for s, k, label in GRID_STATUS],
+        "check": {
+            "checked": CHECKED,
+            "cases": len(checked), "added_by_name": added,
+            "method": "Each of the county-matched agreement cases was checked against named queue records (CAISO's "
+                      "public queue, utility filings, project databases) and BLM's own records.",
+            "status": [{"key": k, "label": label, "applications": len(by[k]),
+                        "queue_gw": round(sum(float(r["queue_mw"] or 0) for r in by[k]) / 1000, 1)} for k, label in CHECK_STATUS],
+            "confirmed": [{"case": r["cse_nr"], "name": r["public_project_name"].split(" (")[0], "county": r["county"],
+                           "state": r["state"], "filed": r["filed"], "queue_id": r["queue_id"], "queue_mw": float(r["queue_mw"]),
+                           "months_pending": int(r["months_pending_at_snapshot"]), "evidence_url": r["evidence_url"].split(" |")[0]}
+                          for r in by["confirmed"]],
+        },
+        "caveat": "Outside CAISO, Berkeley Lab redacts project names, so the county match finds plausible pairs only. "
+                  "The confirmed list is a floor, not an estimate.",
     }
 
 
@@ -366,7 +377,8 @@ def figures(snapshot: Path, fig: dict, s36: dict, sums: dict[str, str]) -> dict:
             "cite": f"Almanac Grid, Pre-BAAJA baseline (data as of {as_of.strftime('%B %-d, %Y')}), "
                     "almanac.samuellittlefield.com/baseline/",
         },
-        "permit_blm": permit_blm(fig, s36, grid_ready(paths["grid/grid_ready_long_pending.csv"])),
+        "permit_blm": permit_blm(fig, s36, grid_ready(paths["grid/grid_ready_long_pending.csv"],
+                                                    paths["grid/grid_ready_confirmed.csv"])),
         "permit_ferc": permit_ferc(snapshot, as_of),
         "interconnection": interconnection(grid, totals),
         "transmission": transmission(grid, paths["grid/memberships.csv"]),
@@ -393,6 +405,7 @@ def manifest(f: dict, sums: dict[str, str], paths: dict[str, Path]) -> str:
         "grid/entity_queue_totals.json": "Active queue by queue entity, same source",
         "grid/memberships.csv": "Planning region, market and §225 class of each provider, sourced and dated",
         "grid/grid_ready_long_pending.csv": "BLM solar applications pending 36+ months, matched to queue requests (Dec 7, 2026)",
+        "grid/grid_ready_confirmed.csv": "Check of the 34 agreement matches against named records, with sources (Dec 8, 2026)",
     }
     for name in paths:
         lines.append(f"| {name} | {what[name]} | `{sums[name]}` |")
