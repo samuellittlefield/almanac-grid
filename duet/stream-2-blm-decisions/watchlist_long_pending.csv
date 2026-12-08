@@ -1,0 +1,178 @@
+cse_nr,name,applicant,state,county,filed,mlrs_url,grid_status_dec2026,grid_ready_check
+AZAZ106369567,Rock Daisy Solar I,ROCK DAISY SOLAR LLC,AZ,,,https://mlrs.blm.gov/s/blm-case/a023d00000IWTI1AAP/x,,
+AZAZ106392146,"Round Mountain Solar, LLC (AZAZ106392146)","Round Mountain Solar, LLC",AZ,,,https://mlrs.blm.gov/s/blm-case/a02SJ000001qqrZYAQ/x,,
+AZAZ105842018,Desert Willow Solar Project,DITAT DEUS SOLAR LLC,AZ,Maricopa,2020-03-17,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4hhAAB/x,IA executed (county match),plausible
+AZAZ105843724,ELISABETH SOLAR LLC (AZAZ105843724),ELISABETH SOLAR LLC,AZ,Yuma,2020-05-13,https://mlrs.blm.gov/s/blm-case/a023d00000GZsBuAAL/x,IA executed (county match),rejected
+AZAZ105843725,ELISABETH SOLAR LLC (AZAZ105843725),ELISABETH SOLAR LLC,AZ,Yuma,2020-05-13,https://mlrs.blm.gov/s/blm-case/a023d00000GZsBvAAL/x,IA executed (county match),rejected
+AZAZ105849169,RANEGRAS PLAINS ENERGY CENTER LLC (AZAZ105849169),RANEGRAS PLAINS ENERGY CENTER LLC,AZ,La Paz,2021-03-15,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5psAAB/x,none plausible,
+AZAZ105853173,Bouse Solar,REVOLVE RENEWABLE POWER AZ LLC,AZ,La Paz,2021-05-20,https://mlrs.blm.gov/s/blm-case/a023d00000GZsMNAA1/x,none plausible,
+AZAZ105852861,Vulcan Solar Project,VULCAN SOLAR PROJ LLC,AZ,Maricopa,2021-06-04,https://mlrs.blm.gov/s/blm-case/a023d00000GZsLTAA1/x,active request (county match),
+AZAZ105855250,PARKER SOLAR,REVOLVE RENEWABLE POWER AZ LLC,AZ,La Paz,2021-09-14,https://mlrs.blm.gov/s/blm-case/a023d00000GZzCCAA1/x,only withdrawn/other,
+AZAZ105859316,SOCORRO,EDF RENEWABLES,AZ,La Paz,2021-09-23,https://mlrs.blm.gov/s/blm-case/a023d00000Ga61vAAB/x,only withdrawn/other,
+AZAZ105857446,Pimlico North Solar Project,PIMLICO ENERGY CENTER LLC,AZ,Maricopa,2022-01-21,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3sXAAR/x,IA executed (county match),plausible
+AZAZ105857447,Pimlico South Solar Project,PIMLICO ENERGY CENTER LLC,AZ,Maricopa,2022-01-21,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3sYAAR/x,active request (county match),
+AZAZ105857560,Mariposa Solar Project,"Mariposa Energy Park, LLC",AZ,Maricopa,2022-01-28,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3uNAAR/x,active request (county match),
+AZAZ105860040,CHUPAROSA SOLAR LLC (AZAZ105860040),CHUPAROSA SOLAR LLC,AZ,Navajo,2022-05-03,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6jrAAB/x,active request (county match),
+AZAZ105860025,WHITE HILLS SOLAR,RENRG PARTNERS LLC,AZ,Mohave,2022-05-04,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6jcAAB/x,none plausible,
+AZAZ105860975,Leo Solar,LEO SOLAR LLC,AZ,Mohave,2022-05-16,https://mlrs.blm.gov/s/blm-case/a023d00000Ga74OAAR/x,active request (county match),
+AZAZ105862519,Caballero Solar Project,265BH 8ME LLC ATTN: TRANSACTIONS,AZ,Maricopa,2022-08-12,https://mlrs.blm.gov/s/blm-case/a023d00000GZxoDAAT/x,active request (county match),
+AZAZ105863656,Southwest Crossroads Solar Project,SOUTHWEST CROSSROADS SOLAR LLC,AZ,Maricopa,2022-09-30,https://mlrs.blm.gov/s/blm-case/a023d00000Ga0y3AAB/x,active request (county match),
+AZAZ106088717,YELLOW CUPS SOLAR LLC (AZAZ106088717),YELLOW CUPS SOLAR LLC,AZ,Pinal,2022-12-21,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3XUAAZ/x,active request (county match),
+AZAZ106089196,Pinal West TAP Solar Project,SAWTOOTH DEVCO LLC,AZ,Pinal,2022-12-27,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3XeAAJ/x,active request (county match),
+AZAZ106274401,White Hills West Solar,reNRG AZ 14 LLC,AZ,Mohave,2023-02-16,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4uxAAB/x,none plausible,
+AZAZ106239154,Thistle Solar Project,THISTLE SOLAR LLC,AZ,Yavapai,2023-04-06,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6N8AAJ/x,only withdrawn/other,
+AZAZ106240387,HARQUAHALA PLAIN,PIMLICO ENERGY CENTER LLC,AZ,Maricopa,2023-04-10,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6MrAAJ/x,only withdrawn/other,
+AZAZ106240008,Sunbee Solar Project,NATURGY CANDELA DEVCO LLC,AZ,Maricopa,2023-05-09,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6xoAAB/x,active request (county match),
+AZAZ106239403,TWO SISTERS SOLAR,EDF RENEWABLES,AZ,Mohave,2023-05-17,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6mgAAB/x,none plausible,
+AZAZ106305613,Quail Springs Solar,Innergex Renewable Development USA LLC,AZ,Mohave,2023-06-30,https://mlrs.blm.gov/s/blm-case/a023d00000GlcyoAAB/x,none plausible,
+AZAZ106311697,Innergex Renewable Development USA LLC (AZAZ106311697),Innergex Renewable Development USA LLC,AZ,Pinal,2023-08-02,https://mlrs.blm.gov/s/blm-case/a023d00000Gt2BOAAZ/x,active request (county match),
+AZAZ106346735,Arida 3 Solar and BESS Project,330MV 8me LLC,AZ,,2023-10-05,https://mlrs.blm.gov/s/blm-case/a023d00000HklaMAAR/x,,
+AZAZ106344054,High Desert Solar Project,NATURGY CANDELA DEVCO LLC,AZ,Maricopa,2023-11-07,https://mlrs.blm.gov/s/blm-case/a023d00000HefMWAAZ/x,active request (county match),
+CACA106355837,Serenity Solar Project,BOULEVARD ASSOCIATES LLC,CA,,,https://mlrs.blm.gov/s/blm-case/a023d00000I2LbXAAV/x,,
+CACA106389463,"BOULEVARD ASSOCIATES, LLC (CACA106389463)","BOULEVARD ASSOCIATES, LLC",CA,,,https://mlrs.blm.gov/s/blm-case/a02SJ000001JhFBYA0/x,,
+CACA106697843,Northstar 2 SES LLC (CACA106697843),Northstar 2 SES LLC,CA,,,https://mlrs.blm.gov/s/blm-case/a02SJ000003el9lYAA/x,,
+CACA106697844,"Greenview Renewables, LLC (CACA106697844)","Greenview Renewables, LLC",CA,,,https://mlrs.blm.gov/s/blm-case/a02SJ000003en8LYAQ/x,,
+CACA105847475,"IP Perkins BAAH, LLC (CACA105847475)","IP Perkins BAAH, LLC",CA,Imperial,2020-12-02,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3ZeAAJ/x,active request (county match),
+CACA105849123,SUNBAKED SOLAR,BOULEVARD ASSOCIATES LLC,CA,Inyo,2021-03-18,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5p8AAB/x,only withdrawn/other,confirmed
+CACA105849528,CADY,BOULEVARD ASSOCIATES LLC,CA,San Bernardino,2021-03-18,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6BnAAJ/x,active request (county match),
+CACA105849522,LYCAN,EDF RENEWABLE DEVELOPMENT INC,CA,Riverside,2021-03-23,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6BhAAJ/x,IA executed (county match),confirmed
+CACA105853152,Calypso I,EDF RENEWABLE DEVELOPMENT INC,CA,Riverside,2021-05-18,https://mlrs.blm.gov/s/blm-case/a023d00000GZsM2AAL/x,IA executed (county match),confirmed
+CACA105853153,CALYPSO II,EDF RENEWABLE DEVELOPMENT INC,CA,Riverside,2021-05-18,https://mlrs.blm.gov/s/blm-case/a023d00000GZsM3AAL/x,IA executed (county match),rejected
+CACA105854707,REDONDA,Redonda PV LLC,CA,Riverside,2021-08-20,https://mlrs.blm.gov/s/blm-case/a023d00000GZxUfAAL/x,IA executed (county match),confirmed
+CACA105855454,Yeager Solar,"Yeager Solar Project, LLC",CA,Kern,2021-09-03,https://mlrs.blm.gov/s/blm-case/a023d00000GZzyeAAD/x,IA executed (county match),rejected
+CACA105859999,VERANO ONE,VERANO ONE INC,CA,Riverside,2022-04-29,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6ZWAAZ/x,IA executed (county match),rejected
+CACA105861702,JOHNSON VALLEY,JOHNSON VALLEY SOLAR LLC,CA,San Bernardino,2022-07-28,https://mlrs.blm.gov/s/blm-case/a023d00000GZvvoAAD/x,none plausible,
+CACA105862791,BORDERLINE SOLAR,EDF RENEWABLE DEVELOPMENT INC,CA,Inyo,2022-09-14,https://mlrs.blm.gov/s/blm-case/a023d00000GZyezAAD/x,IA executed (county match),rejected
+CACA105863092,ARGENTA SOLAR,"NEXTERA ENERGY RESOURCES LLC, ATTN: LND SRVCS E1W",CA,San Bernardino,2022-09-20,https://mlrs.blm.gov/s/blm-case/a023d00000GZzT0AAL/x,none plausible,
+CACA106275230,Equinox Solar,BOULEVARD ASSOCIATES LLC,CA,San Bernardino,2022-12-13,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2vDAAR/x,none plausible,
+CACA106273441,INDIO SOLAR PARTNERS II LLC (CACA106273441),INDIO SOLAR PARTNERS II LLC,CA,Imperial,2022-12-28,https://mlrs.blm.gov/s/blm-case/a023d00000Ga43vAAB/x,active request (county match),
+CACA106239141,SKYLAR VERANO SOLAR,SKYLAR OPPORTUNITIES LLC,CA,Riverside,2023-04-14,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6MvAAJ/x,IA executed (county match),rejected
+CACA106239241,SW CHARLESTON VIEW,129BB 8ME LLC ATTN TRANSACTIONS,CA,Inyo,2023-04-28,https://mlrs.blm.gov/s/blm-case/a023d00000Ga76fAAB/x,IA executed (county match),rejected
+CACA106349699,Candela Sunflower,NATURGY CANDELA DEVCO LLC,CA,,2023-05-05,https://mlrs.blm.gov/s/blm-case/a023d00000Hp5GIAAZ/x,,
+COCO105857842,Colorado State Office (COCO105857842),Colorado State Office,CO,,,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4LVAAZ/x,,
+COCO105857843,Colorado State Office (COCO105857843),Colorado State Office,CO,,,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4LWAAZ/x,,
+COCO105857845,Colorado State Office (COCO105857845),Colorado State Office,CO,,,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4LYAAZ/x,,
+COCO106299832,big cat solar llc (COCO106299832),big cat solar llc,CO,,2023-06-13,https://mlrs.blm.gov/s/blm-case/a023d00000GdHA6AAN/x,,
+COCO106307100,book cliffs solar farm llc (COCO106307100),book cliffs solar farm llc,CO,,2023-07-24,https://mlrs.blm.gov/s/blm-case/a023d00000GnC4WAAV/x,,
+IDID106747141,CEDAR RIDGE SOLAR PROJECT,RWE CLEAN ENERGY,ID,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000BhyAfYAJ/x,,
+IDID105861213,Vizcaya,"BOULEVARD ASSOCIATES, LLC",ID,,2022-06-14,https://mlrs.blm.gov/s/blm-case/a023d00000GZuv5AAD/x,,
+IDID105861988,Red Bridge Solar Project,"Red Bridge Energy, LLC",ID,,2022-08-01,https://mlrs.blm.gov/s/blm-case/a023d00000GZvxCAAT/x,,
+IDID105863758,Falcon Solar Project,SAWTOOTH DEVCO LLC,ID,,2022-10-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga0zhAAB/x,,
+IDID105863759,Olney Solar Project,SAWTOOTH DEVCO LLC,ID,,2022-10-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga0ziAAB/x,,
+IDID106088675,"Bennett Solar B, LLC","BENNETT SOLAR B LLC C/O CLENERA, LLC",ID,,2022-12-01,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2t9AAB/x,,
+IDID106310981,Greyhawk Solar,EDF RENEWABLE DEVELOPMENT INC,ID,,2023-07-28,https://mlrs.blm.gov/s/blm-case/a023d00000GsuhkAAB/x,,
+IDID106327210,Cedar Ridge Solar,"CEDAR RIDGE PV 1, LLC",ID,,2023-10-20,https://mlrs.blm.gov/s/blm-case/a023d00000HJIORAA5/x,,
+NMNM105857366,LAS CRUCES DISTRICT OFFICE (NMNM105857366),LAS CRUCES DISTRICT OFFICE,NM,,,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3KzAAJ/x,,
+NMNM106855213,Vaquera Solar Project- Cat. 6,"Cowboy Solar II, LLC",NM,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000OeUKvYAN/x,,
+NMNM106859996,Portrillo Energy Center,"BOULEVARD ASSOCIATES, LLC",NM,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000PA6c2YAD/x,,
+NMNM106237927,Shiprock Solar Project,SHIPROCK SOLAR LLC,NM,San Juan,2018-04-13,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3SfAAJ/x,only withdrawn/other,
+NMNM105852223,SANTA FE CITY OF WATER DIV (NMNM105852223),SANTA FE CITY OF WATER DIV,NM,Santa Fe,2020-08-13,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6q2AAB/x,none plausible,
+NMNM105852224,SANTA FE CITY OF WATER DIV (NMNM105852224),SANTA FE CITY OF WATER DIV,NM,Santa Fe,2020-08-13,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6q3AAB/x,none plausible,
+NMNM105853717,REVOLVE LORDSBURG SOLAR LLC (NMNM105853717),REVOLVE LORDSBURG SOLAR LLC,NM,Hidalgo,2021-07-13,https://mlrs.blm.gov/s/blm-case/a023d00000GZudPAAT/x,only withdrawn/other,
+NMNM105857518,Gold Canyon Solar 500MW,GOLD CANYON SOLAR LLC,NM,Otero,2022-04-15,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3thAAB/x,none plausible,
+NMNM106359159,Cowboy Solar Project,Cowboy Solar LLC,NM,Eddy,2023-10-19,https://mlrs.blm.gov/s/blm-case/a023d00000I4n7gAAB/x,only withdrawn/other,
+NVNV106391360,Tonopah Solar Project,Springfield Street RE LLC,NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ000001SdsHYAS/x,,
+NVNV106696413,Delamar Energy,"DELAMAR ENERGY STORAGE, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ0000032n69YAA/x,,
+NVNV106728900,Access Roads for Forty Mile North Solar Project,"SE US Development, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ000008Nt2PYAS/x,,
+NVNV106728898,Collector Lines for Forty North Solar Project,"SE US Development, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ000008NjRGYA0/x,,
+NVNV106728869,Gen-Tie for Forty Mile North Solar Project,"SE US Development, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ000008MTmjYAG/x,,
+NVNV106849486,Silver Camp Solar Farm,"Silver Camp Solar Farm, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000NyIeLYAV/x,,
+NVNV106849485,Anaconda Flats Power Project,"Anaconda Flats Power Project, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000NyFkSYAV/x,,
+NVNV106849247,Fly Girl Solar Farm,Flygirl Solar Farm. LLC,NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000Nx4aDYAR/x,,
+NVNV106860983,Juniper Peak Solar,"Scout Solar LandCo, LLC dba Scout Clean Energy LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000PG0nFYAT/x,,
+NVNV106860984,Amber Flats Solar,"Scout Solar LandCo, LLC dba Scout Clean Energy LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000PG0thYAD/x,,
+NVNV106871982,Bonanza Solar 5-Year Construction ROW,"BONANZA SOLAR, LLC",NV,,,https://mlrs.blm.gov/s/blm-case/a02SJ00000PvaI5YAJ/x,,
+NVNV105907686,"COPPER RAYS SOLAR, LLC (NVNV105907686)","COPPER RAYS SOLAR, LLC",NV,Nye,2010-09-09,https://mlrs.blm.gov/s/blm-case/a023d00000GZlUhAAL/x,none plausible,
+NVNV106090044,Unknown (NVNV106090044),Unknown,NV,Nye,2012-10-12,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6GyAAJ/x,none plausible,
+NVNV105890923,MESA SOLAR ENERGY LLC C/O LS POWER LLC (NVNV105890923),MESA SOLAR ENERGY LLC C/O LS POWER LLC,NV,Clark,2013-05-01,https://mlrs.blm.gov/s/blm-case/a023d00000GZk3LAAT/x,none plausible,
+NVNV105861616,DRY LAKE VALLEY NORTH DESIGNATED SOLAR ENERGY LEASING ZONE - THIS IS NOT A LEASE,Ely District Office,NV,Lincoln,2013-06-27,https://mlrs.blm.gov/s/blm-case/a023d00000GZvuQAAT/x,none plausible,
+NVNV106037366,"AIYA SOLAR PROJECT, LLC (NVNV106037366)","AIYA SOLAR PROJECT, LLC",NV,Clark,2014-11-10,https://mlrs.blm.gov/s/blm-case/a023d00000GZoViAAL/x,only withdrawn/other,
+NVNV106032080,"AIYA SOLAR PROJECT, LLC (NVNV106032080)","AIYA SOLAR PROJECT, LLC",NV,Clark,2014-11-10,https://mlrs.blm.gov/s/blm-case/a023d00000GZoW1AAL/x,none plausible,
+NVNV106033384,"SNOW MOUNTAIN SOLAR, LLC (NVNV106033384)","SNOW MOUNTAIN SOLAR, LLC",NV,Clark,2014-11-25,https://mlrs.blm.gov/s/blm-case/a023d00000GZqW3AAL/x,none plausible,
+NVNV106330325,"South Ridge Solar, LLC (NVNV106330325)","South Ridge Solar, LLC",NV,Nye,2016-12-27,https://mlrs.blm.gov/s/blm-case/a023d00000HOdf2AAD/x,IA executed (county match),rejected
+NVNV106236039,RED VALLEY LANDS LLC (NVNV106236039),RED VALLEY LANDS LLC,NV,Clark,2018-04-04,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5JoAAJ/x,IA executed (county match),rejected
+NVNV106239094,RED FLATS LANDS LLC (NVNV106239094),RED FLATS LANDS LLC,NV,Clark,2018-04-04,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5h0AAB/x,IA executed (county match),plausible
+NVNV105844732,PANTHEON SOLAR (JAKES VALLEY),PANTHEON SOLAR LLC,NV,White Pine,2020-08-06,https://mlrs.blm.gov/s/blm-case/a023d00000GZwigAAD/x,IA executed (county match),plausible
+NVNV105845760,EDF RENEWABLE DEVELOPMENT INC (NVNV105845760),EDF RENEWABLE DEVELOPMENT INC,NV,Clark,2020-09-04,https://mlrs.blm.gov/s/blm-case/a023d00000GZzQsAAL/x,IA executed (county match),plausible
+NVNV105848479,"NOBLE SOLAR, LLC (NVNV105848479)","NOBLE SOLAR, LLC",NV,Clark,2020-11-09,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4yoAAB/x,IA executed (county match),rejected
+NVNV105847311,MASON VALLEY,BOULEVARD ASSOCIATES LLC,NV,Lyon,2020-11-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2xWAAR/x,active request (county match),
+NVNV105847312,PINE NUT,BOULEVARD ASSOCIATES LLC,NV,Lyon,2020-11-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2xXAAR/x,only withdrawn/other,
+NVNV105848474,Bonanza Solar,"BONANZA SOLAR, LLC",NV,Clark,2020-12-11,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4yjAAB/x,only withdrawn/other,
+NVNV105848463,SILVER PEAK,"LONE MOUNTAIN SOLAR, LLC",NV,Esmeralda,2021-01-21,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4yYAAR/x,only withdrawn/other,
+NVNV105848465,SILVER PEAK,CG WESTERN RENEWABLES III LLC,NV,Esmeralda,2021-01-25,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4yaAAB/x,active request (county match),
+NVNV105852688,AMARGOSA EAST,"US SOLAR ASSETS, LLC",NV,Nye,2021-03-24,https://mlrs.blm.gov/s/blm-case/a023d00000Ga70lAAB/x,only withdrawn/other,
+NVNV105852738,"US SOLAR ASSETS, LLC (NVNV105852738)","US SOLAR ASSETS, LLC",NV,Nye,2021-03-24,https://mlrs.blm.gov/s/blm-case/a023d00000Ga71ZAAR/x,only withdrawn/other,
+NVNV105852118,SOLAR 373 LLC (NVNV105852118),SOLAR 373 LLC,NV,Nye,2021-04-05,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6efAAB/x,only withdrawn/other,
+NVNV105851658,SILVER PEAK,NIVLOC SOLAR ENERGY LLC,NV,Esmeralda,2021-04-05,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6QnAAJ/x,only withdrawn/other,
+NVNV105851657,SILVER PEAK,"GOLD DUST SOLAR LLC, C/O AREVIA POWER",NV,Esmeralda,2021-04-06,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6QmAAJ/x,only withdrawn/other,
+NVNV105851682,SILVER PEAK,BOULEVARD ASSOCIATES LLC,NV,Esmeralda,2021-04-14,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6RBAAZ/x,only withdrawn/other,
+NVNV105852183,SAWTOOTH SOLAR (SARCOBATUS FLATS),BOULEVARD ASSOCIATES LLC,NV,Nye,2021-04-28,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6fiAAB/x,only withdrawn/other,
+NVNV105852204,335ES 8ME LLC (NVNV105852204),335ES 8ME LLC,NV,Esmeralda,2021-04-28,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6pjAAB/x,only withdrawn/other,
+NVNV105852205,336SP 8ME LLC (NVNV105852205),336SP 8ME LLC,NV,Esmeralda,2021-04-28,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6pkAAB/x,active request (county match),
+NVNV105852865,BEATTY,BOULEVARD ASSOCIATES LLC,NV,Nye,2021-06-07,https://mlrs.blm.gov/s/blm-case/a023d00000GZsLXAA1/x,only withdrawn/other,
+NVNV105853790,EDF RENEWABLE DEVELOPMENT INC (NVNV105853790),EDF RENEWABLE DEVELOPMENT INC,NV,Nye,2021-06-21,https://mlrs.blm.gov/s/blm-case/a023d00000GZueaAAD/x,only withdrawn/other,
+NVNV105853792,EDF RENEWABLE DEVELOPMENT INC (NVNV105853792),EDF RENEWABLE DEVELOPMENT INC,NV,Nye,2021-06-21,https://mlrs.blm.gov/s/blm-case/a023d00000GZuecAAD/x,active request (county match),
+NVNV105853671,CD SOLAR,EDF RENEWABLE DEVELOPMENT INC,NV,Esmeralda,2021-07-13,https://mlrs.blm.gov/s/blm-case/a023d00000GZucfAAD/x,only withdrawn/other,
+NVNV105854973,333NV 8ME LLC (NVNV105854973),333NV 8ME LLC,NV,Nye,2021-07-15,https://mlrs.blm.gov/s/blm-case/a023d00000GZyOZAA1/x,active request (county match),
+NVNV105855243,EOLUS PROJECT HOLDINGS LLC (NVNV105855243),EOLUS PROJECT HOLDINGS LLC,NV,Clark,2021-09-03,https://mlrs.blm.gov/s/blm-case/a023d00000GZzC5AAL/x,IA executed (county match),rejected
+NVNV105854812,CANDELARIA SOLAR,"Candelaria Solar, LLC",NV,Esmeralda,2021-09-07,https://mlrs.blm.gov/s/blm-case/a023d00000GZyLyAAL/x,active request (county match),
+NVNV105854883,ARTEMESIA SOLAR,"Artemesia Solar, LLC",NV,Lyon,2021-09-07,https://mlrs.blm.gov/s/blm-case/a023d00000GZyN7AAL/x,IA executed (county match),plausible
+NVNV105856504,DESERT MARBLE SOLAR LLC (NVNV105856504),DESERT MARBLE SOLAR LLC,NV,Humboldt,2021-11-04,https://mlrs.blm.gov/s/blm-case/a023d00000Ga24ZAAR/x,IA executed (county match),plausible
+NVNV105856452,RENEW DEVELOPMENT HOLDCO LLC (NVNV105856452),RENEW DEVELOPMENT HOLDCO LLC,NV,Nye,2021-11-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga23jAAB/x,only withdrawn/other,
+NVNV105856961,NV ENERGY (NVNV105856961),NV ENERGY,NV,Clark,2021-12-20,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2iCAAR/x,none plausible,
+NVNV105857012,RENEW DEVELOPMENT HOLDCO LLC (NVNV105857012),RENEW DEVELOPMENT HOLDCO LLC,NV,Nye,2021-12-22,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3IVAAZ/x,IA executed (county match),rejected
+NVNV105856997,TITUS CANYON SOLAR LLC (NVNV105856997),TITUS CANYON SOLAR LLC,NV,Nye,2021-12-27,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2imAAB/x,active request (county match),
+NVNV105857013,Sleepy Orange Solar,SLEEPY ORANGE SOLOAR LLC,NV,Lyon,2021-12-27,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3IWAAZ/x,only withdrawn/other,
+NVNV105857801,SAMANTHA SOLAR (JAKES VALLEY),BALANCED ROCK POWER DEVELOPMENT LLC,NV,White Pine,2022-01-10,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3v2AAB/x,IA executed (county match),plausible
+NVNV105857031,American Glory - Silver Peak,AMERICAN GLORY SOLAR LLC,NV,Esmeralda,2022-01-18,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3IoAAJ/x,active request (county match),
+NVNV106308106,Dry Lake Valley SEZ,Ameresco Inc.,NV,,2022-01-19,https://mlrs.blm.gov/s/blm-case/a023d00000GpVo1AAF/x,,
+NVNV105857927,GOLDFIELD,Unknown,NV,Esmeralda,2022-01-20,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4MsAAJ/x,active request (county match),
+NVNV105857931,MILLER SEZ,Unknown,NV,Esmeralda,2022-01-20,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4MwAAJ/x,only withdrawn/other,
+NVNV105857974,EDF RENEWABLE DEVELOPMENT INC (NVNV105857974),EDF RENEWABLE DEVELOPMENT INC,NV,Nye,2022-02-04,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4NdAAJ/x,only withdrawn/other,
+NVNV105859463,WILDCAT SOLAR,WILDCAT SOLAR LLC,NV,Lander,2022-04-04,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6KQAAZ/x,none plausible,
+NVNV105860418,TARANTULA CANYON,BOULEVARD ASSOCIATES LLC,NV,Nye,2022-04-25,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6tBAAR/x,only withdrawn/other,
+NVNV105861129,BRISTLECONE SOLAR,BALANCED ROCK POWER DEVELOPMENT LLC,NV,Nye,2022-06-02,https://mlrs.blm.gov/s/blm-case/a023d00000GZtrDAAT/x,active request (county match),
+NVNV105862025,KAWICH SOLAR PROJECT,RENEW DEVELOPMENT HOLDCO LLC,NV,Clark,2022-08-03,https://mlrs.blm.gov/s/blm-case/a023d00000GZwqdAAD/x,IA executed (county match),rejected
+NVNV105862498,EDF RENEWABLE DEVELOPMENT INC (NVNV105862498),EDF RENEWABLE DEVELOPMENT INC,NV,Lander,2022-08-22,https://mlrs.blm.gov/s/blm-case/a023d00000GZxnsAAD/x,only withdrawn/other,
+NVNV105862723,330MV 8ME LLC (NVNV105862723),330MV 8ME LLC,NV,Clark,2022-08-22,https://mlrs.blm.gov/s/blm-case/a023d00000GZydtAAD/x,IA executed (county match),plausible
+NVNV105862623,ESMERALDA NORTH SOLAR,"Esmeralda North Solar Project, LLC",NV,Esmeralda,2022-08-25,https://mlrs.blm.gov/s/blm-case/a023d00000GZycHAAT/x,only withdrawn/other,
+NVNV105863171,Nettleleaf Solar,NETTLELEAF SOLAR LLC,NV,Lyon,2022-09-26,https://mlrs.blm.gov/s/blm-case/a023d00000GZzUHAA1/x,IA executed (county match),plausible
+NVNV105863175,HONEY MESQUITE SOLAR LLC (NVNV105863175),HONEY MESQUITE SOLAR LLC,NV,Lyon,2022-09-26,https://mlrs.blm.gov/s/blm-case/a023d00000GZzULAA1/x,IA executed (county match),plausible
+NVNV105863187,CATHEDRAL SOLAR,EDF RENEWABLE DEVELOPMENT INC,NV,Esmeralda,2022-09-27,https://mlrs.blm.gov/s/blm-case/a023d00000GZzUXAA1/x,only withdrawn/other,
+NVNV105864011,MONTE CRISTO,"MONTE CRISTO SOLAR, LLC",NV,Esmeralda,2022-10-11,https://mlrs.blm.gov/s/blm-case/a023d00000Ga1a2AAB/x,none plausible,
+NVNV106271543,"Larrea Solar Project, LLC (NVNV106271543)","Larrea Solar Project, LLC",NV,Clark,2022-11-21,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2M1AAJ/x,active request (county match),
+NVNV106089153,"TROMSO SOLAR (JAKES VALLEY) 600MW Solar, 600MW BESS, 8.7mile gen-tie to Robinson Substation",SAWTOOTH DEVCO LLC,NV,White Pine,2022-12-02,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2tHAAR/x,IA executed (county match),plausible
+NVNV106272469,LANDER SOLAR,BALANCED ROCK POWER DEVELOPMENT LLC,NV,Lander,2022-12-20,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3ViAAJ/x,none plausible,
+NVNV106271603,"ESTUARY DEVELOPMENT PARTNERS, LLC (NVNV106271603)","ESTUARY DEVELOPMENT PARTNERS, LLC",NV,Lander,2023-01-09,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3XtAAJ/x,none plausible,
+NVNV106272075,PARKER BUTTE SOLAR,339CH 8ME LLC,NV,Lyon,2023-01-12,https://mlrs.blm.gov/s/blm-case/a023d00000Ga43UAAR/x,IA executed (county match),plausible
+NVNV106088824,"AMERESCO WINNEMUCCA SOLAR, LLC (NVNV106088824)","AMERESCO WINNEMUCCA SOLAR, LLC",NV,Humboldt,2023-01-23,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4wDAAR/x,none plausible,
+NVNV106273982,JULIET SOLAR,PHOENIX JULIET LLC,NV,Mineral,2023-03-07,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5LxAAJ/x,IA executed (county match),rejected
+NVNV106273984,TITANIA SOLAR,PHOENIX TITANIA LLC,NV,Mineral,2023-03-07,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5LzAAJ/x,none plausible,
+NVNV106273985,PROSPERO SOLAR,PHOENIX PROSPERO LLC,NV,Mineral,2023-03-07,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5M0AAJ/x,only withdrawn/other,
+NVNV106273988,PORTIA SOLAR,PHOENIX PORTIA LLC,NV,Mineral,2023-03-07,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5M3AAJ/x,only withdrawn/other,
+NVNV106271307,VEGAS VALLEY SOLAR LLC (NVNV106271307),VEGAS VALLEY SOLAR LLC,NV,Clark,2023-03-14,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5mSAAR/x,IA executed (county match),rejected
+NVNV106273181,Winston Solar,"WINSTON FC SOLAR, LLC",NV,Lyon,2023-03-30,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5n4AAB/x,active request (county match),
+NVNV106239374,STEPTOE VALLEY,WHITE PINE SOLAR LLC,NV,White Pine,2023-04-26,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6bGAAR/x,IA executed (county match),plausible
+NVNV106240150,LONGSHIP SOLAR,EDF RENEWABLE DEVELOPMENT INC,NV,Mineral,2023-05-03,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6cTAAR/x,only withdrawn/other,
+NVNV106240430,Rooster's Comb Solar Project,ROOSTER'S COMB SOLAR ENERGY LLC,NV,Lander,2023-05-24,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6wFAAR/x,IA executed (county match),plausible
+NVNV106309075,JAKES VALLEY,CG NORTHWESTERN SOLAR I LLC,NV,White Pine,2023-07-13,https://mlrs.blm.gov/s/blm-case/a023d00000GpwCgAAJ/x,only withdrawn/other,
+NVNV105860088,"SILVER STAR SOLAR I, LLC (NVNV105860088)","SILVER STAR SOLAR I, LLC",NV,Nye,2023-07-27,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6kdAAB/x,active request (county match),
+OROR105857017,LAVA SOLAR PROJECT LLC (OROR105857017),LAVA SOLAR PROJECT LLC,OR,,2021-12-29,https://mlrs.blm.gov/s/blm-case/a023d00000Ga3IaAAJ/x,,
+OROR105858519,Explorer Solar,"EXPLORER SOLAR PROJECT, LLC",OR,,2022-02-03,https://mlrs.blm.gov/s/blm-case/a023d00000Ga5CMAAZ/x,,
+OROR105861501,Eastwood Climate Fixer Solar,EASTWOOD CLIMATE FIXER LLC,OR,,2022-06-16,https://mlrs.blm.gov/s/blm-case/a023d00000GZuwVAAT/x,,
+OROR106275223,Tumalo Solar,TUMALO SOLAR LLC,OR,,2022-12-01,https://mlrs.blm.gov/s/blm-case/a023d00000Ga2v6AAB/x,,
+OROR106239175,SAWTOOTH DEVCO LLC (OROR106239175),SAWTOOTH DEVCO LLC,OR,,2023-04-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6PfAAJ/x,,
+OROR106239850,Finley Butte Climate Fixers,FINLEY BUTTE CLIMATE FIXER LLC,OR,,2023-06-09,https://mlrs.blm.gov/s/blm-case/a023d00000Ga77iAAB/x,,
+UTUT106715377,Doral Renewables LLC (UTUT106715377),Doral Renewables LLC,UT,,,https://mlrs.blm.gov/s/blm-case/a02SJ000005rN6rYAE/x,,
+UTUT106270777,Star Range Solar Project 600MW,174 POWER GLOBAL CORP,UT,Beaver,2017-11-03,https://mlrs.blm.gov/s/blm-case/a023d00000Ga4fvAAB/x,only withdrawn/other,
+UTUT105853689,Neptune Solar 199 MW,HANWHA Q CELLS USA CORP,UT,Millard,2021-07-12,https://mlrs.blm.gov/s/blm-case/a023d00000GZucxAAD/x,only withdrawn/other,
+UTUT105861574,CEDAR CITY FIELD OFFICE (UTUT105861574),CEDAR CITY FIELD OFFICE,UT,Beaver,2022-07-19,https://mlrs.blm.gov/s/blm-case/a023d00000GZuxgAAD/x,none plausible,
+UTUT105861575,CEDAR CITY FIELD OFFICE (UTUT105861575),CEDAR CITY FIELD OFFICE,UT,Iron,2022-07-19,https://mlrs.blm.gov/s/blm-case/a023d00000GZuxhAAD/x,active request (county match),
+UTUT105862043,Crystal Peak Solar 600MW,"LONGROAD DEVELOPMENT COMPANY, LLC",UT,Millard,2022-08-08,https://mlrs.blm.gov/s/blm-case/a023d00000GZwqvAAD/x,only withdrawn/other,
+UTUT105862511,Oak Creek Solar 400MW,OAK CREEK SOLAR LLC,UT,Millard,2022-08-23,https://mlrs.blm.gov/s/blm-case/a023d00000GZxo5AAD/x,active request (county match),
+UTUT106239969,33UI 8ME LLC (UTUT106239969),33UI 8ME LLC,UT,Millard,2023-05-12,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6cGAAR/x,active request (county match),
+UTUT106240138,36UD 8ME LLC (UTUT106240138),36UD 8ME LLC,UT,Juab,2023-05-12,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6cHAAR/x,active request (county match),
+UTUT106240139,35UM 8ME LLC (UTUT106240139),35UM 8ME LLC,UT,Juab,2023-05-15,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6cIAAR/x,active request (county match),
+UTUT106240161,Iron Creek Solar 400MW,IRON CREEK SOLAR PROJECT LLC,UT,Iron,2023-05-17,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6nvAAB/x,active request (county match),
+UTUT106317148,Utah Solar 2 - 400mw,EDF RENEWABLES,UT,Millard,2023-08-25,https://mlrs.blm.gov/s/blm-case/a023d00000H2AJWAA3/x,active request (county match),
+WYWY106239319,UPLIFT RENEWABLE ENERGY LLC (WYWY106239319),UPLIFT RENEWABLE ENERGY LLC,WY,,2023-04-19,https://mlrs.blm.gov/s/blm-case/a023d00000Ga6NcAAJ/x,,

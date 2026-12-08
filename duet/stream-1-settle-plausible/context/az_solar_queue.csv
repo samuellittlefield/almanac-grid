@@ -1,0 +1,242 @@
+q_id,entity,q_status,q_date,ia_date,IA_phase_raw,IA_phase_clean,county,poi_name,project_name,mw_1,mw_2,type_clean,prop_date
+Q044a.,APS,withdrawn,2008-05-29,,Withdrawn,Withdrawn,Yuma,Existing PV-Dev Line,,900.0,,Solar,2012-01-01
+Q044b.,APS,withdrawn,2008-05-29,,Withdrawn,Withdrawn,Maricopa,Hassayampa- HooDoo Wash 500 kV Line,,300.0,,Solar,2014-05-01
+Q100,APS,withdrawn,2010-03-31,,Withdrawn,Withdrawn,Maricopa,Arlington - Wintersburg 69 kV Line,,20.0,,Solar,2012-10-31
+Q101,APS,withdrawn,2010-02-17,,Withdrawn,Withdrawn,Maricopa,Arlington - Wintersburg 69 kV Line,,20.0,,Solar,2012-10-31
+Q102,APS,withdrawn,2010-03-31,,Withdrawn,Withdrawn,Maricopa,Cotton Center - Gillespie 69 kV Line,,20.0,,Solar,2012-10-31
+Q103,APS,withdrawn,2010-02-25,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection - Gillespie Sub Area,,20.0,,Solar,2012-01-02
+Q104,APS,withdrawn,2010-03-01,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection - Tonopah area,,20.0,,Solar,2011-11-30
+Q105,APS,withdrawn,2010-03-01,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection - Lower River Sub/ or 12 kV into Baseline Sub,,20.0,,Solar,2011-11-30
+Q108,APS,withdrawn,2010-03-31,,Withdrawn,Withdrawn,Yuma,Line 12 kV Substation,,9.38,,Solar,2012-06-01
+Q109,APS,withdrawn,2010-03-22,,Withdrawn,Withdrawn,Maricopa,Cotton Center 69 kV Substation,,30.0,,Solar,2012-12-15
+Q110,APS,withdrawn,2010-03-22,,Withdrawn,Withdrawn,Maricopa,Saddle Mountain 69 kV Substation,,30.0,,Solar,2012-12-15
+Q111,APS,withdrawn,2010-03-22,,Withdrawn,Withdrawn,Maricopa,Saddle Mountain 69 kV Substation,,30.0,,Solar,2012-12-15
+Q112,APS,withdrawn,2010-03-22,,Withdrawn,Withdrawn,Maricopa,Harquahala 69 kV Substation,,30.0,,Solar,2012-12-15
+Q114,APS,withdrawn,2010-03-23,,Withdrawn,Withdrawn,La Paz,Salome 69kV Substation,,50.0,,Solar,2013-06-30
+Q115,APS,withdrawn,2010-03-29,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection - Gila Bend Area,,20.0,,Solar,2012-10-01
+Q116,APS,withdrawn,2010-03-29,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection - Gila Bend Area,,20.0,,Solar,2012-10-01
+Q117,APS,withdrawn,2010-03-29,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection - Buckeye Area,,18.0,,Solar,2012-10-01
+Q118,APS,withdrawn,2010-03-29,,Withdrawn,Withdrawn,Maricopa,Bunyan - Paloma 69 kV Line,,20.0,,Solar,2013-06-01
+Q119,APS,withdrawn,2010-03-31,,Withdrawn,Withdrawn,Maricopa,Bunyan- Paloma 69 kV Line,,20.0,,Solar,2013-06-01
+Q120,APS,withdrawn,2010-04-01,,Withdrawn,Withdrawn,Maricopa,Bunyan - Paloma 69 kV Line,,20.0,,Solar,2013-06-01
+Q121,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection- Hwy 60 & Farm Access Road,,20.0,,Solar,2012-10-31
+Q122,APS,withdrawn,2010-03-31,,Withdrawn,Withdrawn,Maricopa,69 kV Interconnection- Hwy 60 & Farm Access Road,,20.0,,Solar,2012-10-31
+Q123,APS,withdrawn,2010-04-08,,Withdrawn,Withdrawn,Maricopa,Gila Bend 69 kV Substation,,15.0,,Solar,2012-10-31
+Q124,APS,withdrawn,2010-04-08,,Withdrawn,Withdrawn,Maricopa,Arlington 69 kV Substation,,20.0,,Solar,2012-10-31
+Q125,APS,withdrawn,2010-04-09,,Withdrawn,Withdrawn,Maricopa,Arlington 69 kV Substation,,20.0,,Solar,2012-10-31
+Q126,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,W. Riggs Rd. & 170th Ave,,20.0,,Solar,2011-09-01
+Q127,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,Indan School Rd & 355th Ave,,20.0,,Solar,2011-09-01
+Q128,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,I-10 & 507th Ave,,20.0,,Solar,2011-09-01
+Q129,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,12 or 69 kV Interconnection - Hyder Substation,,20.0,,Solar,2011-11-30
+Q130,APS,withdrawn,2010-04-12,,Withdrawn,Withdrawn,Maricopa,Harquahala - Saddle Mountain 69 kV Line,,20.0,,Solar,2012-10-31
+Q131,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,12 or 69 kV Interconnection - Salome Substation,,20.0,,Solar,2012-02-28
+Q132,APS,withdrawn,2010-04-06,,Withdrawn,Withdrawn,Maricopa,12 or 69 kV Interconnection - Arlington Substation,,20.0,,Solar,2012-02-28
+Q133,APS,withdrawn,2010-04-15,,Withdrawn,Withdrawn,Yuma,Aztec - Line 69 kV Line,,20.0,,Solar,2012-10-31
+Q134,APS,withdrawn,2010-06-01,,Withdrawn,Withdrawn,Maricopa,Cotton Center - Gila Bend 69 kV Line,,20.0,,Solar,2012-10-31
+Q135,APS,withdrawn,2010-04-08,,Withdrawn,Withdrawn,Maricopa,"12 kV bus-bar, transformer at Baseline Substation",,20.0,,Solar,2011-11-30
+Q136,APS,withdrawn,2010-04-08,,Withdrawn,Withdrawn,Maricopa,12 or 69 kV Interconnection - Patterson Substation,,20.0,,Solar,2012-12-31
+Q138,APS,withdrawn,2010-04-09,,Withdrawn,Withdrawn,Maricopa,69 kV between Hyder and Saddle Mountain Sub,,20.0,,Solar,2012-02-28
+Q139,APS,withdrawn,2010-04-09,,Withdrawn,Withdrawn,Maricopa,Baseline Substation area,,20.0,,Solar,2012-02-28
+Q140,APS,withdrawn,2010-06-24,,Withdrawn,Withdrawn,Maricopa,Harquahala - Tonopah 69 kV Line,,20.0,,Solar,2012-10-31
+Q141,APS,withdrawn,2010-06-01,,Withdrawn,Withdrawn,Maricopa,Line - Saddle Mountain 69 kV Line,,20.0,,Solar,2012-10-31
+Q143,APS,withdrawn,2010-04-15,,Withdrawn,Withdrawn,Maricopa,Line 69 kV Substation,,50.0,,Solar,2012-10-31
+Q144,APS,withdrawn,2010-04-29,,Withdrawn,Withdrawn,Maricopa,Harquahala 69 kV to 12kV Switch station,,20.0,,Solar,2010-05-01
+Q145,APS,withdrawn,2010-06-01,,Withdrawn,Withdrawn,Maricopa,Arlington 69 kV Substation,,50.0,,Solar,2012-12-31
+Q146,APS,withdrawn,2010-06-04,,Withdrawn,Withdrawn,La Paz,69 kV Vicksburg Substation,,20.0,,Solar,2011-03-31
+Q147,APS,withdrawn,2010-06-07,,Withdrawn,Withdrawn,Maricopa,Wintersburg 69 kV Substation,,20.0,,Solar,2012-10-31
+Q148,APS,withdrawn,2010-06-14,,Withdrawn,Withdrawn,Maricopa,Cotton Center 69 kV Substation,,20.0,,Solar,2012-10-31
+Q150,APS,withdrawn,2010-06-24,,Withdrawn,Withdrawn,Maricopa,Line - Saddle Mountain 69 kV Line,,20.0,,Solar,2012-10-31
+Q152,APS,withdrawn,2010-06-25,,Withdrawn,Withdrawn,Yuma,12/69 kV at Mittry substation,,20.0,,Solar,2012-02-28
+Q153,APS,withdrawn,2010-06-28,,Withdrawn,Withdrawn,Maricopa,Gila Bend 69 kV line,,20.0,,Solar,2012-06-01
+Q154,APS,withdrawn,2010-06-28,,Withdrawn,Withdrawn,Maricopa,Harquahala - Tonopah 69 kV Line,,20.0,,Solar,2012-10-31
+Q157,APS,withdrawn,2010-07-21,,Withdrawn,Withdrawn,Maricopa,Assuming- Cotton Center 12kV,,7.0,,Solar,2011-09-01
+Q158,APS,withdrawn,2010-07-26,,Withdrawn,Withdrawn,Yuma,Aztec 69 kV Substation,,20.0,,Solar,2012-12-31
+Q159,APS,withdrawn,2010-07-26,,Withdrawn,Withdrawn,Yuma,Assuming-Aztec 69 kV Sub or Aztec-Horn 69 kV Line,,20.0,,Solar,2012-12-31
+Q160,APS,withdrawn,2010-07-26,,Withdrawn,Withdrawn,Maricopa,Wintersburg 69 kV Substation,,20.0,,Solar,2012-12-31
+Q161,APS,withdrawn,2010-08-03,,Withdrawn,Withdrawn,Yuma,Baja Substation 12kV,,12.0,,Solar,2016-04-18
+Q163,APS,withdrawn,2010-08-06,,Withdrawn,Withdrawn,Yuma,Hyder 69 kV line,,20.0,,Solar,2012-01-12
+Q164,APS,withdrawn,2010-09-28,,Withdrawn,Withdrawn,Yuma,Baja Substation 12kV,,8.0,,Solar,2016-04-18
+Q165,APS,withdrawn,2010-10-06,,Withdrawn,Withdrawn,Maricopa,Tonopah- Harquahala- Saddle Mtn 69kV Line,,50.0,,Solar,2012-12-01
+Q167,APS,withdrawn,2010-10-27,,Withdrawn,Withdrawn,Maricopa,Gillespie - Lower River 69 kV Line,,20.0,,Solar,2013-02-28
+Q168,APS,withdrawn,2010-10-27,,Withdrawn,Withdrawn,Maricopa,Gillespie - Lower River 69 kV Line,,20.0,,Solar,2013-02-28
+Q173,APS,withdrawn,2010-12-23,,Withdrawn,Withdrawn,Maricopa,Delany 500 kV Substation,,620.0,,Solar+Gas,2015-05-01
+Q174,APS,withdrawn,2010-12-30,,Withdrawn,Withdrawn,Maricopa,Saddle Mountain 69 kV Substation,,20.0,,Solar,2013-01-01
+Q175,APS,withdrawn,2011-01-10,,Withdrawn,Withdrawn,Maricopa,12 kV to El Sol Substation,,5.0,,Solar,2012-03-30
+Q176,APS,withdrawn,2011-01-10,,Withdrawn,Withdrawn,Maricopa,Paloma 69 kV Substation,,20.0,,Solar,2012-10-01
+Q177,APS,withdrawn,2011-01-11,,Withdrawn,Withdrawn,Maricopa,Baseline 69 kV Substation,,25.0,,Solar,2013-12-13
+Q184,APS,withdrawn,2011-01-18,,Withdrawn,Withdrawn,Maricopa,Delaney 500 kV Substation,,300.0,,Solar,2017-03-01
+Q186,APS,withdrawn,2011-02-01,,Withdrawn,Withdrawn,Yuma,Baja Substation 12kV,,16.0,,Solar,2016-04-18
+Q187,APS,withdrawn,2011-02-08,,Withdrawn,Withdrawn,Maricopa,Phillips 69 kV Switchyard,,25.0,,Solar,2012-08-01
+Q188,APS,withdrawn,2011-02-21,,Withdrawn,Withdrawn,Maricopa,El Sol 12 kV Substation,,8.0,,Solar,2012-03-30
+Q189,APS,withdrawn,2011-02-22,,Withdrawn,Withdrawn,Maricopa,Baseline 12 kV Substation,,12.0,,Solar,2013-03-20
+Q192,APS,withdrawn,2011-03-24,,Withdrawn,Withdrawn,Maricopa,Komatke 69 kV Switchyard,,20.0,,Solar,2018-12-30
+Q193,APS,withdrawn,2011-03-31,,Withdrawn,Withdrawn,Maricopa,Hassayampa-N. Gila 500 kV Line,,450.0,,Solar,2015-01-01
+Q195,APS,withdrawn,2011-04-20,,Withdrawn,Withdrawn,Maricopa,Wintersburg Sub 12kV or 69kV,,16.0,,Solar,2013-12-28
+Q199,APS,withdrawn,2011-06-28,,Withdrawn,Withdrawn,Maricopa,Patten Sub 69 kV line,,20.0,,Solar,2013-12-31
+Q201,APS,withdrawn,2011-06-30,,Withdrawn,Withdrawn,Maricopa,Panda 230 kV Sub,,150.0,,Solar,2014-12-31
+Q204,APS,withdrawn,2011-09-08,,Withdrawn,Withdrawn,Yuma,Foothills / N Gila 69 kV line,,19.0,,Solar,2013-03-01
+Q205,APS,operational,2011-09-08,,In-Service,IA Executed,Yuma,Desert Sands 69kv switchyard,,35.0,,Solar,2012-12-19
+Q206,APS,withdrawn,2011-10-04,,Withdrawn,Withdrawn,Yuma,Mittry 12 kV Substation,,12.0,,Solar,
+Q208,APS,withdrawn,2011-10-14,,Withdrawn,Withdrawn,Yuma,Yucca 69 kV Substation Bus,,50.0,,Solar,2013-10-01
+Q209,APS,withdrawn,2011-10-14,,Withdrawn,Withdrawn,Yuma,(Future) Waldrip 69 kV Substation Bus,,50.0,,Solar,2014-07-01
+Q211,APS,withdrawn,2011-11-15,,Withdrawn,Withdrawn,Yuma,Mittry 12 kV Substation,,16.0,,Solar,2013-05-01
+Q212,APS,withdrawn,2012-05-14,,Withdrawn,Withdrawn,Yuma,Horn substation 69kV line,,20.0,,Solar,2014-12-31
+Q213,APS,operational,2012-05-15,,In-Service,IA Executed,Yuma,Desert Sands 69kv switchyard,,3.0,,Solar,2012-12-19
+Q214,APS,withdrawn,2012-06-01,,Withdrawn,Withdrawn,Maricopa,69kV line Broadway and 339 Ave,,20.0,,Solar,2014-12-31
+Q216,APS,withdrawn,2012-07-26,,Withdrawn,Withdrawn,Maricopa,69kV tap Harquahala and Saddle Mountain,,20.0,,Solar,2014-12-31
+Q217,APS,withdrawn,2017-09-16,,Withdrawn,Withdrawn,Yuma,Desert Sands 69kv switchyard,,35.0,,Solar,2014-06-30
+Q224,APS,withdrawn,2014-09-25,,Withdrawn,Withdrawn,Maricopa,Arlington 69kV Substation,,50.0,,Solar,2016-09-01
+Q225,APS,active,2014-09-25,,Project with APS Project Manager (Legacy),In Progress (unknown study),Maricopa,Hoodoo Wash 500kV Substation,,200.0,,Solar+Battery,2021-12-22
+Q226,APS,withdrawn,2014-12-04,,Withdrawn,Withdrawn,Yuma,Baja Substation 12kV,,20.0,,Solar,2016-10-15
+Q227,APS,operational,2015-08-17,,In-Service,IA Executed,Yuma,Hoodoo Wash 500kV,,500.0,,Solar+Battery,2021-12-22
+Q233,APS,withdrawn,2016-03-30,,Withdrawn,Withdrawn,Maricopa,Delaney Substation 500kV,,300.0,,Solar,2021-07-31
+Q234,APS,withdrawn,2016-03-30,,Withdrawn,Withdrawn,Maricopa,Hoodoo Wash Substation 500kV,,200.0,,Solar,2021-07-31
+Q235,APS,withdrawn,2016-03-30,,Withdrawn,Withdrawn,Maricopa,Hoodoo Wash Substation 500kV,,200.0,,Solar,2021-07-31
+Q236/272,APS,operational,2016-03-30,,In-Service,IA Executed,Yuma,Desert Sands 69kV Switchyard,,70.0,,Solar+Battery,2021-03-23
+Q238,APS,withdrawn,2016-03-30,,Withdrawn,Withdrawn,Maricopa,Delaney Substation 69kV,,177.9,,Solar+Battery,2021-03-23
+Q242,APS,withdrawn,2016-03-31,,Withdrawn,Withdrawn,Maricopa,Gila Bend 230kV Substation,,150.0,,Solar,2019-12-31
+Q246,APS,active,2016-09-07,,Draft LGIA,IA Executed,Yuma,Hoodoo Wash,,20.0,,Solar,2021-09-23
+Q247,APS,withdrawn,2016-09-12,,Withdrawn,Withdrawn,Yuma,Hoodoo Wash 500kV,,400.0,,Solar,2021-04-01
+Q248,APS,withdrawn,2016-09-30,,Closed Out,Withdrawn,Maricopa,Delaney 500kV Substation,,300.0,,Solar+Battery,2021-05-22
+Q249,APS,withdrawn,2016-09-30,,Withdrawn,Withdrawn,Yuma,Baja Substation 69kV,,20.0,,Solar,2018-12-01
+Q250,APS,withdrawn,2016-09-30,,Withdrawn,Withdrawn,Yuma,Baja 69kV Substation,,20.0,,Solar,2018-12-01
+Q252,APS,active,2017-03-29,,In Construction,Construction,Yuma,Hoodoo Wash 500kV Substation,,250.0,,Solar+Battery,2021-12-31
+Q276,APS,operational,2018-03-30,,In-Service,IA Executed,Maricopa,Delaney 500kV SY,,150.0,,Solar,2022-04-01
+Q282,APS,withdrawn,2018-09-27,,Withdrawn,Withdrawn,Maricopa,Pioneer 69kV,,100.0,,Solar+Battery,2020-11-30
+Q283,APS,withdrawn,2018-09-27,,Withdrawn,Withdrawn,Maricopa,Palm Valley 69kV,,74.99,,Solar+Battery,2020-11-30
+Q284,APS,withdrawn,2018-09-27,,Withdrawn,Withdrawn,Maricopa,Trilby Wash 230kV,,200.0,,Solar+Battery,2020-11-30
+Q287,APS,withdrawn,2018-09-28,,Withdrawn,Withdrawn,Maricopa,Raceway 230kV,,200.0,,Solar+Battery,2022-12-31
+Q288,APS,active,2018-09-28,,Cost Table and Milestone Refresh,In Progress (unknown study),Maricopa,Panda 230kV,,200.0,,Solar+Battery,2021-12-31
+Q293,APS,withdrawn,2018-09-29,,Withdrawn,Withdrawn,Maricopa,Harquahala,,20.0,,Solar,2021-08-22
+Q30,APS,withdrawn,2007-07-31,,Withdrawn,Withdrawn,Maricopa,Proposed Delany Switchyard,,110.0,,Solar,2011-12-01
+Q31,APS,withdrawn,2007-07-31,,Withdrawn,Withdrawn,Maricopa,Paloma 69 kV Substation,,87.0,,Solar,2013-10-31
+Q310,APS,active,2019-08-28,,Draft LGIA,IA Executed,Yuma,Hoodoo Wash 500kV,,450.0,,Solar+Battery,2023-05-31
+Q32,APS,withdrawn,2007-08-07,,Withdrawn,Withdrawn,Maricopa,Gila Bend Area,,300.0,,Solar,2010-12-31
+Q324,APS,withdrawn,2020-03-09,,Withdrawn,Withdrawn,Maricopa,Gillespie Patterson line,,20.0,,Solar,2022-12-15
+Q325,APS,withdrawn,2020-03-09,,Withdrawn,Withdrawn,Maricopa,Cotton Center Gila Bend Line,,20.0,,Solar,2022-12-15
+Q326,APS,withdrawn,2020-03-09,,Withdrawn,Withdrawn,Maricopa,Harquahala 12kV,,20.0,,Solar,2022-12-15
+Q33,APS,withdrawn,2007-08-13,,Withdrawn,Withdrawn,Yuma,North Gila 500 kV Switchyard,,400.0,,Solar,2015-01-01
+Q330,APS,withdrawn,2020-03-20,,Withdrawn,Withdrawn,Yuma,Hyder Horn line 69kV,,36.0,,Solar+Battery,2022-06-01
+Q331,APS,withdrawn,2020-03-23,,Withdrawn,Withdrawn,Maricopa,Saddle Mountain 69kV,,75.0,,Solar+Battery,2022-06-01
+Q332,APS,active,2020-03-24,,In Construction,Construction,Maricopa,Hoodoo Wash 500kV Switchyard (Q225 POI),,350.0,,Solar+Battery,2024-01-12
+Q334,APS,active,2020-03-26,,Project with APS Project Manager,In Progress (unknown study),Maricopa,Sun Valley 230kV,,500.0,,Solar+Battery,2023-11-30
+Q340,APS,withdrawn,2020-03-31,,Withdrawn,Withdrawn,Yuma,Horn 69kV,,20.0,,Solar,2022-12-15
+Q343,APS,withdrawn,2020-03-31,,Withdrawn,Withdrawn,Maricopa,Desert Basin Santa Rosa 230kv Line,,410.0,,Solar+Battery,2023-01-01
+Q345,APS,withdrawn,2020-03-31,,Withdrawn,Withdrawn,Maricopa,Vicksburg 12kV,,17.0,,Solar,2021-01-31
+Q346,APS,suspended,2020-04-30,,Customer Initiated Suspension,Suspended,Maricopa,Komatke 69kV,,45.0,,Solar,2021-06-22
+Q350,APS,active,2020-09-28,,In Construction,Construction,Yuma,Orchard 230kV,,300.0,,Solar+Battery,2022-08-01
+Q354,APS,active,2020-09-29,,Project with APS Project Manager,In Progress (unknown study),Maricopa,Sun Valley 230kV,,250.0,,Solar+Battery,2023-12-01
+Q355,APS,suspended,2020-09-29,,Customer Initiated Suspension,Suspended,Maricopa,Palm Valley 230kV,,200.0,,Solar+Battery,2023-12-01
+Q360,APS,active,2020-09-30,,In Design,IA Executed,Maricopa,Delaney 500kV,,550.0,,Solar+Battery,2023-12-01
+Q368,APS,active,2021-03-18,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Yuma,HANGII 500kV,,500.0,,Solar+Battery,2026-12-31
+Q371,APS,withdrawn,2021-03-30,,Withdrawn,Withdrawn,Yuma,HooDoo Wash 500kV,,300.0,,Solar+Battery,2025-12-01
+Q376,APS,operational,2021-03-31,,In-Service,IA Executed,Maricopa,Redhawk 500kV Substation,,400.0,,Solar+Battery,2024-06-01
+Q377,APS,suspended,2021-03-31,,Customer Initiated Suspension,Suspended,Maricopa,Sun Valley 230kV,,250.0,,Solar+Battery,2024-06-01
+Q378,APS,suspended,2021-03-31,,Customer Initiated Suspension,Suspended,Maricopa,Sun Valley 230kV,,250.0,,Solar+Battery,2024-06-01
+Q379,APS,suspended,2021-03-31,,Customer Initiated Suspension,Suspended,Maricopa,Sun Valley 500kV,,1000.0,,Solar+Battery,2024-06-01
+Q38,APS,withdrawn,2007-12-11,,Withdrawn,Withdrawn,Maricopa,Proposed Delaney Switchyard,,400.0,,Solar,2015-03-31
+Q380,APS,withdrawn,2021-03-31,,Withdrawn,Withdrawn,Yuma,Orchard 230kV,,200.0,,Solar+Battery,2024-06-01
+Q383,APS,withdrawn,2021-03-31,,Withdrawn,Withdrawn,Yuma,North Gila 230 kV,,200.0,,Solar+Battery,2025-10-01
+Q389,APS,operational,2021-03-31,,In-Service,IA Executed,Maricopa,Delaney 500 kV,,300.0,,Solar+Battery,2023-11-01
+Q39,APS,withdrawn,2007-12-11,,Withdrawn,Withdrawn,Maricopa,Proposed Delaney Switchyard,,800.0,,Solar,2015-03-31
+Q404,APS,withdrawn,2021-09-28,,Withdrawn,Withdrawn,Maricopa,County Line Substation,,75.0,,Solar,2025-01-08
+Q41,APS,withdrawn,2008-01-10,,Withdrawn,Withdrawn,Yuma,North Gila Substation,,250.0,,Solar,2012-11-01
+Q414,APS,withdrawn,2021-09-29,,Withdrawn,Withdrawn,Yuma,Hoodoo Wash- Hassayampa 500kV line,,800.0,,Solar+Battery,2025-06-01
+Q42,APS,withdrawn,2008-02-22,,Withdrawn,Withdrawn,Maricopa,Proposed Delany Switchyard,,500.0,,Solar,2013-06-30
+Q425,APS,active,2021-09-30,,Transitional Cluster: Cluster Study (Phase 2 - Results Meeting),Cluster Study,Yuma,Orchard 230kV,,200.0,,Solar+Battery,2024-12-01
+Q43,APS,operational,2008-02-22,,In-Service,IA Executed,Yuma,Hoodoo Wash 500 kV,,290.0,,Solar,2014-06-30
+Q431,APS,withdrawn,2021-09-30,,Withdrawn,Withdrawn,Yuma,Hoodoo Wash,,168.0,,Solar+Battery,2023-06-01
+Q437,APS,active,2021-09-30,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Maricopa,Delaney 500kV Substation (Q276 POI 500kV),,300.0,,Solar+Battery,2024-05-01
+Q44,APS,operational,2008-02-28,,In-Service,IA Executed,Maricopa,Panda 230kV Switchyard,,280.0,,Solar,2013-05-01
+Q440,APS,withdrawn,2021-09-30,,Withdrawn,Withdrawn,La Paz,Utting 69kV,,95.0,,Solar+Battery,2024-12-31
+Q441,APS,withdrawn,2021-10-04,,Withdrawn,Withdrawn,La Paz,Salome Utting 69kV line,,70.0,,Solar,2024-11-01
+Q442,APS,active,2022-03-21,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Yuma,HANGI 500kV line,,200.0,,Solar+Battery,2026-12-31
+Q443,APS,active,2022-03-21,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Yuma,HANG2 500kV line,,300.0,,Solar+Battery,2027-12-31
+Q445,APS,withdrawn,2022-03-28,,Withdrawn,Withdrawn,Maricopa,Delaney 500kV,,647.0,,Solar+Battery,2025-12-01
+Q446,APS,active,2022-03-28,,Transitional Cluster: Cluster Study (Phase 2 - Results Meeting),Cluster Study,Maricopa,Trilby Wash 230kV,,250.0,,Solar+Battery,2025-12-01
+Q45,APS,withdrawn,2008-08-01,,Withdrawn,Withdrawn,Maricopa,Panda 230 kV switchyard,,250.0,,Solar,2013-05-01
+Q450,APS,withdrawn,2022-03-29,,Withdrawn,Withdrawn,Maricopa,Orchard 230kV,,300.0,,Solar+Battery,2025-06-01
+Q453,APS,withdrawn,2022-03-30,,Withdrawn,Withdrawn,Yuma,Orchard 230kV,,200.0,,Solar+Battery,2025-12-01
+Q456,APS,withdrawn,2022-03-30,,Withdrawn,Withdrawn,Maricopa,Fairview 69kV,,50.0,,Solar+Battery,2024-04-15
+Q457,APS,withdrawn,2022-03-30,,Withdrawn,Withdrawn,La Paz,Eagle Eye 69kV,,85.0,,Solar+Battery,2025-12-31
+Q459,APS,withdrawn,2022-03-30,,Withdrawn,Withdrawn,Maricopa,Avery 230kV,,100.0,,Solar+Battery,2027-12-31
+Q460,APS,withdrawn,2022-03-30,,Withdrawn,Withdrawn,Maricopa,Avery 230kV,,100.0,,Solar+Battery,2027-12-31
+Q462,APS,withdrawn,2022-03-30,,Withdrawn,Withdrawn,Yuma,Orchard 230kV,,100.0,,Solar+Battery,2027-12-31
+Q463,APS,active,2022-03-31,,Transitional Cluster: Cluster Study (Phase 2 - Results Meeting),Cluster Study,Maricopa,Panda 230kV,,150.0,,Solar+Battery,2024-11-20
+Q465,APS,active,2022-03-31,,Transitional Cluster: Cluster Study (Phase 2 - Results Meeting),Cluster Study,Maricopa,Trilby Wash 230kV,,300.0,,Solar+Battery,2025-12-31
+Q466,APS,active,2022-03-31,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Yuma,North Gila 500kV,,1000.0,,Solar+Battery,2025-12-31
+Q47,APS,withdrawn,2008-09-04,,Withdrawn,Withdrawn,Yuma,SW6 (Waldrip) substation,,80.0,,Solar,2013-03-01
+Q473,APS,withdrawn,2022-03-31,,Withdrawn,Withdrawn,Maricopa,Komatke 230kV,,200.0,,Solar+Battery,2026-06-01
+Q474,APS,active,2022-03-31,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Maricopa,Delaney 500kV,,1000.0,,Solar+Gas+Battery,2025-12-31
+Q475,APS,active,2022-03-31,,Transitional Cluster: Phase 4 Facilities Study,Facility Study,Maricopa,Delaney 500kV (Q437 Gen Tie),,250.0,,Solar+Battery,2025-12-31
+Q476,APS,withdrawn,2022-09-21,,Withdrawn,Withdrawn,Maricopa,500 kV Redhawk Substation,,200.0,,Solar+Battery,2025-12-01
+Q481,APS,withdrawn,2022-09-28,,Withdrawn,Withdrawn,Maricopa,"491st Ave & Thomas Road - Tonopah, AZ 85354",,550.0,,Solar,2026-12-01
+Q482,APS,withdrawn,2022-09-28,,Withdrawn,Withdrawn,Maricopa,491st Ave. and Thomas Road,,450.0,,Solar,2026-12-01
+Q488,APS,active,2022-09-30,,Transitional Cluster: Cluster Study (Phase 2 - Results Meeting),Cluster Study,Maricopa,Panda 230kV Substation,,600.0,,Solar+Battery,2026-06-01
+Q491,APS,withdrawn,2022-09-30,,Withdrawn,Withdrawn,Yuma,0.1 mile from Hassayampa - North Gila 500 kV line,,500.0,,Solar+Battery,2026-12-01
+Q494,APS,withdrawn,2023-03-17,,Withdrawn,Withdrawn,Maricopa,Panda 230kV,,80.0,,Solar,2026-03-01
+Q495,APS,withdrawn,2023-03-20,,Withdrawn,Withdrawn,Yuma,HANG I 500kV Line,,500.0,,Solar+Battery,2028-12-31
+Q500,APS,withdrawn,2023-03-27,,Withdrawn,Withdrawn,Maricopa,230 kV Interconnection into Panda 230 kV substation.,,250.0,,Solar,2024-12-31
+Q506,APS,withdrawn,2023-03-28,,Withdrawn,Withdrawn,Maricopa,"Delaney to Sun Valley 33¬∞28'51.50""N 113¬∞ 2'5.21""W",,659.59,,Solar+Battery,2027-12-31
+Q507,APS,active,2023-03-31,,Transitional Cluster: Cluster Study (Phase 2 - Results Meeting),Cluster Study,Maricopa,Panda-Freedom 230kV line,,400.0,,Solar+Battery,2028-06-01
+Q508,APS,withdrawn,2023-03-30,,Withdrawn,Withdrawn,Maricopa,Sun Valley/Delaney 500kV line,,1000.0,,Solar+Battery,2028-06-01
+Q51,APS,withdrawn,2008-09-23,,Withdrawn,Withdrawn,Yuma,Hassayampa- HooDoo Wash 500 kV Line,,150.0,,Solar,2012-07-01
+Q513,APS,withdrawn,2023-03-30,,Withdrawn,Withdrawn,Yuma,Orchard 230kV,,300.0,,Solar+Battery,2026-05-01
+Q514,APS,withdrawn,2023-03-30,,Withdrawn,Withdrawn,Yuma,North Gila 230kV,,300.0,,Solar+Battery,2026-05-01
+Q515,APS,withdrawn,2023-03-30,,Withdrawn,Withdrawn,Yuma,HANG2 Line,,400.0,,Solar+Battery,2027-12-31
+Q52,APS,withdrawn,2008-09-23,,Withdrawn,Withdrawn,Yuma,North Gila System,,200.0,,Solar,2012-07-01
+Q522,APS,withdrawn,2023-03-31,,Withdrawn,Withdrawn,Maricopa,County Line 69kV station,,36.0,,Solar,2026-12-01
+Q523,APS,withdrawn,2023-03-31,,Withdrawn,Withdrawn,La Paz,161 kV Black Peak substation,,250.0,,Solar,2027-07-01
+Q529,APS,withdrawn,2023-03-31,,Withdrawn,Withdrawn,Maricopa,Panda 230kV,,199.0,,Solar+Battery,2027-12-31
+Q531,APS,withdrawn,2023-03-31,,Withdrawn,Withdrawn,Maricopa,Buckeye 230kV,,440.73,,Solar+Battery,2027-12-31
+Q56,APS,withdrawn,2008-12-23,,Withdrawn,Withdrawn,Maricopa,Proposed Delany Switchyard,,300.0,,Solar,2014-01-01
+Q57,APS,withdrawn,2008-12-23,,Withdrawn,Withdrawn,Maricopa,Proposed Delany Switchyard,,900.0,,Solar,2013-04-20
+Q58,APS,withdrawn,2008-12-31,,Withdrawn,Withdrawn,Yuma,Hassayampa- HooDoo Wash 500 kV Line,,99.0,,Solar,2017-07-31
+Q59,APS,withdrawn,2008-12-31,,Withdrawn,Withdrawn,Yuma,Hassayampa- HooDoo Wash 500 kV Line,,99.0,,Solar,2017-07-31
+Q60,APS,withdrawn,2008-12-31,,Withdrawn,Withdrawn,Yuma,Hassayampa- HooDoo Wash 500 kV Line,,40.0,,Solar,2017-07-31
+Q63,APS,withdrawn,2009-03-09,,Withdrawn,Withdrawn,Maricopa,Gila Bend 230kV Substation,,150.0,,Solar,2013-07-01
+Q64,APS,withdrawn,2009-04-24,,Withdrawn,Withdrawn,Yuma,Hyder 12 kV Substation,,9.38,,Solar,2012-06-01
+Q65,APS,withdrawn,2009-04-27,,Withdrawn,Withdrawn,Yuma,Hssayampa-N. Gila 500 kV Line,,480.0,,Solar,2014-01-01
+Q66,APS,withdrawn,2009-04-07,,Withdrawn,Withdrawn,Maricopa,Arlington 12 kV,,10.0,,Solar,2010-01-01
+Q67,APS,withdrawn,2009-06-05,,Withdrawn,Withdrawn,Maricopa,Panda Switchyard 230 kV or Gila Bend Substation 230 kV,,200.0,,Solar,2015-12-01
+Q68,APS,withdrawn,2009-06-26,,Withdrawn,Withdrawn,Maricopa,PV-NG 500 kV Line (Q43 Switchyard),,600.0,,Solar,2013-06-01
+Q69,APS,withdrawn,2009-06-30,,Withdrawn,Withdrawn,La Paz,Sun Valley 230 kV switchyard,,300.0,,Solar,2015-06-01
+Q73,APS,withdrawn,2009-09-16,,Withdrawn,Withdrawn,Yuma,Hssayampa-N. Gila 500 kV Line,,480.0,,Solar,2014-01-01
+Q74,APS,withdrawn,2009-10-26,,Withdrawn,Withdrawn,Maricopa,Hyder area 69kV,,20.0,,Solar,2010-10-01
+Q75,APS,withdrawn,2009-10-26,,Withdrawn,Withdrawn,Maricopa,Tonopah area 69kV,,20.0,,Solar,2010-10-01
+Q76,APS,withdrawn,2009-10-26,,Withdrawn,Withdrawn,Maricopa,Gila Bend 69 kV,,20.0,,Solar,2010-10-01
+Q79,APS,withdrawn,2009-10-26,,Withdrawn,Withdrawn,Maricopa,Hyder area 69 kV,,20.0,,Solar,2010-10-01
+Q80,APS,withdrawn,2009-12-03,,Withdrawn,Withdrawn,La Paz,Vicksburg Area 69 kV,,100.0,,Solar,2012-12-31
+Q81,APS,withdrawn,2009-12-21,,Withdrawn,Withdrawn,Maricopa,El Sol-Lukefield 69 kV,,20.0,,Solar,2012-10-01
+Q82,APS,withdrawn,2009-12-21,,Withdrawn,Withdrawn,Maricopa,El Sol-Lukefield 69 kV,,20.0,,Solar,2012-10-01
+Q83,APS,withdrawn,2009-12-21,,Withdrawn,Withdrawn,Maricopa,El Sol-Lukefield 69 kV,,20.0,,Solar,2012-10-01
+Q84,APS,withdrawn,2009-12-21,,Withdrawn,Withdrawn,Yuma,Aztec 12kV Substation,,13.5,,Solar,2011-10-31
+Q85,APS,withdrawn,2009-12-21,,Withdrawn,Withdrawn,Maricopa,Line 69 kV Substation,,20.0,,Solar,2011-10-31
+Q86,APS,withdrawn,2009-12-12,,Withdrawn,Withdrawn,Maricopa,Cotton Center 69kV Substation,,20.0,,Solar,2011-10-31
+Q87,APS,withdrawn,2009-12-21,,Withdrawn,Withdrawn,Maricopa,Cotton Center 69kV Substation,,20.0,,Solar,2011-10-31
+Q89,APS,withdrawn,2009-12-30,,Withdrawn,Withdrawn,Maricopa,Buckeye - Desert Sky 69kV Line,,70.0,,Solar,2013-08-31
+Q91,APS,withdrawn,2009-12-31,,Withdrawn,Withdrawn,Maricopa,Hyder-Saddle Mountain 69 kV Line,,20.0,,Solar,2011-06-01
+Q93,APS,withdrawn,2010-01-21,,Withdrawn,Withdrawn,Maricopa,Baseline 12 kV Substation,,20.0,,Solar,2012-10-31
+Q94,APS,withdrawn,2010-01-27,,Withdrawn,Withdrawn,La Paz,34.5 kV Interconnection - Ehrenberg,,20.0,,Solar,2011-11-01
+Q95,APS,withdrawn,2010-02-10,,Withdrawn,Withdrawn,La Paz,Vicksburg Area 69 kV,,20.0,,Solar,2012-12-31
+Q97,APS,withdrawn,2010-02-17,,Withdrawn,Withdrawn,Maricopa,Patterson 69 kV Substation,,50.0,,Solar,2012-10-31
+Q98,APS,withdrawn,2010-02-25,,Withdrawn,Withdrawn,Maricopa,Patterson 69 kV Substation,,50.0,,Solar,2012-10-31
+Q99,APS,withdrawn,2010-02-11,,Withdrawn,Withdrawn,La Paz,34.5 kV Interconnection - Ehrenberg,,20.0,,Solar,2011-11-01
+Q16,SRP,withdrawn,2010-10-12,,,,Maricopa,Germann 69 kV,,20.0,,Solar,2012-03-31
+2022-G1,WAPA-DSW,active,2022-01-28,,,,La Paz,Bouse Substation 161kV,,250.0,,Solar+Battery,2025-04-01
+2022-G11,WAPA-DSW,active,2022-08-11,,,,Maricopa,Harcuvar 230kV Substation,,150.0,,Solar+Battery,2025-06-01
+2022-G7,WAPA-DSW,active,2022-06-06,,,,Maricopa,Harcuvar 230kV Substation,,250.0,,Solar+Battery,2025-06-01
+2023-G8,WAPA-DSW,active,2023-07-10,,,,La Paz,Bouse 230kV Substation,,250.0,,Solar+Battery,2027-04-01
+2023-G9,WAPA-DSW,active,2023-07-10,,,,La Paz,Bouse 230kV Substation,,250.0,,Solar+Battery,2027-04-01
+2024-G3,WAPA-DSW,active,2024-03-08,,,,Maricopa,Liberty ‚Äì Harcuvar 230kV,,260.0,,Solar+Battery,2027-12-01
+Q2402,SRP,active,2024-02-05,,,,Maricopa,Hassayampa 500 kV,,150.0,150.0,Solar+Battery,2027-05-31
+Q2406,SRP,active,2024-02-05,,,,Maricopa,Gila River 500 kV,,215.0,350.0,Solar+Battery,2029-03-02
+Q2415,SRP,active,2024-02-05,,,,Maricopa,Hassayampa 500 kV,,300.0,300.0,Solar+Battery,2028-12-31
+Q2416,SRP,withdrawn,2024-02-05,,,,Maricopa,Hassayampa 500 kV,,210.0,210.0,Solar+Battery,2029-12-31
+Q2417,SRP,active,2024-02-05,,,,Maricopa,Pinal West-Jojoba 500 kV Line,,423.2,420.0,Solar+Battery,2028-12-31
+Q2504,SRP,withdrawn,2025-02-05,,,,Maricopa,Pinal West 500 kV,,202.9,201.8,Solar+Battery,2028-12-01
+Q2505,SRP,withdrawn,2025-02-05,,,,Maricopa,Pinal West 500 kV,,203.2,201.8,Solar+Battery,2028-12-01
+Q2515,SRP,active,2025-02-05,,,,Maricopa,Jojoba 500 kV,,359.0,359.0,Solar+Battery,2028-12-31
+Q67,SRP,withdrawn,2020-12-04,,,,Maricopa,Henshaw 230 kV,,300.0,300.0,Solar+Battery,2024-06-01
+Q87,SRP,withdrawn,2021-12-29,,,,Maricopa,Henshaw 230 kV,,315.0,315.0,Solar+Battery,2025-06-01
+Q92,SRP,withdrawn,2022-04-14,,,,Maricopa,Henshaw 230 kV,,400.0,400.0,Solar+Battery,2024-12-01

@@ -1,0 +1,327 @@
+q_id,q_status,q_date,ia_date,IA_phase_clean,county,mw_1,mw_2,type_clean,prop_date,service
+25-00381,active,2025-07-30,,In Progress (unknown study),Lassen,300.0,,Solar,2029-06-15,NRIS/ERIS
+25-00394,active,2025-07-30,,In Progress (unknown study),Esmerelda,1000.0,,Solar+Battery,2028-09-01,ERIS
+25-00395,active,2025-07-30,,In Progress (unknown study),Washoe,600.0,,Solar+Battery,2028-03-01,NRIS/ERIS
+25-00401,active,2025-07-30,,In Progress (unknown study),Lyon,500.0,,Solar+Gas+Battery,2028-03-01,NRIS/ERIS
+25-00403,active,2025-07-30,,In Progress (unknown study),Nye,199.0,,Solar+Battery,2028-09-30,NRIS/ERIS
+25-00416,active,2025-07-30,,In Progress (unknown study),Humboldt,600.0,,Solar+Battery,2028-12-31,NRIS/ERIS
+25-00420,active,2025-07-30,,In Progress (unknown study),Clark,500.0,,Solar+Battery,2029-09-01,NRIS/ERIS
+25-00421,active,2025-07-30,,In Progress (unknown study),Mohave,500.0,,Solar+Battery,2029-12-01,NRIS/ERIS
+25-00432,active,2025-07-30,,In Progress (unknown study),Lyon,900.0,,Solar+Battery,2029-09-01,NRIS/ERIS
+25N-SG6,active,2025-10-07,,In Progress (unknown study),Lyon,19.95,,Solar+Battery,2029-05-31,ERIS
+Company 100,withdrawn,2011-01-20,,,Clark,20.0,,Solar,2012-02-28,NRIS/ERIS
+Company 101,withdrawn,2011-01-20,,,Clark,20.0,,Solar,2012-02-28,NRIS/ERIS
+Company 102,withdrawn,2011-01-25,,,Clark,100.0,,Solar,2014-06-01,NRIS/ERIS
+Company 103,withdrawn,2011-01-27,,,Clark,20.0,,Solar,2012-01-01,NRIS/ERIS
+Company 104,withdrawn,2011-01-28,,,Clark,20.0,,Solar,2012-01-01,NRIS/ERIS
+Company 106,operational,2011-03-09,,IA Executed,Clark,20.0,,Solar,2013-10-01,NRIS
+Company 107,withdrawn,2011-04-07,,,Clark,10.0,,Solar,2013-06-01,NRIS/ERIS
+Company 108,withdrawn,2011-05-04,,,Clark,10.0,,Solar,2013-06-01,NRIS/ERIS
+Company 109,withdrawn,2011-05-04,,,Clark,15.0,,Solar,2013-12-31,NRIS/ERIS
+Company 110,withdrawn,2011-07-29,,,Clark,150.0,,Solar,2015-12-31,NRIS
+Company 111,withdrawn,2011-09-15,,,Clark,50.0,,Solar,2014-07-31,NRIS/ERIS
+Company 112,withdrawn,2011-09-26,,,Clark,20.0,,Solar,2013-12-31,NRIS/ERIS
+Company 113,withdrawn,2011-11-28,,,Clark,150.0,,Solar,2015-12-31,ERIS
+Company 114,operational,2013-09-19,,IA Executed,Clark,100.0,,Solar,2016-09-01,NRIS
+Company 115,operational,2013-09-19,,IA Executed,Clark,50.0,,Solar,2016-09-01,NRIS
+Company 116,operational,2013-09-19,,IA Executed,Clark,50.0,,Solar,2016-09-01,NRIS
+Company 117,withdrawn,2013-09-20,,,Clark,31.5,,Solar,2015-02-28,NRIS/ERIS
+Company 118,withdrawn,2013-09-20,,,Clark,51.0,,Solar,2015-02-28,NRIS/ERIS
+Company 119,operational,2013-09-20,,IA Executed,Clark,140.0,,Solar,2022-06-01,NRIS
+Company 120,withdrawn,2013-09-20,,,Clark,100.0,,Solar,2023-06-30,NRIS
+Company 121,withdrawn,2013-09-25,,,Clark,58.0,,Solar,2016-06-15,NRIS
+Company 122,withdrawn,2013-09-26,,,Clark,50.0,,Solar,2016-09-01,NRIS
+Company 123,withdrawn,2013-09-26,,,Clark,150.0,,Solar,2016-09-01,NRIS
+Company 124,withdrawn,2013-09-26,,,Clark,100.0,,Solar,2016-03-01,NRIS/ERIS
+Company 125,withdrawn,2013-09-26,,,Clark,200.0,,Solar,2016-06-01,NRIS/ERIS
+Company 126,withdrawn,2013-09-26,,,Clark,58.0,,Solar,2016-06-15,NRIS
+Company 127,withdrawn,2013-09-27,,,Clark,30.0,,Solar,2016-06-01,NRIS/ERIS
+Company 128,withdrawn,2013-09-27,,,Clark,50.0,,Solar,2025-09-01,NRIS
+Company 129,operational,2013-09-30,,IA Executed,Clark,100.0,,Solar,2016-06-30,NRIS
+Company 130,withdrawn,2014-03-31,,,Clark,30.0,,Solar,2016-09-01,NRIS
+Company 131,withdrawn,2014-03-31,,,Clark,100.0,,Solar,2016-09-01,NRIS
+Company 132,withdrawn,2014-03-31,,,Clark,80.0,,Solar,2016-09-01,NRIS
+Company 134,withdrawn,2014-09-16,,,Clark,50.0,,Solar,2016-09-02,NRIS
+Company 135,withdrawn,2014-09-16,,,Clark,50.0,,Solar,2017-04-01,NRIS
+Company 136,withdrawn,2014-09-16,,,Clark,100.0,,Solar,2016-09-01,NRIS
+Company 137,withdrawn,2014-09-16,,,Clark,100.0,,Solar,2016-09-01,NRIS
+Company 138,operational,2014-09-25,,IA Executed,Clark,150.0,,Solar,2023-05-29,NRIS
+Company 139,operational,2014-09-29,,IA Executed,Clark,100.0,,Solar,2020-06-01,NRIS
+Company 140,active,2014-09-30,,IA Executed,Clark,100.0,,Solar,2025-03-01,NRIS/ERIS
+Company 141,withdrawn,2013-04-18,,,Clark,20.0,,Solar,2015-12-31,NRIS/ERIS
+Company 142,withdrawn,2013-04-18,,,Clark,20.0,,Solar,2015-12-31,NRIS/ERIS
+Company 143,withdrawn,2015-01-07,,,Clark,100.0,,Solar,2017-10-02,NRIS
+Company 144,operational,2015-03-27,,IA Executed,Clark,300.0,,Solar,2018-11-18,NRIS
+Company 145,withdrawn,2015-09-30,,,Clark,80.0,,Solar,2018-11-01,NRIS/ERIS
+Company 146,withdrawn,2015-11-06,,,Clark,100.0,,Solar,2019-09-01,NRIS
+Company 147,active,2016-03-28,,IA Executed,Clark,82.32,,Solar,2025-03-01,NRIS/ERIS
+Company 148,withdrawn,2016-03-30,,,Clark,440.0,,Solar,2018-06-30,NRIS/ERIS
+Company 149,withdrawn,2016-03-30,,,Clark,126.42,,Solar,2019-03-01,NRIS/ERIS
+Company 151,operational,2017-03-27,,IA Executed,Clark,440.0,,Solar,2023-11-01,NRIS/ERIS
+Company 152,withdrawn,2017-03-30,,,Clark,255.0,,Solar,2020-09-15,NRIS
+Company 153,operational,2017-03-31,,IA Executed,Clark,250.0,,Solar,2021-03-01,NRIS/ERIS
+Company 154,withdrawn,2017-06-21,,,Clark,1.5,,Solar,2018-05-01,NRIS
+Company 156,operational,2017-09-29,,IA Executed,Clark,300.0,,Solar,2021-06-21,NRIS/ERIS
+Company 157,withdrawn,2018-03-27,,,Lincoln,1000.0,,Solar,2020-09-30,NRIS/ERIS
+Company 158,withdrawn,2018-03-27,,,Clark,117.0,,Solar,2020-09-30,NRIS/ERIS
+Company 162,withdrawn,2018-03-30,,,Clark,99.0,,Solar,2021-11-30,NRIS/ERIS
+Company 163,withdrawn,2018-04-26,,,Clark,200.0,,Solar+Battery,2020-09-01,NRIS
+Company 165,active,2018-09-17,,IA Executed,Clark,300.0,,Solar+Battery,2026-09-01,NRIS/ERIS
+Company 166,active,2018-09-20,,IA Executed,Clark,200.0,,Solar+Battery,2026-03-01,NRIS
+Company 167,withdrawn,2018-09-20,,,Clark,200.0,,Solar+Battery,2022-12-01,NRIS
+Company 168,active,2018-09-26,,IA Executed,Clark,150.0,,Solar+Battery,2026-03-01,NRIS
+Company 169,withdrawn,2018-09-26,,,Clark,150.0,,Solar+Battery,2020-04-01,NRIS
+Company 170,suspended,2018-09-26,,,Clark,250.0,,Solar,2023-06-01,NRIS/ERIS
+Company 171,withdrawn,2018-09-28,,,Clark,100.0,,Solar+Battery,2021-10-01,NRIS/ERIS
+Company 172,operational,2018-11-30,,IA Executed,Clark,250.0,,Solar+Battery,2023-11-01,NRIS/ERIS
+Company 173,suspended,2018-11-30,,,Clark,350.0,,Solar+Battery,2024-09-01,NRIS/ERIS
+Company 174,active,2019-03-22,,IA Executed,Clark,100.0,,Solar+Battery,2023-05-01,NRIS/ERIS
+Company 176,withdrawn,2019-03-29,,,Clark,80.0,,Solar,2023-09-30,NRIS/ERIS
+Company 177,withdrawn,2019-03-29,,,Clark,350.0,,Solar,2023-09-30,NRIS/ERIS
+Company 178,withdrawn,2019-09-25,,,Clark,250.0,,Solar+Battery,2022-06-01,NRIS/ERIS
+Company 179,withdrawn,2019-09-25,,,Clark,250.0,,Solar+Battery,2022-06-01,NRIS/ERIS
+Company 180,withdrawn,2019-09-25,,,Clark,425.0,,Solar+Battery,2022-06-01,NRIS/ERIS
+Company 181,active,2019-09-25,,IA Executed,Clark,200.0,,Solar+Battery,2028-01-01,NRIS/ERIS
+Company 186,withdrawn,2019-09-26,,,Clark,100.0,,Solar+Battery,2022-06-01,NRIS/ERIS
+Company 188,withdrawn,2019-09-30,,,Clark,300.0,,Solar+Battery,2022-11-30,NRIS/ERIS
+Company 189,suspended,2020-02-05,,,Clark,300.0,,Solar+Battery,2025-03-31,NRIS
+Company 191,suspended,2020-08-28,,,Clark,425.0,,Solar+Battery,2022-06-01,NRIS
+Company 192,active,2020-09-22,,IA Executed,Clark,200.0,,Solar+Battery,2024-06-30,NRIS
+Company 193,active,2021-03-24,,IA Executed,Clark,57.0,,Solar+Battery,2026-03-31,NRIS/ERIS
+Company 194,active,2021-03-26,,IA Executed,Clark,400.0,,Solar+Battery,2023-11-01,NRIS/ERIS
+Company 195,active,2021-03-26,,IA Executed,Clark,275.0,,Solar+Battery,2023-11-01,NRIS/ERIS
+Company 196,withdrawn,2021-03-05,,,Clark,200.0,,Solar+Battery,2024-06-01,NRIS/ERIS
+Company 200,suspended,2021-09-28,,,Clark,600.0,,Solar+Battery,2029-05-01,NRIS
+Company 201,suspended,2021-09-28,,,Clark,600.0,,Solar+Battery,2029-05-01,NRIS
+Company 207,suspended,2021-09-30,,,Clark,200.0,,Solar+Battery,2025-04-29,NRIS/ERIS
+Company 208,suspended,2021-09-30,,,Clark,200.0,,Solar+Battery,2025-04-29,NRIS/ERIS
+Company 209,suspended,2021-09-30,,,Clark,100.0,,Solar+Battery,2029-05-01,NRIS/ERIS
+Company 214,withdrawn,2022-03-24,,,Clark,300.0,,Solar+Battery,2026-03-01,NRIS/ERIS
+Company 215,withdrawn,2022-03-24,,,Clark,150.0,,Solar+Battery,2026-03-01,NRIS/ERIS
+Company 218,suspended,2023-03-28,,,Clark,460.0,,Solar+Battery,2029-05-01,NRIS/ERIS
+Company 224,suspended,2022-08-11,,,Clark,600.0,,Solar+Gas+Battery,2030-12-31,NRIS/ERIS
+Company 225,suspended,2022-09-27,,,Clark,300.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company 229,withdrawn,2022-09-28,,,Clark,250.0,,Solar+Battery,2026-04-01,NRIS/ERIS
+Company 232,withdrawn,2022-09-29,,,Clark,200.0,,Solar+Battery,2026-05-01,NRIS/ERIS
+Company 234,withdrawn,2023-01-09,,,Nye,540.0,,Solar+Battery,2026-12-01,NRIS/ERIS
+Company 235,withdrawn,2023-01-09,,,Nye,370.0,,Solar+Battery,2026-12-01,NRIS/ERIS
+Company 236,withdrawn,2023-01-09,,,Nye,600.0,,Solar+Battery,2026-12-01,NRIS/ERIS
+Company 238,active,2023-01-19,,In Progress (unknown study),Nye,1000.0,,Solar+Battery,2028-09-01,NRIS/ERIS
+Company 239,withdrawn,2023-01-26,,,Nye,500.0,,Solar+Battery,2026-09-01,NRIS/ERIS
+Company 240,withdrawn,2023-01-26,,,Nye,1000.0,,Solar+Battery,2026-09-01,NRIS/ERIS
+Company 245,withdrawn,2023-03-22,,,Nye,600.0,,Solar+Battery,2030-11-30,NRIS/ERIS
+Company 246,withdrawn,2023-03-22,,,Nye,400.0,,Solar+Battery,2030-11-30,NRIS/ERIS
+Company 247,withdrawn,2023-03-22,,,Nye,500.0,,Solar+Battery,2027-03-01,NRIS/ERIS
+Company 249,withdrawn,2023-03-28,,,Clark,250.0,,Solar+Battery,2026-06-01,NRIS/ERIS
+Company 253,active,2023-06-01,,In Progress (unknown study),Clark,169.0,,Solar+Battery,2029-05-01,NRIS/ERIS
+Company 254,active,2023-09-25,,In Progress (unknown study),Nye,600.0,,Solar+Battery,2026-08-30,NRIS
+Company 255,active,2023-09-25,,In Progress (unknown study),Nye,600.0,,Solar+Battery,2027-09-01,NRIS
+Company 256,active,2023-09-25,,In Progress (unknown study),Nye,500.0,,Solar+Battery,2029-08-31,NRIS/ERIS
+Company 259,withdrawn,2023-09-29,,,Nye,500.0,,Solar+Battery,2027-08-01,NRIS/ERIS
+Company 79,operational,2009-08-20,,IA Executed,Clark,92.0,,Solar,2022-06-01,NRIS
+Company 80,withdrawn,2009-09-23,,,Clark,50.0,,Solar,2010-11-01,NRIS
+Company 81,operational,2009-09-23,,IA Executed,Clark,50.0,,Solar,2012-03-27,NRIS
+Company 82,operational,2009-09-28,,IA Executed,Clark,5.0,,Solar,2016-09-30,NRIS
+Company 83,withdrawn,2009-10-02,,,Clark,50.0,,Solar,2011-12-01,NRIS
+Company 84,withdrawn,2009-10-02,,,Clark,20.0,,Solar,2013-02-15,NRIS
+Company 85,withdrawn,2009-11-10,,,Clark,2.7,,Solar,2012-01-01,NRIS
+Company 86,operational,2010-02-05,,IA Executed,Clark,5.0,,Solar,2011-05-01,NRIS
+Company 87,withdrawn,2010-02-17,,,Clark,6.0,,Solar,2011-03-13,NRIS/ERIS
+Company 89,operational,2010-03-09,,IA Executed,Clark,10.0,,Solar,2012-08-01,NRIS
+Company 90,withdrawn,2010-03-23,,,Lincoln,100.0,,Solar,2012-10-31,NRIS
+Company 91,withdrawn,2010-04-06,,,Clark,55.0,,Solar,2011-09-01,NRIS
+Company 92,withdrawn,2010-04-02,,,Clark,22.0,,Solar,2011-11-15,NRIS/ERIS
+Company 93,withdrawn,2010-04-14,,,Clark,20.0,,Solar,2012-01-01,NRIS/ERIS
+Company 94,withdrawn,2010-04-16,,,Clark,20.0,,Solar,2012-02-28,NRIS/ERIS
+Company 95,withdrawn,2010-04-20,,,Clark,20.0,,Solar,2011-12-15,NRIS/ERIS
+Company 96,withdrawn,2010-09-09,,,Clark,350.0,,Solar,2012-06-01,ERIS
+Company 97,withdrawn,2010-10-25,,,Clark,50.0,,Solar,2012-12-01,ERIS
+Company 98,withdrawn,2010-12-03,,,Clark,50.0,,Solar,2016-03-31,NRIS
+Company 99,withdrawn,2010-12-20,,,Clark,20.0,,Solar,2012-02-28,NRIS/ERIS
+Company EU,withdrawn,2010-04-14,,,Lincoln,35.0,,Solar,2022-11-01,NRIS
+Company FK,withdrawn,2011-04-14,,,White Pine,200.0,,Solar+Wind,2015-11-01,NRIS/ERIS
+Company FX,withdrawn,2013-12-05,,,Churchill,20.0,,Solar,2020-02-01,NRIS/ERIS
+Company GE,withdrawn,2015-03-04,,,Nye,50.0,,Solar,2016-09-01,NRIS
+Company GF,withdrawn,2015-03-16,,,Nye,20.0,,Solar,2017-07-01,NRIS
+Company GK,operational,2015-03-16,,IA Executed,Churchill,20.0,,Solar,2018-04-26,NRIS/ERIS
+Company GL,withdrawn,2015-03-18,,,Pershing,70.0,,Solar,2024-08-15,NRIS
+Company GM,withdrawn,2015-03-20,,,Churchill,20.0,,Solar,2017-10-31,NRIS/ERIS
+Company GN,withdrawn,2015-03-25,,,Pershing,60.0,,Solar,2017-09-30,NRIS
+Company GO,withdrawn,2015-03-25,,,Lyon,60.0,,Solar,2016-12-31,NRIS/ERIS
+Company GR,operational,2015-03-31,,IA Executed,Washoe,60.0,,Solar,2016-08-01,NRIS
+Company GS,withdrawn,2015-04-03,,,Douglas,20.0,,Solar,2016-12-31,NRIS
+Company GU,operational,2015-09-29,,IA Executed,Washoe,200.0,,Solar+Battery,2021-12-16,NRIS
+Company GV,operational,2015-09-29,,IA Executed,Lander,101.0,,Solar,2016-12-05,NRIS
+Company GY,withdrawn,2015-09-30,,,Lyon,100.0,,Solar,2017-09-01,NRIS
+Company GZ,withdrawn,2015-09-30,,,Lyon,100.0,,Solar,2018-07-06,NRIS
+Company HB,withdrawn,2016-03-28,,,Pershing,70.0,,Solar,2024-08-15,NRIS
+Company HH,withdrawn,2016-09-15,,,Pershing,50.0,,Solar,2020-05-01,NRIS
+Company HI,withdrawn,2016-09-22,,,Nye,100.0,,Solar,2018-09-30,NRIS
+Company HK,active,2016-09-28,,IA Executed,Lander,70.0,,Solar,2027-10-15,NRIS
+Company HL,active,2017-03-20,,IA Executed,Lander,100.0,,Solar,2023-09-01,NRIS
+Company HM,operational,2017-03-30,,IA Executed,Washoe,100.0,,Solar,2021-12-29,NRIS
+Company HP,active,2017-09-27,,IA Executed,Lander,79.0,,Solar,2027-10-15,NRIS
+Company HQ,suspended,2017-09-27,,,Pershing,240.0,,Solar+Battery,2024-08-01,NRIS/ERIS
+Company HR,withdrawn,2017-09-28,,,Lyon,100.0,,Solar,2021-06-30,NRIS
+Company HX,withdrawn,2017-09-28,,,Washoe,25.0,,Solar,2020-05-01,NRIS
+Company HY,withdrawn,2017-09-29,,,Lander,200.0,,Solar,2019-11-01,NRIS
+Company HZ,withdrawn,2017-09-29,,,Humboldt,120.0,,Solar+Battery,2020-09-30,NRIS
+Company IA,active,2017-12-14,,IA Executed,Washoe,120.0,,Solar,2024-06-30,NRIS/ERIS
+Company IB,withdrawn,2018-03-15,,,Lander,100.0,,Solar,2020-06-30,NRIS
+Company IC,withdrawn,2018-03-15,,,Washoe,200.0,,Solar,2020-06-30,NRIS
+Company ID,withdrawn,2018-03-15,,,Lander,350.0,,Solar+Battery,2020-06-30,NRIS
+Company IF,active,2018-03-19,,IA Executed,Humboldt,350.0,,Solar,2026-02-01,NRIS
+Company IG,active,2018-03-19,,IA Executed,Humboldt,150.0,,Solar,2023-09-01,NRIS/ERIS
+Company IH,active,2018-03-19,,IA Executed,Pershing,80.0,,Solar,2021-06-01,NRIS/ERIS
+Company II,withdrawn,2018-03-23,,,Pershing,50.0,,Solar,2024-08-15,NRIS
+Company IJ,withdrawn,2018-03-26,,,Pershing,255.0,,Solar+Battery,2021-06-15,NRIS
+Company IK,withdrawn,2018-03-28,,,Humboldt,120.0,,Solar+Battery,2020-09-01,NRIS/ERIS
+Company IL,active,2018-03-29,,IA Executed,Washoe,200.0,,Solar+Battery,2027-02-01,NRIS
+Company IM,withdrawn,2018-03-29,,,Washoe,80.0,,Solar+Battery,2020-08-01,NRIS
+Company IO,withdrawn,2018-03-30,,,Humboldt,150.0,,Solar,2020-10-01,NRIS/ERIS
+Company IP,withdrawn,2018-04-25,,,Lyon,20.0,,Solar+Battery,2021-03-31,NRIS
+Company IS,withdrawn,2018-09-20,,,Douglas,100.0,,Solar+Battery,2022-12-01,NRIS
+Company IT,withdrawn,2019-09-21,,,White Pine,120.0,,Solar+Battery,2022-09-30,NRIS/ERIS
+Company IU,withdrawn,2018-09-21,,,Lander,200.0,,Solar+Battery,2022-09-30,NRIS/ERIS
+Company IV,withdrawn,2018-09-21,,,Lander,200.0,,Solar+Battery,2022-09-30,NRIS/ERIS
+Company IY,withdrawn,2018-09-21,,,Pershing,350.0,,Solar,2021-11-30,NRIS/ERIS
+Company JB,withdrawn,2018-09-25,,,Churchill,100.0,,Solar+Battery,2021-10-01,NRIS/ERIS
+Company JC,withdrawn,2018-09-26,,,Humboldt,250.0,,Solar+Battery,2021-10-01,NRIS/ERIS
+Company JD,withdrawn,2018-09-26,,,Humboldt,70.0,,Solar+Battery,2021-10-15,NRIS/ERIS
+Company JE,active,2018-09-26,,IA Executed,Churchill,125.0,,Solar+Battery,2027-12-01,NRIS/ERIS
+Company JH,withdrawn,2018-09-27,,,Washoe,200.0,,Solar+Battery,2020-04-01,NRIS
+Company JI,active,2018-09-27,,IA Executed,Washoe,400.0,,Solar+Battery,2023-12-31,NRIS
+Company JJ,withdrawn,2018-09-28,,,Lander,400.0,,Solar+Battery,2021-06-01,NRIS/ERIS
+Company JK,active,2018-09-28,,IA Executed,Churchill,500.0,,Solar+Battery,2027-06-01,NRIS/ERIS
+Company JL,withdrawn,2018-09-28,,,Humboldt,400.0,,Solar+Battery,2021-06-01,NRIS/ERIS
+Company JM,withdrawn,2018-09-28,,,Humboldt,300.0,,Solar+Battery,2021-09-01,NRIS/ERIS
+Company JN,withdrawn,2018-09-28,,,Churchill,175.0,,Solar+Battery,2021-09-01,NRIS/ERIS
+Company JO,withdrawn,2018-09-28,,,Humboldt,100.0,,Solar+Battery,2021-09-01,NRIS/ERIS
+Company JQ,withdrawn,2018-09-28,,,Lander,100.0,,Solar+Battery,2021-10-01,NRIS/ERIS
+Company JR,withdrawn,2019-02-28,,,Lander,40.0,,Solar+Battery,2021-11-01,NRIS/ERIS
+Company JS,withdrawn,2019-03-18,,,Pershing,100.0,,Solar+Battery,2021-09-01,NRIS/ERIS
+Company JT,withdrawn,2019-03-18,,,Pershing,300.0,,Solar+Battery,2021-09-01,NRIS/ERIS
+Company JU,withdrawn,2019-03-25,,,Eureka,300.0,,Solar+Battery,2023-06-30,NRIS
+Company JX,suspended,2019-09-23,,,Pershing,340.0,,Solar+Battery,2023-03-01,NRIS/ERIS
+Company JY,withdrawn,2019-09-23,,,Lassen,250.0,,Solar+Battery,2023-03-01,NRIS/ERIS
+Company JZ,withdrawn,2019-09-24,,,Lander,100.0,,Solar+Battery,2022-11-30,NRIS/ERIS
+Company KA,withdrawn,2019-09-25,,,Mineral,100.0,,Solar+Battery,2022-11-01,NRIS/ERIS
+Company KB,withdrawn,2019-09-27,,,Washoe,500.0,,Solar+Battery,2022-11-30,NRIS
+Company KE,withdrawn,2019-09-30,,,Churchill,300.0,,Solar+Battery,2022-11-30,NRIS/ERIS
+Company KF,withdrawn,2019-10-15,,,Pershing,450.0,,Solar+Battery,2022-11-15,NRIS
+Company KK,operational,2020-02-21,,IA Executed,Eureka,100.0,,Solar+Battery,2023-09-01,NRIS
+Company KL,operational,2020-02-21,,IA Executed,Eureka,100.0,,Solar,2023-09-01,NRIS
+Company KM,withdrawn,2020-03-04,,,Nye,100.0,,Solar+Battery,2023-06-30,NRIS/ERIS
+Company KN,active,2020-08-28,,IA Executed,Humboldt,250.0,,Solar+Battery,2024-06-01,NRIS
+Company KP,withdrawn,2020-09-02,,,Pershing,250.0,,Solar+Battery,2023-11-01,NRIS
+Company KQ,withdrawn,2020-09-22,,,Pershing,360.0,,Solar+Battery,2026-06-03,NRIS
+Company KR,active,2020-09-22,,IA Executed,White Pine,600.0,,Solar+Wind+Battery,2028-12-31,NRIS
+Company KT,withdrawn,2020-09-23,,,Lander,91.0,,Solar+Battery,2023-01-01,NRIS
+Company KU,active,2020-09-23,,IA Executed,Lyon,400.0,,Solar+Battery,2025-04-15,NRIS
+Company KV,withdrawn,2020-09-23,,,Storey,250.0,,Solar+Battery,2022-08-01,NRIS
+Company KX,withdrawn,2020-09-29,,,White Pine,175.0,,Solar,2028-12-01,NRIS
+Company LA,withdrawn,2021-03-16,,,Storey,100.0,,Solar+Battery,2022-08-01,NRIS/ERIS
+Company LC,suspended,2021-03-29,,,Lander,200.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LD,suspended,2021-03-29,,,Lander,200.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LE,suspended,2021-03-29,,,Pershing,200.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LG,active,2021-03-31,,IA Executed,Lyon,200.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LJ,withdrawn,2021-03-18,,,White Pine,200.0,,Solar+Battery,2025-06-01,NRIS/ERIS
+Company LK,active,2021-03-31,,IA Executed,Lyon,200.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LL,suspended,2021-03-31,,,Pershing,300.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LP,active,2021-09-24,,IA Executed,Lyon,400.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LQ,withdrawn,2021-09-24,,,Washoe,300.0,,Solar+Battery,2024-09-01,NRIS/ERIS
+Company LU,active,2021-09-28,,IA Executed,Mineral,700.0,,Solar+Battery,2029-12-31,NRIS
+Company LW,suspended,2021-09-29,,,Mineral,550.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LX,suspended,2021-09-29,,,Mineral,400.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company LY,suspended,2021-09-29,,,Eureka,200.0,,Solar+Battery,2025-07-01,NRIS/ERIS
+Company LZ,suspended,2021-09-29,,,Eureka,200.0,,Solar+Battery,2025-07-01,NRIS/ERIS
+Company MA,active,2021-09-29,,IA Executed,White Pine,300.0,,Solar+Battery,2028-12-31,NRIS/ERIS
+Company MB,active,2021-09-29,,IA Executed,White Pine,300.0,,Solar+Battery,2028-12-31,NRIS/ERIS
+Company MC,withdrawn,2021-09-29,,,Lyon,200.0,,Solar+Battery,2026-10-01,NRIS/ERIS
+Company MD,withdrawn,2021-09-29,,,Lyon,200.0,,Solar+Battery,2026-10-01,NRIS/ERIS
+Company ME,suspended,2021-09-30,,,Lyon,500.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company MF,withdrawn,2021-09-30,,,Humboldt,500.0,,Solar+Battery,2024-09-01,NRIS/ERIS
+Company MG,active,2021-09-30,,IA Executed,Humboldt,170.0,,Solar+Battery,2023-10-01,NRIS/ERIS
+Company MH,active,2021-09-30,,IA Executed,Churchill,300.0,,Solar+Battery,2024-09-01,NRIS
+Company MI,active,2021-09-30,,IA Executed,Churchill,700.0,,Solar+Battery,2024-09-01,NRIS
+Company MJ,suspended,2021-09-30,,,Lyon,300.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company MK,suspended,2021-09-30,,,Lyon,200.0,,Solar+Battery,2029-12-31,NRIS/ERIS
+Company MN,active,2021-12-21,,IA Executed,Lyon,1.3,,Solar+Geothermal,2022-06-01,ERIS
+Company MO,withdrawn,2022-02-28,,,Nye,100.0,,Solar+Battery,2023-10-31,NRIS/ERIS
+Company MQ,withdrawn,2022-03-24,,,Washoe,150.0,,Solar+Battery,2022-10-31,NRIS/ERIS
+Company MT,suspended,2022-03-25,,,White Pine,300.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company MU,suspended,2022-03-25,,,White Pine,300.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company MW,active,2022-03-28,,IA Executed,White Pine,400.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company NB,suspended,2022-03-29,,,White Pine,350.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company NC,suspended,2022-03-29,,,Washoe,600.0,,Solar+Battery,2030-12-31,NRIS
+Company ND,suspended,2022-03-29,,,Lander,300.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company NE,withdrawn,2022-03-29,,,Humbolt,100.0,,Solar+Battery,2025-01-31,NRIS/ERIS
+Company NF,withdrawn,2022-03-29,,,Humbolt,100.0,,Solar+Battery,2025-03-31,NRIS/ERIS
+Company NG,withdrawn,2022-03-29,,,Humboldt,100.0,,Solar+Battery,2025-01-31,NRIS/ERIS
+Company NI,withdrawn,2022-03-29,,,Churchill,250.0,,Solar+Battery,2025-06-30,NRIS/ERIS
+Company NK,withdrawn,2022-03-30,,,Lyon,200.0,,Solar+Battery,2026-06-01,NRIS/ERIS
+Company NN,withdrawn,2022-03-31,,,Storey,500.0,,Solar+Battery,2025-12-31,NRIS/ERIS
+Company NP,suspended,2022-03-31,,,Pershing,480.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company NQ,suspended,2022-08-11,,,White Pine,600.0,,Solar+Gas+Battery,2025-09-01,NRIS/ERIS
+Company NR,active,2022-09-07,,IA Executed,Lassen,250.0,,Solar,2030-12-31,NRIS/ERIS
+Company NS,suspended,2022-09-22,,,Eureka,300.0,,Solar+Battery,2029-11-15,NRIS/ERIS
+Company NU,suspended,2022-09-22,,,White Pine,600.0,,Solar+Battery,2029-11-15,NRIS/ERIS
+Company NV,suspended,2022-09-27,,,Humboldt,600.0,,Solar+Gas+Battery,2030-12-31,NRIS/ERIS
+Company NW,suspended,2022-09-27,,,White Pine,600.0,,Solar+Gas+Battery,2025-09-01,NRIS/ERIS
+Company NX,suspended,2022-09-27,,,White Pine,600.0,,Solar+Gas+Battery,2025-09-01,NRIS/ERIS
+Company NY,withdrawn,2022-09-28,,,Lander,150.0,,Solar+Battery,2024-12-01,NRIS/ERIS
+Company OA,suspended,2022-09-29,,,Humboldt,350.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company OB,suspended,2022-09-29,,,Churchill,200.0,,Solar+Battery,2030-12-31,NRIS/ERIS
+Company OC,withdrawn,2022-09-29,,,Lander,30.0,,Solar+Battery,2026-09-01,NRIS/ERIS
+Company OD,withdrawn,2022-09-29,,,Lyon,200.0,,Solar+Battery,2026-05-01,NRIS/ERIS
+Company OE,withdrawn,2022-11-03,,,Humboldt,100.0,,Solar+Battery,2026-03-31,NRIS/ERIS
+Company OF,suspended,2023-01-09,,,Lander,450.0,,Solar+Battery,2028-12-01,NRIS/ERIS
+Company OG,withdrawn,2023-01-09,,,Lander,550.0,,Solar+Battery,2028-12-01,NRIS/ERIS
+Company OH,withdrawn,2023-01-09,,,Lander,300.0,,Solar+Battery,2028-12-01,NRIS/ERIS
+Company OI,active,2023-01-09,,In Progress (unknown study),Esmeralda,380.0,,Solar+Battery,2026-12-01,NRIS/ERIS
+Company OJ,active,2023-01-09,,In Progress (unknown study),Esmeralda,200.0,,Solar+Battery,2026-12-01,NRIS/ERIS
+Company OK,withdrawn,2023-01-09,,,Esmeralda,420.0,,Solar+Battery,2026-12-01,NRIS/ERIS
+Company OL,withdrawn,2023-01-10,,,Esmeralda,500.0,,Solar+Battery,2028-10-15,NRIS/ERIS
+Company OM,withdrawn,2023-01-10,,,Esmeralda,500.0,,Solar+Battery,2028-10-15,NRIS/ERIS
+Company ON,withdrawn,2023-01-10,,,Esmeralda,500.0,,Solar+Battery,2028-10-15,NRIS/ERIS
+Company OP,suspended,2023-01-10,,,Lander,500.0,,Solar+Battery,2035-12-31,NRIS/ERIS
+Company OQ,withdrawn,2023-01-10,,,Lander,500.0,,Solar+Battery,2035-12-31,NRIS/ERIS
+Company OR,withdrawn,2023-01-10,,,Lander,500.0,,Solar+Battery,2035-12-31,NRIS/ERIS
+Company OT,suspended,2023-01-10,,,Lander,600.0,,Solar+Battery,2027-12-31,NRIS/ERIS
+Company OU,suspended,2023-01-10,,,Lander,400.0,,Solar+Battery,2027-12-31,NRIS/ERIS
+Company OV,suspended,2023-01-17,,,Lyon,500.0,,Solar+Battery,2028-11-01,NRIS/ERIS
+Company OX,suspended,2023-01-17,,,Lyon,500.0,,Solar+Battery,2028-11-01,NRIS/ERIS
+Company OZ,withdrawn,2023-01-19,,,Esmeralda,1000.0,,Solar+Battery,2028-09-01,NRIS/ERIS
+Company PA,withdrawn,2023-01-26,,,Esmeralda,500.0,,Solar+Battery,2026-09-01,NRIS/ERIS
+Company PB,withdrawn,2023-01-26,,,Esmeralda,1000.0,,Solar+Battery,2026-09-01,NRIS/ERIS
+Company PC,withdrawn,2023-01-26,,,Lander,500.0,,Solar+Battery,2028-09-01,NRIS/ERIS
+Company PF,withdrawn,2023-02-06,,,Elko,460.0,,Solar+Battery,2026-01-01,NRIS/ERIS
+Company PG,withdrawn,2023-03-13,,,White Pine,100.0,,Solar+Battery,2025-09-15,NRIS
+Company PI,withdrawn,2022-03-16,,,Humboldt,500.0,,Solar+Battery,2029-01-01,NRIS/ERIS
+Company PK,active,2022-03-22,,In Progress (unknown study),Esmeralda,500.0,,Solar+Battery,2027-03-01,NRIS/ERIS
+Company PM,withdrawn,2023-03-23,,,Esmeralda,1500.0,,Solar+Battery,2027-10-29,NRIS/ERIS
+Company PN,withdrawn,2023-03-23,,,Lander,450.0,,Solar+Battery,2026-05-31,NRIS/ERIS
+Company PO,active,2023-03-24,,In Progress (unknown study),Eureka,140.0,,Solar+Battery,2025-09-15,NRIS
+Company PP,withdrawn,2023-03-27,,,Eureka,350.0,,Solar+Battery,2025-09-15,NRIS
+Company PQ,active,2023-03-28,,In Progress (unknown study),Esmeralda,200.0,,Solar+Battery,2026-12-31,NRIS/ERIS
+Company PR,active,2023-03-28,,In Progress (unknown study),Esmeralda,300.0,,Solar+Battery,2026-12-31,NRIS/ERIS
+Company PS,withdrawn,2023-03-28,,,Esmeralda,500.0,,Solar+Battery,2027-04-30,NRIS/ERIS
+Company PT,withdrawn,2023-03-28,,,Esmeralda,500.0,,Solar+Battery,2028-10-31,NRIS/ERIS
+Company PU,withdrawn,2023-03-28,,,Humboldt,400.0,,Solar+Battery,2027-06-01,NRIS/ERIS
+Company PW,withdrawn,2023-03-29,,,Esmeralda,400.0,,Solar+Battery,2028-06-01,NRIS/ERIS
+Company PX,withdrawn,2023-03-29,,,Esmeralda,500.0,,Solar+Battery,2028-03-01,NRIS/ERIS
+Company PY,withdrawn,2023-03-29,,,White Pine,200.0,,Solar+Battery,2027-06-15,NRIS/ERIS
+Company QA,withdrawn,2023-03-30,,,Lander,200.0,,Solar+Battery,2026-09-30,NRIS
+Company QB,withdrawn,2023-03-17,,,Pershing,300.0,,Solar+Battery,2027-01-15,NRIS/ERIS
+Company QC,active,2023-03-23,,In Progress (unknown study),Pershing,200.0,,Solar+Battery,2026-01-15,NRIS/ERIS
+Company QD,withdrawn,2023-04-27,,,White Pine,200.0,,Solar+Battery,2026-10-01,NRIS
+Company QE,withdrawn,2023-05-02,,,Lyon,200.0,,Solar+Battery,2026-10-01,NRIS
+Company QO,withdrawn,2023-10-11,,,Churchill,20.0,,Solar,2025-01-05,ERIS
+Company QR,withdrawn,2024-03-21,,,Washoe,500.0,,Solar+Battery,2028-09-01,NRIS/ERIS
+Company QS,withdrawn,2024-03-26,,,Mineral,1500.0,,Solar+Battery,2028-09-01,NRIS/ERIS
+Company QT,withdrawn,2024-03-26,,,Washoe,150.0,,Solar+Battery,2027-09-01,NRIS/ERIS
+Company QU,withdrawn,2024-03-26,,,Washoe,150.0,,Solar+Battery,2027-09-01,NRIS/ERIS
+Company QV,withdrawn,2024-03-28,,,Washoe,1000.0,,Solar+Battery,2029-11-01,NRIS/ERIS
+Company QX,active,2024-03-28,,In Progress (unknown study),Churchill,240.0,,Solar+Battery,2028-11-15,NRIS/ERIS
+Company QY,withdrawn,2024-03-28,,,Churchill,500.0,,Solar+Battery,2028-11-15,NRIS/ERIS
+Company RC,withdrawn,2025-03-25,,,Washoe,20.0,,Solar,2026-09-01,ERIS

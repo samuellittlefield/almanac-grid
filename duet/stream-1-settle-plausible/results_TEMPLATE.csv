@@ -1,0 +1,2 @@
+cse_nr,project,queue_id,verdict,evidence,source_link,confidence,correct_queue_id,blm_status_now,checked_on,notes
+NVNV000000000,Example Solar (example row; delete),KX@NVE,LIKELY,"PUCN New Proposed Generation list names Example Solar LLC at Ft. Churchill 345 kV, 400 MW, matching queue KX; no doc names the queue number",https://example.org/source,medium,,Pending; no NOI found,2026-12-09,example only
