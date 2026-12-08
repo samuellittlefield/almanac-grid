@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "path.html" import path_mini %}
-{% block title %}Almanac Grid · BLM solar permitting{% endblock %}
+{% block title %}Almanac Grid · Gate 1, the land permit: how long BLM takes{% endblock %}
 {% block description %}How long the Bureau of Land Management takes to decide solar, wind, geothermal, transmission and pipeline applications, 2016 to {{ as_of.strftime('%B %Y') }}. Free, from public BLM records.{% endblock %}
 {% block css %}
 .key { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
@@ -64,11 +64,11 @@
   <aside class="here" aria-label="Where this page fits">
     {{ path_mini([1], root) }}
     <div>
-      <p>This page covers gate 1 on <a href="{{ root }}#path">the path to power</a>: the {{ term('land_permit', 'land permit') }}. Gates 2 and 3 are on <a href="{{ root }}grid/">The grid</a>.</p>
+      <p>Gate 1 of three on <a href="{{ root }}#path">the path to power</a>: the {{ term('land_permit', 'land permit') }}. Next: <a href="{{ root }}queue/">grid connection</a> and <a href="{{ root }}transmission/">transmission</a>.</p>
       <p>It answers one question: how long does {{ term('blm', 'BLM') }} take to decide whether a solar project can use federal land?</p>
     </div>
   </aside>
-  <p class="kicker">Federal permitting decisions · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
+  <p class="kicker">Gate 1, land permit · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
   <h1>How long BLM takes to decide solar right-of-way applications</h1>
   <p class="lede">Of solar applications filed with the Bureau of Land Management in {{ lead.early.first }}–{{ lead.early.last }}, {{ lead.early.pct|pct }} were decided within 12 months. Of those filed in {{ lead.late.first }}–{{ lead.late.last }}, {{ lead.late.pct|pct }} were.</p>
   <p class="sub">Solar right-of-way applications on BLM land, from public agency records. Wind, transmission, pipelines and geothermal leases appear near the end of the page for comparison.</p>
@@ -80,7 +80,7 @@
       <li><strong>Solar and wind denial and withdrawal rates are lower bounds.</strong> BLM closed {{ solar.outcomes.outcome_unclear_pct|pct }} of the solar decisions here, and {{ f.groups[1].outcomes.outcome_unclear_pct|pct }} of the wind decisions, without recording a grant, rejection or withdrawal. Some of those were likely rejections or withdrawals.</li>
       <li><strong>"Decided" means any final disposition:</strong> granted, rejected, withdrawn, or closed. It is not the same as approved.</li>
       <li><strong>The numbers are small.</strong> {{ solar.cohorts|map(attribute='filed')|min }} to {{ solar.cohorts|map(attribute='filed')|max }} solar applications a year, and {{ f.groups[1].cohorts|map(attribute='filed')|min }} to {{ f.groups[1].cohorts|map(attribute='filed')|max }} for wind. A few cases move a year's percentage by several points.</li>
-      <li><strong>{{ term('s1402', '§1402') }} is part of {{ term('baaja', 'BAAJA') }}, which passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law.</strong> The deadline comparison below applies the bill's test to past years. Under the bill only patterns after enactment would count, so these figures are not a finding under it.</li>
+      <li><strong>{{ term('s1402', '§1402') }} of {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</strong> The deadline comparison below applies its test to past years. Only patterns after enactment count under the law, and the first claims can be filed on {{ bill.s1402_first_claims|isodate }}, so these figures are a starting point, not a finding under it.</li>
     </ul>
     <p class="small" style="margin:10px 0 0">Full definitions, sources and exclusions are in <a href="#method">Methodology</a>.</p>
   </section>
@@ -101,7 +101,7 @@
   </figure>
 
   <h2 id="s1402">How many open solar applications are past the §1402 deadline</h2>
-  <p>§1402 is part of BAAJA, which passed the Senate on November 19, 2026, as an amendment to H.R. 2347. It is not law. It would compare, for each project type, the share of applications pending more than 60 days past their deadline with the same share over a lookback period of earlier years. Here the deadline is 1 year from filing, or 2 years for cases with an environmental impact statement (EIS). The chart shows that share for the open queue at the end of each year, next to two baselines. One pools the previous 5 year ends, the introduced text's lookback. The other pools the previous 10 year ends, the lookback in the Senate-passed version (S.Amdt. 6883 to H.R. 2347: “the 10 most recent calendar years”). The data starts in {{ 2016 }}, so {{ as_of.year }} is the only year with a full 10-year window. The gap holds under either lookback.</p>
+  <p>§1402 is one measure of this gate. The law, signed {{ bill.signed|isodate }}, compares, for each project type, the share of applications pending more than 60 days past their deadline with the same share over a lookback period of earlier years. Here the deadline is 1 year from filing, or 2 years for cases with an environmental impact statement (EIS). The chart shows that share for the open queue at the end of each year, next to two baselines. One pools the previous 5 year ends, the introduced text's lookback. The other pools the previous 10 year ends, the lookback in the law as enacted (“the 10 most recent calendar years”; checked against the <a href="{{ bill.enacted_text_url }}">enrolled text</a> {{ bill.enacted_checked|isodate }}). To get a remedy, the enacted text also requires an applicant to show it can build the project, and every other project it has applied for. <a href="{{ root }}stuck/">Stuck projects</a> lists the long-pending solar cases that already hold a signed grid-connection agreement. The data starts in {{ 2016 }}, so {{ as_of.year }} is the only year with a full 10-year window. The gap holds under either lookback.</p>
   {% macro base_ctx(o) %}{{ o.overdue }} of {{ o.open }} open applications overdue.<br>Baseline, 5 years ({{ o.year - 5 }}–{{ o.year - 1 }}): {{ o.baseline|pct }}<br>Baseline, 10 years ({{ o.baseline_10.first }}–{{ o.baseline_10.last }}{% if o.baseline_10.years < 10 %}, the {{ o.baseline_10.years }} available{% endif %}): {{ o.baseline_10.pct|pct }}{% endmacro %}
   <div class="stats">
     <div class="stat"><div class="label">End of {{ lead.overdue_2025.year }}</div><div class="value">{{ lead.overdue_2025.pct|pct }}</div><div class="ctx">{{ base_ctx(lead.overdue_2025) }}</div></div>
@@ -109,7 +109,7 @@
   </div>
   <figure>
     <figcaption><div class="t">Share of open solar applications more than 60 days past deadline</div><div class="d">At year end. Baselines pool the previous 5 or 10 year ends (both first shown for 2021). The data starts in {{ 2016 }}, so before {{ as_of.year }} the 10-year baseline pools only the years since {{ 2016 }}.</div></figcaption>
-    <div class="legend"><span><span class="key s1"></span>Overdue share</span><span><span class="key s2"></span>Baseline, previous 5 years (introduced text)</span><span><span class="key s3"></span>Baseline, previous 10 years (Senate-passed text)</span></div>
+    <div class="legend"><span><span class="key s1"></span>Overdue share</span><span><span class="key s2"></span>Baseline, previous 5 years (introduced text)</span><span><span class="key s3"></span>Baseline, previous 10 years (the enacted lookback)</span></div>
     {{ overdue_chart }}
     <p class="fnote">* {{ as_of.year }} is measured on {{ as_of.strftime('%B %-d') }}, not year end. Only {{ solar.with_review_tier }} of {{ solar.cases }} solar cases have a known review tier; the rest get the 1-year deadline, which counts some EIS-scale projects as overdue a year early.</p>
     <details><summary>Table</summary><div class="tablewrap"><table>
@@ -137,7 +137,7 @@
   <section class="case" id="esmeralda7" aria-labelledby="e7h">
     <h2 id="e7h">Where gates 1 and 3 meet: the Esmeralda 7</h2>
     <p>This is the one case on the site where gate 1, a BLM land permit (still pending), meets gate 3, a new {{ term('transmission_line', 'transmission line') }} (Greenlink West, due in 2027). BLM reviews them separately: the draft environmental review below covers the seven projects, and the line had its own.</p>
-    <p>Seven solar right-of-way applications, filed with BLM between {{ e7.filed_first|isodate }} and {{ e7.filed_last|isodate }}, were planned around the Esmeralda substation on NV Energy's proposed Greenlink West transmission line. BLM's August 2021 release placed them “in the vicinity of the Esmeralda Substation and the proposed 525-kilovolt GreenLink West transmission line.” Each applicant's 2021 plan of development names the substation or the line as its planned connection; one, Smoky Valley, also names existing facilities as an option. All seven sit about 30 miles west of Tonopah, Nevada, in NV Energy's service territory and the NorthernGrid planning region (see <a href="{{ root }}grid/#mapcard">The grid</a>).</p>
+    <p>Seven solar right-of-way applications, filed with BLM between {{ e7.filed_first|isodate }} and {{ e7.filed_last|isodate }}, were planned around the Esmeralda substation on NV Energy's proposed Greenlink West transmission line. BLM's August 2021 release placed them “in the vicinity of the Esmeralda Substation and the proposed 525-kilovolt GreenLink West transmission line.” Each applicant's 2021 plan of development names the substation or the line as its planned connection; one, Smoky Valley, also names existing facilities as an option. All seven sit about 30 miles west of Tonopah, Nevada, in NV Energy's service territory and the NorthernGrid planning region (see <a href="{{ root }}transmission/#mapcard">The grid</a>).</p>
     <p>On {{ e7.as_of|isodate }}, {{ ('all ' ~ e7.pending) if e7.pending == e7.cases|length else (e7.pending ~ ' of the ' ~ e7.cases|length) }} were still pending. On this page's §1402 measure, each has been past its deadline since {{ e7.overdue_years|join('–') }}. BLM's records give {{ 'none of them' if e7.with_review_tier == 0 else e7.with_review_tier ~ ' of them' }} a review tier, so the deadline is 1 year from filing; each would also be past the 2-year EIS deadline, since {{ e7.overdue_years_if_eis|join('–') }}.</p>
     <div class="tablewrap big"><table>
       <thead><tr><th>Project <span class="small">(applicant of record)</span></th><th>BLM case</th><th>Filed</th><th>Status</th><th>Overdue since</th></tr></thead>
@@ -209,7 +209,7 @@
       <li><strong>Decided within 12 months</strong>: a final disposition of any kind within 365 days of the filing date, as a share of all applications filed that year with a filing date, including those still pending.</li>
       <li><strong>Overdue</strong>: open more than 60 days past the deadline. Deadline = filing date plus 2 years for cases with an EIS, plus 1 year otherwise. §1402 counts from a complete application, which these records don't show.</li>
       <li><strong>Baseline, 5 years</strong> for a year: the five previous year-end open queues pooled (total overdue over total open). This is the lookback in §1402's introduced text. First shown for 2021, the first year with five previous year ends in the data.</li>
-      <li><strong>Baseline, 10 years</strong> for a year: the ten previous year-end open queues pooled the same way, using whichever of them exist from {{ 2016 }} on. This is the lookback in the Senate-passed version of §1402 (S.Amdt. 6883, checked on congress.gov November 26, 2026), which compares against “the 10 most recent calendar years.” The data starts in {{ 2016 }}, so {{ as_of.year }} is the only year with a full 10-year window: 2021 pools 5 year ends (the same as its 5-year baseline), 2022 pools 6, and so on to 2025, which pools 9. Shown for the same years as the 5-year baseline.</li>
+      <li><strong>Baseline, 10 years</strong> for a year: the ten previous year-end open queues pooled the same way, using whichever of them exist from {{ 2016 }} on. This is the lookback in §1402 as enacted, which compares against “the 10 most recent calendar years” (first read in the Senate-passed S.Amdt. 6883 on November 26, 2026, and confirmed in the <a href="{{ bill.enacted_text_url }}">enrolled text</a> on {{ bill.enacted_checked|isodate }}). The data starts in {{ 2016 }}, so {{ as_of.year }} is the only year with a full 10-year window: 2021 pools 5 year ends (the same as its 5-year baseline), 2022 pools 6, and so on to 2025, which pools 9. Shown for the same years as the 5-year baseline.</li>
       <li><strong>Status at 36 months</strong>: an application's outcome if BLM decided it within 36 months of its filing date, and "still pending" otherwise. Only applications at least 36 months old on {{ as_of.strftime('%B %-d, %Y') }} count, so every filing period is compared at the same age. One grant is dated before its filing date ({{ s36.decided_before_filing|join(', ') }}); it counts as granted within 36 months.</li>
       <li><strong>Review tier</strong> is known only where an ePlanning project lists the case. Cases without one are treated as non-EIS.</li>
     </ul>

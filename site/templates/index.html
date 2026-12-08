@@ -1,9 +1,8 @@
 {% extends "base.html" %}
 {% from "path.html" import path_full %}
 {% set c = o.completion_pct %}
-{% set cgep = ext.cgep %}
-{% block title %}Almanac Grid · The path to power in the Southwest{% endblock %}
-{% block description %}A new power plant has to clear several gates before it runs. Almanac Grid measures two of them in the Southwest, records how they work today, and will track whether BAAJA changes them. Free, from public records.{% endblock %}
+{% block title %}Almanac Grid · Where Southwest clean energy projects get stuck{% endblock %}
+{% block description %}A new power plant in the Southwest has to clear three public gates: a land permit, a grid connection and transmission. Almanac Grid measures where projects get stuck at each, from public records, starting before BAAJA became law.{% endblock %}
 {% block sources_anchor %}sources{% endblock %}
 {% block footer_note %}Queue data through {{ o.queue_as_of|isodate }}{% endblock %}
 {% block head %}
@@ -12,7 +11,7 @@
 (function () {
   var moved = ["solar", "s1402", "status36", "types", "method", "rf"];
   var h = location.hash.slice(1);
-  if (moved.indexOf(h) !== -1) location.replace("solar/#" + h);
+  if (moved.indexOf(h) !== -1) location.replace("permit/#" + h);
 })();
 </script>
 {% endblock %}
@@ -26,6 +25,17 @@
 .funnel .fill.alt { background: var(--muted); }
 .funnel hr { border: 0; border-top: 1px dashed var(--axis); margin: 6px 0 0; }
 .funnel .group { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
+.finding { background: var(--callout); border-radius: 8px; padding: 18px 20px; margin: 24px 0 8px; }
+.finding .k { font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+.finding .big { font-size: 20px; line-height: 1.4; font-weight: 560; margin-bottom: 10px; }
+.finding p:last-child { margin-bottom: 0; }
+.gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.gates a { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.gates a:hover { border-color: var(--ink-2); }
+.gates .n { font-size: 13px; color: var(--ink-2); }
+.gates .t { font-weight: 650; margin: 2px 0 6px; }
+.gates .v { font-size: 28px; font-weight: 620; line-height: 1.15; }
+.gates .d { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
 .bill-list { padding-left: 20px; }
 .bill-list li { margin-bottom: 10px; }
 .bill-list .gate { font-weight: 650; }
@@ -35,61 +45,46 @@
 #sources li { margin-bottom: 6px; }
 {% endblock %}
 {% block main %}
-  <p class="kicker">Grid connection and federal permitting · Arizona, Colorado, Nevada, New Mexico and Utah</p>
-  <h1>The path to power in the Southwest</h1>
-  <p class="lede">A new power plant has to clear several gates before it runs. Almanac Grid measures two of them in five Southwest states, records how they work today, and will track whether {{ term('baaja', 'BAAJA') }}, a bill now in Congress, changes them.</p>
+  <p class="kicker">Land permits, grid connections and transmission · Arizona, California, Colorado, Nevada, New Mexico and Utah</p>
+  <h1>Where Southwest clean energy projects get stuck</h1>
+  <p class="lede">A new solar, wind or battery project has to clear three public gates before it can be built: a {{ term('land_permit', 'land permit') }}, a grid connection and, where the grid is full, new transmission. Almanac Grid measures where projects stall at each gate, from public records, starting from before {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</p>
+
+  {% set st = o.stuck %}
+  <section class="finding" id="finding" aria-labelledby="finding-k">
+    <div class="k" id="finding-k">First finding · stuck between gates</div>
+    <p class="big">At least {{ st.confirmed_n }} solar projects on federal land, about {{ st.confirmed_gw }} GW, have a signed grid-connection agreement and have waited {{ st.confirmed_months_min }} to {{ st.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} permit. Up to {{ st.plausible_n }} more may be in the same position.</p>
+    <p>They are {{ o.stuck_names|join(', ') }}, all in California. {{ term('s1402', '§1402') }} lets developers sue over a pattern of missed permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. <a href="stuck/">See the projects and how they were checked</a>.</p>
+  </section>
+
+  <h2 id="gates">The three gates today</h2>
+  {% set g1 = o.gate_1.overdue_2026 %}
+  <div class="gates">
+    <a href="permit/"><div class="n">Gate 1</div><div class="t">Land permit</div><div class="v">{{ g1.pct|pct }}</div><div class="d">of open BLM solar applications were more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}.</div></a>
+    <a href="queue/"><div class="n">Gate 2</div><div class="t">Grid connection</div><div class="v">{{ o.active_gw.value|round|int }} GW</div><div class="d">requested by proposed plants in AZ, CO, NM, NV and UT at the end of {{ o.queue_as_of[:4] }}. About 1 in {{ o.plain.built_one_in }} gigawatts requested in the past got built.</div></a>
+    <a href="transmission/"><div class="n">Gate 3</div><div class="t">Transmission</div><div class="v">{{ o.gate_3.exempt_gw }} GW</div><div class="d">of that queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, which BAAJA's joint planning rules leave out unless they opt in.</div></a>
+  </div>
 
   <figure id="path" class="pathfig">
     <figcaption><div class="t">The path to power</div><div class="d">What a {{ term('proposed_project', 'proposed power plant') }} has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
     {{ path_full(root) }}
   </figure>
 
-  <h2 id="funnel">Gate 2 today: how far proposed plants get</h2>
-  <p>At the end of {{ o.queue_as_of[:4] }}, proposed power plants and batteries in Arizona, Colorado, Nevada, New Mexico and Utah had {{ o.active_requests.value|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, for {{ o.active_gw.value|round|int }} {{ term('gigawatt', 'gigawatts (GW)') }}. Together they are called {{ term('queue', 'the queue') }}.</p>
-  <p>These are proposals. Almost none are built yet, and they are not built plants waiting for a wire. In the past, about 1 in {{ o.plain.built_one_in }} gigawatts requested in these states got built.</p>
-  <figure>
-    <figcaption><div class="t">From request to power plant, Southwest</div><div class="d">Capacity in GW. The first two bars are today's queue. The last three show what happened to older requests.</div></figcaption>
-    <div class="funnel">
-      <div class="step"><div class="lab"><b>{{ o.active_gw.value|round|int }} GW</b> requested by proposed projects still in the queue (end of {{ o.queue_as_of[:4] }})</div><div class="track"><div class="fill" style="width:100%"></div></div></div>
-      <div class="step"><div class="lab"><b>{{ o.ia_executed_gw.value|round|int }} GW</b> of it has a signed {{ term('interconnection_agreement', 'interconnection agreement') }} ({{ o.ia_executed_pct.value|pct }})</div><div class="track"><div class="fill" style="width:{{ o.ia_executed_pct.value }}%"></div></div></div>
-      <hr>
-      <div class="group">Of capacity requested {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }}, share built by the end of {{ o.queue_as_of[:4] }}</div>
-      <div class="step"><div class="lab"><b>{{ c.southwest.value|pct(1) }}</b> Southwest (AZ, CO, NM, NV, UT)</div><div class="track"><div class="fill" style="width:{{ c.southwest.value }}%"></div></div></div>
-      <div class="step"><div class="lab"><b>{{ c.us.value|pct(1) }}</b> United States</div><div class="track"><div class="fill alt" style="width:{{ c.us.value }}%"></div></div></div>
-      <div class="step"><div class="lab"><b>{{ c.ercot.value|pct(1) }}</b> ERCOT (most of Texas)</div><div class="track"><div class="fill alt" style="width:{{ c.ercot.value }}%"></div></div></div>
-    </div>
-    <p class="fnote">ERCOT also connects projects through a different, faster process than the rest of the country, so the gap between it and the Southwest does not show what causes the difference. Shares are by capacity, not by number of requests.</p>
-    <p class="fnote">BAAJA §{{ b2.sections[0].section }} would add withdrawal penalties meant to deter speculative requests. This chart does not show which requests are speculative, and Almanac Grid makes no forecast of what the penalties would change.</p>
-  </figure>
-
-  <h2 id="baaja">What BAAJA would change, gate by gate</h2>
-  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, would change three of the gates:</p>
+  <h2 id="baaja">What BAAJA changes, gate by gate</h2>
+  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, was signed on {{ bill.signed|isodate }}. It changes all three gates. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
   <ul class="bill-list">
-    <li><span class="gate">Gate 1, land permit.</span> {{ term('s1402', '§1402') }} would set deadlines for federal permit decisions, such as {{ term('blm', 'BLM') }}'s, and let developers sue over a pattern of missed deadlines. The <a href="solar/#s1402">Solar</a> page applies its test to BLM's past solar decisions.</li>
-    <li><span class="gate">Gate 2, grid connection.</span> Three sections would change how grid-connection requests are studied. §{{ b2.sections[0].section }} would have {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (here, CAISO and SPP) to publish planned connection points, each with an upfront fee per megawatt. Requests would be studied with a single decision point, nonrefundable financial security, and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} would have FERC require utilities under its rules to share and, where appropriate, use computing tools, including AI, to speed up studies. §{{ b2.sections[2].section }} would make the utilities that study requests keep the grid data the studies need, and let them demand it from others within {{ b2.sections[2].data_request_days }} days. <a href="grid/#baaja">The grid</a> has the details.</li>
-    <li><span class="gate">Gate 3, new lines.</span> {{ term('s225', '§225') }} would require neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, would let FERC permit a qualifying line if states deny it or do not act.</li>
+    <li><span class="gate">Gate 1, land permit.</span> §1402 sets deadlines for federal permit decisions, such as BLM's, and lets developers sue over a pattern of missed deadlines, compared with the previous {{ bill.s1402_lookback_years }} years. The first claims can be filed on {{ bill.s1402_first_claims|isodate }}, or {{ bill.s1402_first_claims_eis|isodate }} for projects with an environmental review. <a href="permit/#s1402">Land permit</a> applies the test to BLM's past solar decisions.</li>
+    <li><span class="gate">Gate 2, grid connection.</span> §{{ b2.sections[0].section }} has {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (here, CAISO and SPP) to study requests with a single decision point, nonrefundable financial security and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} and §{{ b2.sections[2].section }} cover faster study tools and grid data. <a href="queue/#baaja">Grid connection</a> has the details.</li>
+    <li><span class="gate">Gate 3, transmission.</span> {{ term('s225', '§225') }} requires neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, lets FERC permit a qualifying line if states deny it or do not act. <a href="transmission/#baaja">Transmission</a> maps who it reaches.</li>
   </ul>
-  <p>How much this would change is uncertain. Columbia University's Center on Global Energy Policy cites modeled estimates for {{ cgep.estimate.year }}. In them, reforms like the bill's could enable about {{ cgep.estimate.wind_solar_storage_gw }} GW more wind, solar and battery storage, and {{ cgep.estimate.interregional_transmission_gw }} GW more transmission between regions. These are modeled estimates, not a forecast of this bill.</p>
-  <p class="cite">Sources: bill text on congress.gov and, for the passed text, <a href="{{ b2.passed_text_url }}">govinfo</a>; <a href="{{ ext.ifp.url }}">{{ ext.ifp.publisher }}, “{{ ext.ifp.title }}”</a>; <a href="{{ cgep.url }}">{{ cgep.publisher }}</a>.</p>
-  <p class="status"><strong>Status:</strong> passed the Senate on {{ bill.passed_senate|isodate }} ({{ bill.senate_vote }}), as an amendment ({{ bill.senate_amendment }}) to {{ bill.vehicle }}. The House has not voted on the Senate version. It is not law. <span class="small">Checked on <a href="{{ bill.status_url }}">congress.gov</a> {{ bill.status_checked|isodate }}.</span></p>
-
-  <h2 id="start">The starting point</h2>
-  <p>None of these changes has a track record yet. Almanac Grid records how the gates work today, before the bill, so that any change can be measured.</p>
-
-  <h2 id="next">Where to next</h2>
-  <div class="cards">
-    <a class="card" href="grid/"><div class="k">Gates 2 and 3</div><div class="t">The grid</div><div class="d">Who studies a project's grid connection, and who plans the lines it may need.</div></a>
-    <a class="card" href="solar/"><div class="k">Gate 1</div><div class="t">Solar</div><div class="d">How long BLM takes to decide whether a solar project can use federal land.</div></a>
-  </div>
-  <p class="small" id="moved" style="margin-top:20px">Looking for the BLM solar permitting page that used to be here? It is now <a href="solar/">Solar</a>, and links to its sections, such as <a href="solar/#s1402">§1402</a>, still work.</p>
+  <p class="status"><strong>Status:</strong> signed into law on {{ bill.signed|isodate }} as {{ bill.vehicle }}. <span class="small">§1402 and §225 checked against the <a href="{{ bill.enacted_text_url }}">enrolled text</a> on {{ bill.enacted_checked|isodate }}.</span></p>
 
   <section id="sources">
     <h2>Sources</h2>
     <ul>
-      <li>Queue and completion rates: Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, project-level data through {{ o.queue_as_of[:4] }} (CC BY 4.0). Method and the regional breakdown are on <a href="grid/#method">The grid</a>.</li>
-      <li>Bill text: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and <a href="{{ bill.amendment_text_url }}">{{ bill.senate_amendment }} as passed by the Senate</a> (read in the <a href="{{ b2.passed_text_url }}">engrossed Senate amendment to H.R. 2347</a>, checked {{ b2.checked|isodate }}); status from <a href="{{ bill.status_url }}">congress.gov</a>.</li>
-      <li>{{ ext.ifp.publisher }}, <a href="{{ ext.ifp.url }}">“{{ ext.ifp.title }}”</a>, {{ ext.ifp.date|isodate }}.</li>
-      <li>{{ cgep.publisher }}, <a href="{{ cgep.url }}">“{{ cgep.title }}”</a>, {{ cgep.date|isodate }}.</li>
+      <li>Land permits: BLM's public case records, in the Almanac Grid snapshot with data as of {{ o.stuck.as_of|isodate }}. Method on <a href="permit/#method">Land permit</a>.</li>
+      <li>Stuck projects: those BLM records matched to public queue reports, state filings and developer records, checked {{ o.stuck.checked|isodate }}. Method on <a href="stuck/#method">Stuck projects</a>.</li>
+      <li>Queue and completion rates: Lawrence Berkeley National Laboratory and GridTracker, <a href="https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, project-level data through {{ o.queue_as_of[:4] }} (CC BY 4.0). Method and the regional breakdown are on <a href="transmission/#method">Transmission</a>.</li>
+      <li>Law text: <a href="{{ bill.enacted_text_url }}">{{ bill.enacted_text }}</a>, signed {{ bill.signed|isodate }}. Earlier versions: <a href="{{ bill.introduced_text_url }}">{{ bill.introduced_as }} as introduced</a> and the <a href="{{ b2.passed_text_url }}">Senate-passed text</a>.</li>
       <li>Every number on this page is in <a href="overview/figures.json">overview/figures.json</a>, with its source.</li>
     </ul>
   </section>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Almanac Grid · This page has moved</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../{{ new }}">
+<link rel="canonical" href="../{{ new }}">
+<script>
+/* Send old section links to where each section lives now. */
+(function () {
+  var moved = {{ anchors|tojson }};
+  var h = location.hash.slice(1);
+  location.replace("../" + (moved[h] || ({{ new|tojson }} + location.hash)));
+})();
+</script>
+</head>
+<body><p>This page has moved to <a href="../{{ new }}">../{{ new }}</a>.</p></body>
+</html>

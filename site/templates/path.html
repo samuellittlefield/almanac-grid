@@ -11,7 +11,7 @@
 
 {%- macro _gate_wide(g, y, root) -%}
 {%- set x = 128 -%}
-{% if g.href %}<a href="{{ root }}{{ g.href }}" aria-label="Gate {{ g.n }}, {{ g.name }}: {{ g.sub|join(' ') }} {{ g.tag ~ ' this on ' ~ g.page ~ '.' if g.tag }}{{ ' ' ~ g.bill_sections ~ ' would change it.' if g.bill_sections }}">{% endif %}
+{% if g.href %}<a href="{{ root }}{{ g.href }}" aria-label="Gate {{ g.n }}, {{ g.name }}: {{ g.sub|join(' ') }} {{ g.tag ~ ' this on ' ~ g.page ~ '.' if g.tag }}{{ ' ' ~ g.bill_sections ~ ' changes it.' if g.bill_sections }}">{% endif %}
 <g class="gate{{ ' unmeasured' if not g.tag }}">
   <rect class="box" x="{{ x }}" y="{{ y }}" width="504" height="62" rx="8"/>
   <circle class="num" cx="{{ x + 20 }}" cy="{{ y + 21 }}" r="11"/><text class="numt" x="{{ x + 20 }}" y="{{ y + 25 }}">{{ g.n }}</text>
@@ -28,7 +28,7 @@
 
 {%- macro _gate_narrow(g, y, root) -%}
 {%- set x = 26 -%}
-{% if g.href %}<a href="{{ root }}{{ g.href }}" aria-label="Gate {{ g.n }}, {{ g.name }}: {{ g.sub|join(' ') }} {{ g.tag ~ ' this on ' ~ g.page ~ '.' if g.tag }}{{ ' ' ~ g.bill_sections ~ ' would change it.' if g.bill_sections }}">{% endif %}
+{% if g.href %}<a href="{{ root }}{{ g.href }}" aria-label="Gate {{ g.n }}, {{ g.name }}: {{ g.sub|join(' ') }} {{ g.tag ~ ' this on ' ~ g.page ~ '.' if g.tag }}{{ ' ' ~ g.bill_sections ~ ' changes it.' if g.bill_sections }}">{% endif %}
 <g class="gate{{ ' unmeasured' if not g.tag }}">
   <rect class="box" x="{{ x }}" y="{{ y }}" width="308" height="{{ _narrow_h(g) }}" rx="8"/>
   <circle class="num" cx="{{ x + 20 }}" cy="{{ y + 21 }}" r="11"/><text class="numt" x="{{ x + 20 }}" y="{{ y + 25 }}">{{ g.n }}</text>
@@ -46,7 +46,7 @@
   {#- Wide: the project fans out to four gates side by side in time, which fan back in to a built plant. -#}
   <svg class="ptp-wide" viewBox="0 0 720 318" role="group" aria-labelledby="ptpw-t" aria-describedby="ptpw-d">
     <title id="ptpw-t">The path to power: four gates a proposed power plant has to clear</title>
-    <desc id="ptpw-d">A proposed project must clear four gates, at the same time, before it becomes a built plant: a land permit, a grid connection, new transmission lines if the grid is full, and a buyer with financing. It can fail at any of them. Almanac Grid measures the land permit and the grid connection and maps who plans new lines. BAAJA section 1402 would change the land permit; sections 2106, 2110 and 2111 would change how grid-connection requests are studied; section 225 would change how new lines between regions are planned.</desc>
+    <desc id="ptpw-d">A proposed project must clear four gates, at the same time, before it becomes a built plant: a land permit, a grid connection, new transmission lines if the grid is full, and a buyer with financing. It can fail at any of them. Almanac Grid measures the land permit and the grid connection and maps who plans new lines. BAAJA section 1402 changes the land permit; sections 2106, 2110 and 2111 change how grid-connection requests are studied; section 225 changes how new lines between regions are planned.</desc>
     <g aria-hidden="true">
       <text class="col" x="380" y="16">Four gates, open at the same time. Any one can stop the project.</text>
       {% for i in range(4) %}{% set cy = 28 + i * 72 + 31 %}
@@ -66,7 +66,7 @@
   {%- set ys = ns.ys -%}{%- set bot = ns.y - 10 -%}
   <svg class="ptp-narrow" viewBox="0 0 360 {{ bot + 76 }}" role="group" aria-labelledby="ptpn-t" aria-describedby="ptpn-d">
     <title id="ptpn-t">The path to power: four gates a proposed power plant has to clear</title>
-    <desc id="ptpn-d">A proposed project must clear four gates, at the same time, before it becomes a built plant: a land permit, a grid connection, new transmission lines if the grid is full, and a buyer with financing. It can fail at any of them. Almanac Grid measures the land permit and the grid connection and maps who plans new lines. BAAJA section 1402 would change the land permit; sections 2106, 2110 and 2111 would change how grid-connection requests are studied; section 225 would change how new lines between regions are planned.</desc>
+    <desc id="ptpn-d">A proposed project must clear four gates, at the same time, before it becomes a built plant: a land permit, a grid connection, new transmission lines if the grid is full, and a buyer with financing. It can fail at any of them. Almanac Grid measures the land permit and the grid connection and maps who plans new lines. BAAJA section 1402 changes the land permit; sections 2106, 2110 and 2111 change how grid-connection requests are studied; section 225 changes how new lines between regions are planned.</desc>
     <g aria-hidden="true">
       <rect class="end" x="100" y="4" width="160" height="34" rx="8"/><text class="endt" x="180" y="26">Proposed project</text>
       <path class="wire" d="M180 38 L180 44 L12 44 L12 {{ ys[3] + 37 }}"/>

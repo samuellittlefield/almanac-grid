@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "path.html" import path_mini %}
+{% set c = o.completion_pct %}
+{% block title %}Almanac Grid · Gate 2, grid connection: the interconnection queue in the Southwest{% endblock %}
+{% block description %}Proposed power plants in Arizona, Colorado, Nevada, New Mexico and Utah have asked to connect {{ g.active_gw|round|int }} GW to the grid. How far they get, and what BAAJA changes about how their requests are studied.{% endblock %}
+{% block footer_note %}Queue data through {{ g.queue_as_of|isodate }}{% endblock %}
+{% block css %}
+.funnel { display: grid; gap: 14px; margin: 4px 0 0; }
+.funnel .step { display: grid; gap: 4px; }
+.funnel .lab { font-size: 15px; }
+.funnel .lab b { font-variant-numeric: tabular-nums; }
+.funnel .track { height: 14px; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.funnel .fill { height: 100%; background: var(--s1); border-radius: 3px; }
+.funnel .fill.alt { background: var(--muted); }
+.funnel hr { border: 0; border-top: 1px dashed var(--axis); margin: 6px 0 0; }
+.funnel .group { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
+.stats.q4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.bill ul { padding-left: 20px; }
+.bill li { margin-bottom: 10px; }
+{% endblock %}
+{% block main %}
+  <aside class="here" aria-label="Where this page fits">
+    {{ path_mini([2], root) }}
+    <div>
+      <p>Gate 2 of three on <a href="{{ root }}#path">the path to power</a>: the grid connection. Before it: the <a href="{{ root }}permit/">land permit</a>. After it: <a href="{{ root }}transmission/">transmission</a>.</p>
+      <p>It answers one question: how many proposed plants are asking to connect, and how far do they get?</p>
+    </div>
+  </aside>
+  <p class="kicker">Gate 2, grid connection · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+  <h1>How far proposed power plants get in the Southwest's grid queues</h1>
+  <p class="lede">Developers of {{ term('proposed_project', 'proposed power plants') }} in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, totaling {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}. Together they are called {{ term('queue', 'the queue') }}. Each request is studied by the {{ term('utility', 'utility') }} or {{ term('grid_operator', 'grid operator') }} whose lines it would join. These are proposals: in the past, about 1 in {{ (100 / c.southwest.value)|round|int }} gigawatts requested in these states got built.</p>
+
+  <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
+    <div class="stat"><div class="label">Proposed, asking to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests; almost none built yet</div></div>
+    <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ g.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ g.ia_executed_pct|pct }} of {{ term('queue', 'the queue') }} has a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</div></div>
+    <div class="stat"><div class="label">Built from these queues</div><div class="value">{{ g.operational_gw_all_years }} GW</div><div class="ctx">requests of any year that became working plants</div></div>
+    <div class="stat"><div class="label">Requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, built</div><div class="value">{{ g.completion.southwest.pct|pct }}</div><div class="ctx">{{ g.completion.southwest.operational_gw }} of {{ g.completion.southwest.requested_gw }} GW requested</div></div>
+  </div>
+
+  <figure>
+    <figcaption><div class="t">From request to power plant, Southwest</div><div class="d">Capacity in GW. The first two bars are today's queue. The last three show what happened to older requests.</div></figcaption>
+    <div class="funnel">
+      <div class="step"><div class="lab"><b>{{ o.active_gw.value|round|int }} GW</b> requested by proposed projects still in the queue (end of {{ o.queue_as_of[:4] }})</div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ o.ia_executed_gw.value|round|int }} GW</b> of it has a signed {{ term('interconnection_agreement', 'interconnection agreement') }} ({{ o.ia_executed_pct.value|pct }})</div><div class="track"><div class="fill" style="width:{{ o.ia_executed_pct.value }}%"></div></div></div>
+      <hr>
+      <div class="group">Of capacity requested {{ o.completion_cohort[0] }}–{{ o.completion_cohort[1] }}, share built by the end of {{ o.queue_as_of[:4] }}</div>
+      <div class="step"><div class="lab"><b>{{ c.southwest.value|pct(1) }}</b> Southwest (AZ, CO, NM, NV, UT)</div><div class="track"><div class="fill" style="width:{{ c.southwest.value }}%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ c.us.value|pct(1) }}</b> United States</div><div class="track"><div class="fill alt" style="width:{{ c.us.value }}%"></div></div></div>
+      <div class="step"><div class="lab"><b>{{ c.ercot.value|pct(1) }}</b> ERCOT (most of Texas)</div><div class="track"><div class="fill alt" style="width:{{ c.ercot.value }}%"></div></div></div>
+    </div>
+    <p class="fnote">ERCOT also connects projects through a different, faster process than the rest of the country, so the gap between it and the Southwest does not show what causes the difference. Shares are by capacity, not by number of requests.</p>
+    <p class="fnote">BAAJA §{{ b2.sections[0].section }} adds withdrawal penalties meant to deter speculative requests. This chart does not show which requests are speculative, and Almanac Grid makes no forecast of what the penalties would change.</p>
+  </figure>
+
+  <h2 id="baaja">What BAAJA changes at gate 2</h2>
+  <div class="bill">
+    <p>{{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}. Three sections change how grid-connection requests are studied. FERC writes the rules first, so none of this has taken effect yet.</p>
+    {% set s2106, s2110, s2111 = b2.sections %}
+    <h3 id="baaja-gate2">Gate 2: how grid-connection requests are studied</h3>
+    <ul>
+      <li><strong>§{{ s2106.section }}, one planning process.</strong> Within {{ s2106.rule_due_months }} months, FERC must require each grid operator to file a single process for grid connections and regional planning. (The bill says “Transmission Organization”: an RTO, ISO or other organization FERC approves to run transmission.) The process must publish planned connection points for generation and storage, each with “an upfront, fixed, subregional, per-megawatt fee.” It must study requests with “a single decision point,” “meaningful and nonrefundable financial security,” and withdrawal penalties “sufficient to deter speculative projects.”</li>
+      {% set to = g.transmission_organizations %}
+      <li><strong>Who it reaches here:</strong> grid operators only, so here CAISO and SPP. At the end of {{ g.queue_as_of[:4] }} they held {{ '%.1f'|format(to.caiso_spp_gw) }} GW, {{ to.caiso_spp_pct|pct }} of the five-state queue. Another {{ to.spp_rto_west_members_gw }} GW ({{ to.spp_rto_west_members_pct|pct }}) sat with Tri-State, Platte River and Colorado Springs Utilities, which joined SPP's RTO on April 1, 2026, after these data. Utilities that study their own requests, such as APS, PNM and NV Energy, are not grid operators, so §{{ s2106.section }} does not reach them directly.</li>
+      <li><strong>SPP already has such a process.</strong> On {{ cpp.accepted|isodate }}, FERC accepted SPP's <a href="{{ cpp.spp_release_url }}">Consolidated Planning Process</a>, which {{ cpp.what }} ({{ cpp.citation }}, Docket {{ cpp.docket }}). The passed text lets FERC find that a current process, or a comparable one, complies (§{{ s2106.fpa_section_passed }}(d)).</li>
+      <li><strong>§{{ s2110.section }}, faster studies.</strong> Within {{ s2110.rulemaking_due_years }} year, FERC must start a rulemaking to make utilities under its rules share and, where appropriate, use computing tools, including artificial intelligence, to speed up interconnection studies. It must repeat that at least every {{ s2110.repeat_years }} years.</li>
+      <li><strong>§{{ s2111.section }}, grid data.</strong> Utilities and grid operators that study requests must keep the grid data those studies need. They can ask any owner, user or operator of the high-voltage grid for data, who then has {{ s2111.data_request_days }} days to provide it. Like §225, it leaves out exempt utilities, such as SRP and LADWP, unless they opt in.</li>
+    </ul>
+    <p class="small">Bill text: §§{{ s2106.section }}, {{ s2110.section }} and {{ s2111.section }} in <a href="{{ b2.introduced_text_url }}">S. 5653 as introduced</a> and in the Senate-passed text, read in the <a href="{{ b2.passed_text_url }}">engrossed Senate amendment to H.R. 2347</a> (compared {{ b2.checked|isodate }}). All three are in both. These three sections have not yet been re-read against the enacted text. The passed text changed §{{ s2106.section }}: it applies to Transmission Organizations (FPA §3(29)) instead of planning regions, becomes new FPA §{{ s2106.fpa_section_passed }} (§{{ s2106.fpa_section_introduced }} as introduced), adds storage and transmission-service requests, and applies withdrawal penalties only after a customer is given its total interconnection costs. §{{ s2111.section }} becomes new FPA §{{ s2111.fpa_section_passed }}.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="{{ root }}permit/"><div class="k">Gate 1</div><div class="t">Land permit</div><div class="d">How long BLM takes to decide whether a solar project can use federal land.</div></a>
+    <a class="card" href="{{ root }}transmission/"><div class="k">Gate 3</div><div class="t">Transmission</div><div class="d">Who plans the new lines a project may need, on a map.</div></a>
+    <a class="card" href="{{ root }}stuck/"><div class="k">Between gates</div><div class="t">Stuck projects</div><div class="d">Solar projects with a signed grid agreement, still waiting on BLM.</div></a>
+  </div>
+
+  <section class="method" id="method">
+    <h2>Sources and method</h2>
+    <ul>
+      <li><strong>Queue:</strong> Lawrence Berkeley National Laboratory and GridTracker, <a href="{{ g.source.queue_url }}">Queued Up: 2026 Edition</a>, project-level data through the end of {{ g.queue_as_of[:4] }} (CC BY 4.0). Capacity sums each request's listed generation and storage; it excludes the storage Berkeley Lab imputes for some hybrids, so totals run below its published figures.</li>
+      <li><strong>Built:</strong> the completion rate is capacity-weighted: of the capacity requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }}, the share operational by the end of {{ g.queue_as_of[:4] }}.</li>
+      <li><strong>Who studies each request</strong>, by provider and planning region, is on <a href="{{ root }}transmission/#table">Transmission</a>, with the full method.</li>
+      <li>Every number on this page is in <a href="figures.json">figures.json</a>.</li>
+    </ul>
+  </section>
+{% endblock %}

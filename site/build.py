@@ -1,17 +1,21 @@
 """Build the public Almanac Grid site from frozen inputs (no database).
 
-Three pages share one layout (site/templates/base.html):
+The site is organized by gate: where Southwest clean energy projects get stuck. Every page shares one
+layout (site/templates/base.html):
 
-    dist/index.html          front door: what's at stake
-    dist/grid/index.html     the grid: who plans the transmission
-    dist/solar/index.html    solar on BLM land (the original page)
+    dist/index.html               front door: where projects get stuck, gate by gate
+    dist/permit/index.html        gate 1, land permit: how long BLM takes (§1402 is one measure)
+    dist/queue/index.html         gate 2, grid connection: the interconnection queue
+    dist/transmission/index.html  gate 3, transmission: who plans new lines (the map)
+    dist/stuck/index.html         projects stuck between gates: grid-ready, waiting on BLM
+    dist/solar/, dist/grid/       redirects from the old pages (their figures.json and data files stay)
 
 The solar page reads snapshots/<date>/ (see "Public page" in README.md): every
 file is checked against SHA256SUMS, then the figures are computed from
 s1402_blm.json and the project / agency_action CSVs. Every number a page shows
-is in a figures.json: beside solar/ and grid/, in overview/ for the front door.
+is in a figures.json beside its page, in overview/ for the front door.
 The root figures.json is the solar figures again, byte for byte as before v2;
-solar/figures.json is the same plus a draft case study under "esmeralda_7".
+permit/figures.json (and the old solar/figures.json) is the same plus a case study under "esmeralda_7".
 
 Run:
     python site/build.py                        # newest snapshot
@@ -24,6 +28,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import shutil
 import statistics
 import sys
@@ -39,7 +44,17 @@ SITE = Path(__file__).resolve().parent
 TEMPLATES = SITE / "templates"
 # (page key, nav label, path from the site root)
 GRID_OUT = ROOT / "analysis" / "place_transmission" / "out"  # written by analysis.place_transmission.build_grid
-NAV = [("overview", "Overview", ""), ("grid", "The grid", "grid/"), ("solar", "Solar", "solar/")]
+NAV = [("overview", "Overview", ""), ("permit", "1 Land permit", "permit/"), ("queue", "2 Grid connection", "queue/"),
+       ("transmission", "3 Transmission", "transmission/"), ("stuck", "Stuck projects", "stuck/")]
+# The pre-BAAJA baseline page is built by its own function; link it once it exists.
+if (SITE / "templates" / "baseline.html").exists():
+    NAV.append(("baseline", "Baseline (Nov 17, 2026)", "baseline/"))
+# Old pages: where each old section anchor now lives. The old URLs become redirect stubs.
+MOVED = {
+    "solar": ("permit/", {}),
+    "grid": ("transmission/", {"baaja-gate2": "queue/#baaja", "baaja": "queue/#baaja"}),
+}
+STUCK_FILE = ROOT / "analysis" / "stuck" / "grid_ready_confirmed.csv"  # from the match-confirmation pass, Dec 8, 2026
 GLOSSARY_FILE = SITE / "glossary.yml"  # plain definitions; each page links a term's first use to it
 FIRST_YEAR = 2016
 TIMING_LAST_FILING_YEAR = 2023  # every filing through 2023 has had > 34 months
@@ -357,6 +372,57 @@ def esmeralda_7(snapshot: Path, as_of: date) -> dict:
     }
 
 
+# ---------------------------------------------------------------- stuck between gates
+
+STUCK_PUBLIC = ("cse_nr", "public_project_name", "applicant", "developer_parent", "county", "state", "blm_acres", "utility",
+                "queue_id", "queue_mw", "ia_status", "filed", "months_pending_at_snapshot", "blm_status_now", "basis",
+                "evidence_url", "blm_source_url")
+
+
+def stuck_figures(path: Path = STUCK_FILE) -> dict:
+    """Long-pending BLM solar cases checked against interconnection queues. Only confirmed matches are named;
+    plausible and ruled-out cases are counted. A plausible match rests on county, utility and size alone."""
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    by = {k: [r for r in rows if r["match_status"] == k] for k in ("confirmed", "plausible", "rejected")}
+    if len(rows) != sum(len(v) for v in by.values()):
+        sys.exit(f"{path.name}: a row has a match_status other than confirmed, plausible or rejected")
+    confirmed = sorted(by["confirmed"], key=lambda r: -int(r["months_pending_at_snapshot"]))
+    months = [int(r["months_pending_at_snapshot"]) for r in confirmed]
+    def states(rs):
+        out = {}
+        for r in rs:
+            out[r["state"]] = out.get(r["state"], 0) + 1
+        return dict(sorted(out.items(), key=lambda kv: -kv[1]))
+    # Ruled out because BLM already decided (or finished its review of) the case: Elisabeth, Mosey, Purple Sage.
+    decided = [r for r in by["rejected"] if any(w in r["blm_status_now"] for w in ("DECIDED", "APPROVED", "Final EIS"))]
+    return {
+        "as_of": "2026-11-17",
+        "checked": "2026-12-08",
+        "screen": "BLM solar right-of-way applications pending more than 36 months at the snapshot date, matched to "
+                  "active interconnection requests with an executed or pending agreement (Berkeley Lab, Queued Up: 2026 "
+                  "Edition), then checked one by one against public queue reports, state filings and developer records",
+        "screened": len(rows),
+        "confirmed_n": len(by["confirmed"]),
+        "plausible_n": len(by["plausible"]),
+        "rejected_n": len(by["rejected"]),
+        "rejected_already_decided_n": len(decided),
+        "confirmed_mw": round(sum(float(r["queue_mw"]) for r in confirmed)),
+        "confirmed_gw": round(sum(float(r["queue_mw"]) for r in confirmed) / 1000, 1),
+        "confirmed_months_min": min(months),
+        "confirmed_months_max": max(months),
+        "confirmed_states": states(confirmed),
+        "plausible_states": states(by["plausible"]),
+        "confirmed": [{k: r[k] for k in STUCK_PUBLIC}
+                      | {"ia_executed": re.search(r"IA executed (\d{4}-\d{2}-\d{2})", r["ia_status"]).group(1),
+                         "developer": (r["developer_parent"] or r["applicant"]).split(";")[0].split(" (")[0]}
+                      for r in confirmed],
+        "note": "Calypso: BLM has two cases, Calypso I and II; only one holds queue request 1636 (Calypso Solar 2's request "
+                "2256 is withdrawn). The row is listed under Calypso I.",
+        "method": "docs/place-grid-ready-pending.md",
+    }
+
+
 # ---------------------------------------------------------------- front door
 
 BILL = {
@@ -368,8 +434,16 @@ BILL = {
     "passed_senate": "2026-11-19",
     "senate_vote": "62–33",
     "latest_action": "2026-11-24: message on Senate action sent to the House",
-    "status": "Passed Senate; not law",
-    "status_checked": "2026-11-26",
+    "status": "Law",
+    "signed": "2026-12-03",
+    "enacted_text": "H.R. 2347, Enrolled Bill (ENR)",
+    "enacted_text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+    "enacted_checked": "2026-12-07",
+    # §1402 as enacted (checked against the enrolled text Dec 7, 2026): first dates a claim can be filed.
+    "s1402_first_claims": "2027-06-01",
+    "s1402_first_claims_eis": "2027-09-09",
+    "s1402_lookback_years": 10,
+    "status_checked": "2026-12-07",
     "status_url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions",
     "amendment_text_url": "https://www.congress.gov/amendment/119th-congress/senate-amendment/6883/text",
     "introduced_text_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/text",
@@ -487,7 +561,7 @@ def _headline(g: dict, from_grid: str) -> dict:
     }
 
 
-def overview_figures(grid: dict) -> dict:
+def overview_figures(grid: dict, solar_lead: dict | None = None, stuck: dict | None = None) -> dict:
     """Every number on the front door, each with where it comes from. The page shows the five
     states; the earlier four-state figures stay citable under four_state."""
     from_grid = "grid/figures.json (Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition, data through 2025)"
@@ -498,6 +572,12 @@ def overview_figures(grid: dict) -> dict:
         "four_state": {"label": grid["four_state"]["label"], **_headline(grid["four_state"], from_grid + ", four_state")},
         "bill": BILL,
         "outside_sources": OUTSIDE,
+        **({"gate_1": {"overdue_2026": solar_lead["overdue_2026"], "overdue_after_deadline_days": 60, "source": "permit/figures.json, solar_lead.overdue_2026"}}
+           if solar_lead else {}),
+        "gate_3": {"exempt_gw": grid["regions"][4]["gw"], "exempt_providers": [p["short"] for p in grid["regions"][4]["providers"]],
+                   "outside_any_region_gw": grid["outside_any_region_gw"], "source": from_grid},
+        **({"stuck": {k: v for k, v in stuck.items() if k not in ("confirmed", "screen", "note", "method")},
+            "stuck_names": [r["public_project_name"].split(" (")[0] for r in stuck["confirmed"]]} if stuck else {}),
     }
 
 
@@ -585,13 +665,13 @@ def line_chart(group: dict) -> Markup:
 # The spine every page hangs on: the gates a proposed power plant has to clear. They run in parallel, and a
 # project can fail at any of them. Drawn by templates/path.html; listed in overview/figures.json. Draft copy.
 PATH_GATES = [
-    {"n": 1, "name": "Land permit", "measured": "measures", "bill": "BAAJA: deadlines", "bill_sections": "BAAJA §1402", "href": "solar/", "page": "Solar",
+    {"n": 1, "name": "Land permit", "measured": "measures", "bill": "BAAJA: deadlines", "bill_sections": "BAAJA §1402", "href": "permit/", "page": "Land permit",
      "wide": "Permission to use the site. BLM decides on federal land.",
      "sub": ["Permission to use the site.", "BLM decides on federal land."]},
-    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "BAAJA: queue rules", "bill_sections": "BAAJA §2106, §2110 and §2111", "href": "grid/", "page": "The grid",
+    {"n": 2, "name": "Grid connection", "measured": "measures", "bill": "BAAJA: queue rules", "bill_sections": "BAAJA §2106, §2110 and §2111", "href": "queue/", "page": "Grid connection",
      "wide": "The utility or grid operator studies it and signs an agreement.",
      "sub": ["The utility or grid operator studies", "the project and signs an agreement."]},
-    {"n": 3, "name": "New lines", "measured": "maps", "bill": "BAAJA: joint planning", "bill_sections": "BAAJA §225", "href": "grid/#mapcard", "page": "The grid",
+    {"n": 3, "name": "Transmission", "measured": "maps", "bill": "BAAJA: joint planning", "bill_sections": "BAAJA §225", "href": "transmission/", "page": "Transmission",
      "wide": "When the grid is full, new transmission lines are needed.",
      "sub": ["When the grid is full, new", "transmission lines are needed."]},
     {"n": 4, "name": "Buyer and financing", "measured": "", "bill": "", "bill_sections": "", "href": "", "page": "",
@@ -697,8 +777,9 @@ def main(argv: list[str] | None = None) -> None:
     # The solar page's figures.json adds the draft case study under its own key, last, so every existing key
     # keeps its bytes; the root /figures.json leaves it out and stays byte-identical to the pre-v2 file.
     e7 = esmeralda_7(snapshot, as_of)
+    permit_figures = fig | {"esmeralda_7": e7}
     write_page(
-        "solar", "solar.html", fig | {"esmeralda_7": e7},
+        "permit", "permit.html", permit_figures,
         f=fig,
         e7=e7,
         solar=solar,
@@ -706,6 +787,7 @@ def main(argv: list[str] | None = None) -> None:
         s36=fig["solar_status_36_months"],
         as_of=as_of,
         sums=sums,
+        bill=BILL,
         lead_chart=column_chart(solar["cohorts"], "Solar: share decided within 12 months, by filing year", mark_last=True),
         overdue_chart=line_chart(solar),
         multiples=[(g, column_chart(g["cohorts"], g["label"], height=130, show_n=False, sparse_x=True, mark_last=True)) for g in fig["groups"]],
@@ -713,11 +795,19 @@ def main(argv: list[str] | None = None) -> None:
     verify(GRID_OUT)
     grid = json.loads((GRID_OUT / "figures.json").read_text())
     grid_page = grid | {"bill": GRID_BILL, "bill_gate_2": BILL_GATE_2, "spp_cpp": SPP_CPP}
-    write_page("grid", "grid.html", grid_page, g=grid, b=GRID_BILL, b2=BILL_GATE_2, cpp=SPP_CPP)
-    shutil.copyfile(GRID_OUT / "data.json", args.out / "grid" / "data.json")
-    shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "grid" / "memberships.csv")
+    write_page("transmission", "transmission.html", grid_page, g=grid, b=GRID_BILL, bill=BILL)
+    shutil.copyfile(GRID_OUT / "data.json", args.out / "transmission" / "data.json")
+    shutil.copyfile(GRID_OUT.parent / "memberships.csv", args.out / "transmission" / "memberships.csv")
+    over = overview_figures(grid)  # the queue figures, shared by the queue page and the front door
+    write_page("queue", "queue.html", grid_page, g=grid, o=over, b2=BILL_GATE_2, cpp=SPP_CPP, bill=BILL)
+    stuck = stuck_figures()
+    write_page("stuck", "stuck.html", stuck, s=stuck, bill=BILL)
+    with open(args.out / "stuck" / "stuck.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(stuck["confirmed"][0]))
+        w.writeheader()
+        w.writerows(stuck["confirmed"])
     # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
-    over = overview_figures(grid) | {
+    over = overview_figures(grid, fig["solar_lead"], stuck) | {
         "bill_gate_2": BILL_GATE_2,
         # Plain-language restatements of figures above: 8.3% built is about 1 in 12.
         "plain": {"built_one_in": round(100 / grid["completion"]["southwest"]["pct"]),
@@ -729,7 +819,16 @@ def main(argv: list[str] | None = None) -> None:
     write_page("overview", "index.html", None, o=over, bill=BILL, b2=BILL_GATE_2, ext=OUTSIDE)
     write_json(args.out / "overview" / "figures.json", over)
     write_json(args.out / "figures.json", fig)  # byte-identical to the pre-v2 deployed /figures.json
-    print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")
+    # Old pages: redirect stubs, plus the files people may have cited, at their old addresses.
+    for old, (new, anchors) in MOVED.items():
+        out = args.out / old
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(env.get_template("moved.html").render(new=new, anchors=anchors), encoding="utf-8")
+    write_json(args.out / "solar" / "figures.json", permit_figures)
+    write_json(args.out / "grid" / "figures.json", grid_page)
+    for name in ("data.json", "memberships.csv"):
+        shutil.copyfile(args.out / "transmission" / name, args.out / "grid" / name)
+    print(f"Built {args.out} (index, permit/, queue/, transmission/, stuck/; solar/ and grid/ redirect); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:
         print(f"  36-month status, filed {p['label']}: {p['applications']} of {p['filed_in_period']} old enough")

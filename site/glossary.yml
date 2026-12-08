@@ -60,15 +60,15 @@ gigawatt:
 
 baaja:
   term: BAAJA
-  def: The Bipartisan American Affordability and Jobs Act, a permitting and energy bill. It passed the Senate on November 19, 2026. The House has not voted on it, and it is not law.
+  def: The Bipartisan American Affordability and Jobs Act, a permitting and energy law, signed on December 3, 2026 (H.R. 2347).
 
 s1402:
   term: §1402
-  def: A section of BAAJA on federal permit deadlines. It would set deadlines for federal permit decisions and let developers sue if an agency shows a pattern of missing them.
+  def: A section of BAAJA on federal permit deadlines. It sets deadlines for federal permit decisions and lets developers sue if an agency shows a pattern of missing them. The first claims can be filed on June 1, 2027.
 
 s225:
   term: §225
-  def: A new section of the Federal Power Act that BAAJA would add. It would require neighboring planning regions to plan transmission lines between them together, under standards set by FERC.
+  def: A new section of the Federal Power Act, added by BAAJA. It requires neighboring planning regions to plan transmission lines between them together, under standards set by FERC.
 
 ferc:
   term: FERC
