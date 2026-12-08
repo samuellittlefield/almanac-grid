@@ -147,7 +147,7 @@ def test_path_to_power_graphic(dist):
         assert f'id="{layout}-t"' in fig and f'id="{layout}-d"' in fig
     assert fig.count('href="permit/"') == 2 and fig.count('href="queue/"') == 2 and fig.count('href="transmission/"') == 2
     # pills, in both layouts: Almanac measures gates 1 and 2 and maps gate 3; the bill touches gates 1, 2 and 3
-    for tag, n in (("BAAJA: deadlines", 2), ("BAAJA: queue rules", 2), ("BAAJA: joint planning", 2), ("Almanac measures", 4), ("Almanac maps", 2)):
+    for tag, n in (("BAAJA: deadlines", 2), ("BAAJA: queue rules", 2), ("BAAJA: joint planning", 2), ("Almanac measures", 4), ("Almanac maps", 2), ("Almanac tracks", 2)):
         assert fig.count(f">{tag}</text>") == n, tag
     # section numbers stay in the gates' link text
     for sections in ("BAAJA §1402 changes it", "BAAJA §2106, §2110 and §2111 changes it", "BAAJA §225 changes it"):
@@ -155,7 +155,7 @@ def test_path_to_power_graphic(dist):
     assert "ptp-funnel" not in html  # the strip beside the graphic was removed; the funnel chart stays
     assert 'class="funnel"' in (dist / "queue" / "index.html").read_text()
     gates = json.loads((dist / "overview" / "figures.json").read_text())["path_to_power"]
-    assert [g["n"] for g in gates] == [1, 2, 3, 4]
+    assert [g["n"] for g in gates] == [1, 2, 3, 4, 5]
 
 
 def test_pages_say_which_gate_they_cover(dist):
@@ -252,3 +252,25 @@ def test_stuck_page_has_battery_column(dist):
     html = (dist / "stuck" / "index.html").read_text()
     assert "<th>Battery MW</th>" in html and f'{s["confirmed_battery_gw"]} GW of' in html
     assert "battery_mw" in (dist / "stuck" / "stuck.csv").read_text().splitlines()[0]
+
+
+def test_wind_page(dist):
+    # Gate 4: DoD's counts as filed in court, the named plaintiff projects, and national wind queue figures.
+    w = json.loads((dist / "wind" / "figures.json").read_text(encoding="utf-8"))
+    assert (w["before_date"], w["after_date"]) == ("2026-11-03", "2026-12-04")
+    assert (w["total_before"], w["total_after"]) == (400, 263)
+    assert w["total_after"] == sum(s["after"] for s in w["stages"])  # the four stages it reports, Category 1 now empty
+    assert (w["countersigned_latest"], w["cleared_no_impact_latest"]) == (33, 77)
+    n = w["named"]
+    assert n["n"] == 25 and n["signed_n"] + n["waiting_n"] == 25
+    assert n["tied_n"] + n["possible_n"] + n["not_found_n"] + n["not_checked_n"] == 25
+    # only matches tied by name or a state filing carry a queue id; possible ones are counted, not named
+    for r in n["projects"]:
+        assert ("queue_id" in r) == (r["queue_match"] in ("named", "state_filing")), r["project"]
+    assert n["grid_ready_waiting"] == ["Homestead Wind"]
+    assert w["queue"]["active_gw"] > 100 and "Offshore" not in w["queue"]["measure"].split(";")[0]
+    html = (dist / "wind" / "index.html").read_text()
+    assert 'aria-current="page"' in html and "Homestead Wind" in html and "GEN-2018-099" not in html
+    rows = (dist / "wind" / "named_projects.csv").read_text(encoding="utf-8").splitlines()
+    assert len(rows) == 26
+    assert 'href="wind/"' in (dist / "index.html").read_text()

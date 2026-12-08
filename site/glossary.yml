@@ -81,3 +81,16 @@ s225:
 ferc:
   term: FERC
   def: The Federal Energy Regulatory Commission, the federal agency that regulates the interstate grid and sets the rules for transmission planning and grid connections.
+
+radar_review:
+  term: Military radar review (DoD Siting Clearinghouse)
+  def: The Defense Department's review of whether a tall structure, such as a wind turbine, would interfere with military radar, flight training or testing. The FAA sends every proposed structure over 200 feet to it. If it finds a risk, the developer and the military negotiate ways to limit it before the FAA issues its own determination.
+  source: https://windexchange.energy.gov/projects/radar-interference-review-process
+
+mitigation_agreement:
+  term: Mitigation agreement
+  def: A signed agreement between a developer and the Defense Department that sets how a project will limit its effect on military operations, for example by curtailing turbines during exercises or paying for radar upgrades. It takes effect when both sides have signed.
+
+faa_determination:
+  term: FAA determination
+  def: The Federal Aviation Administration's finding, after its own obstruction evaluation, of whether a proposed structure is a hazard to air navigation. A wind project cleared by the Defense Department still needs it.

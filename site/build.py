@@ -7,6 +7,7 @@ layout (site/templates/base.html):
     dist/permit/index.html        gate 1, land permit: how long BLM takes (§1402 is one measure)
     dist/queue/index.html         gate 2, grid connection: the interconnection queue
     dist/transmission/index.html  gate 3, transmission: who plans new lines (the map)
+    dist/wind/index.html          gate 4, military radar review: wind, tracked nationally
     dist/stuck/index.html         projects stuck between gates: grid-ready, waiting on BLM
     dist/solar/, dist/grid/       redirects from the old pages (their figures.json and data files stay)
 
@@ -45,7 +46,8 @@ TEMPLATES = SITE / "templates"
 # (page key, nav label, path from the site root)
 GRID_OUT = ROOT / "analysis" / "place_transmission" / "out"  # written by analysis.place_transmission.build_grid
 NAV = [("overview", "Overview", ""), ("permit", "1 Land permit", "permit/"), ("queue", "2 Grid connection", "queue/"),
-       ("transmission", "3 Transmission", "transmission/"), ("stuck", "Stuck projects", "stuck/")]
+       ("transmission", "3 Transmission", "transmission/"), ("wind", "4 Radar review: wind", "wind/"),
+       ("stuck", "Stuck projects", "stuck/")]
 # The pre-BAAJA baseline page is built by its own function; link it once it exists.
 if (SITE / "templates" / "baseline.html").exists():
     NAV.append(("baseline", "Baseline (Nov 17, 2026)", "baseline/"))
@@ -56,6 +58,7 @@ MOVED = {
 }
 STUCK_FILE = ROOT / "analysis" / "stuck" / "grid_ready_confirmed.csv"  # from the match-confirmation pass, Dec 8, 2026
 BENCH_FILE = ROOT / "analysis" / "queue_benchmark" / "out" / "benchmark.json"  # analysis/queue_benchmark/build_benchmark.py
+WIND_DIR = ROOT / "analysis" / "wind"  # gate 4: dod_reports.csv and plaintiff_projects.csv typed in from court filings; out/ from build_wind.py
 GLOSSARY_FILE = SITE / "glossary.yml"  # plain definitions; each page links a term's first use to it
 FIRST_YEAR = 2016
 TIMING_LAST_FILING_YEAR = 2023  # every filing through 2023 has had > 34 months
@@ -445,6 +448,112 @@ def stuck_figures(path: Path = STUCK_FILE, bench: dict | None = None) -> dict:
     }
 
 
+# ---------------------------------------------------------------- gate 4: wind and the military radar review
+
+WIND_CASE = {
+    "name": "Renewable Northwest v. Hegseth",
+    "court": "U.S. District Court for the District of Oregon",
+    "docket": "3:26-cv-01092",
+    "filed": "2026-05-31",
+    "injunction": "2026-08-06",
+    "docket_url": "https://www.courtlistener.com/docket/73419573/renewable-northwest-v-peter-b-hegseth/",
+    "complaint": "First Amended Complaint (ECF 36), filed 2026-06-22",
+    "complaint_url": "https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf",
+    "complaint_affected": "at least 125 utility-scale wind energy projects across 25 states (para. 18)",
+    "staff": 8,  # Second Marks Declaration (ECF 160-1) para. t: decisions rest with 8 federal civilian employees
+    "avg_days_to_agreement": 491,  # ibid. para. r: 2012-2025 average, OE/AAA notification to executed mitigation agreement
+    "agreements_since_2012": 185,  # ibid. para. r
+    "agreements_per_year_typical": 13,
+    "agreements_per_year_recent": 30,
+    "staff_source": "Second Declaration of Dale R. Marks (ECF 160-1), paras. r and t, filed 2026-11-03",
+    "news": [
+        {"title": "Pentagon moves forward on 33 wind farm agreements it had held up", "publisher": "Reuters, via WTBX", "date": "2026-12-07",
+         "url": "https://wtbx.com/2026/12/07/pentagon-moves-forward-on-33-wind-farm-agreements-it-had-held-up/"},
+        {"title": "Around 400 onshore wind projects await DoD action, official says in court", "publisher": "Utility Dive", "date": "2026-11-12",
+         "url": "https://www.utilitydive.com/news/around-400-onshore-wind-projects-await-dod-action-official-says-in-court/874521/"},
+    ],
+}
+# The five review stages the court's injunction (ECF 125 at 35-36) asks DoD to report on, in the order a project moves.
+DOD_STAGES = [
+    ("cat5_preliminary_review", 5, "Preliminary review", "DoD screens the project and either clears it (a Finding of No Impact) or issues a notice of presumed risk."),
+    ("cat4_presumed_risk_awaiting_mrt", 4, "Risk found, waiting for talks", "A notice of presumed risk was issued; the first meeting with the military's mitigation team has not happened."),
+    ("cat3_mrt_in_progress", 3, "Mitigation talks under way", "The developer and the mitigation team are negotiating. The rules give 90 days unless the developer agrees to an extension."),
+    ("cat2_awaiting_draft_ma", 2, "Talks done, waiting for a draft agreement", "No rule says when DoD must send the draft."),
+    ("cat1_awaiting_countersignature", 1, "Developer signed, waiting for DoD's signature", "No rule says when DoD must sign."),
+]
+DOD_STAGE_PLAIN = {"awaiting_countersignature": "Signed by the developer, waiting for DoD's signature",
+                   "awaiting_draft": "Talks done, waiting for DoD's draft agreement",
+                   "mrt_frozen": "Mitigation talks frozen"}
+WIND_MATCH_PLAIN = {"named": "Named in the grid operator's queue", "state_filing": "Tied by a state siting filing",
+                    "possible": "Possible match by county and size, not confirmed", "not_found": "No match found",
+                    "not_checked": "Not checked: the complaint gives no location"}
+
+
+def _num(v: str) -> int | None:
+    return int(v) if v.strip() else None
+
+
+def wind_figures(fig: dict) -> dict:
+    """Gate 4 and the national wind picture. DoD's review counts come from its court filings (approximate, as filed);
+    the named projects from the plaintiffs' complaint; queue figures from analysis/wind/out (Berkeley Lab)."""
+    verify(WIND_DIR / "out")
+    queue = json.loads((WIND_DIR / "out" / "queue_wind.json").read_text())
+    with open(WIND_DIR / "dod_reports.csv", newline="", encoding="utf-8") as f:
+        reports = list(csv.DictReader(f))
+    with open(WIND_DIR / "plaintiff_projects.csv", newline="", encoding="utf-8") as f:
+        projects = list(csv.DictReader(f))
+    for r in projects:
+        if r["dod_stage_at_complaint"] not in DOD_STAGE_PLAIN or r["queue_match"] not in WIND_MATCH_PLAIN:
+            sys.exit(f"plaintiff_projects.csv: {r['project']} has an unknown stage or match value")
+    before, after = reports[0], reports[-1]
+    stages = []
+    for key, n, label, note in DOD_STAGES:
+        stages.append({"key": key, "category": n, "label": label, "note": note,
+                       "before": _num(before[key]), "after": _num(after[key])})
+    signed = [r for r in projects if r["dod_stage_at_complaint"] == "awaiting_countersignature"]
+    waiting = [r for r in projects if r["dod_stage_at_complaint"] != "awaiting_countersignature"]
+    mw = lambda rs: round(sum(float(r["mw"]) for r in rs if r["mw"]))  # noqa: E731
+    tied = [r for r in projects if r["queue_match"] in ("named", "state_filing")]
+    public = []
+    for r in sorted(projects, key=lambda r: (r["dod_stage_at_complaint"] == "awaiting_countersignature", -float(r["mw"] or 0))):
+        row = {k: r[k] for k in ("project", "plaintiff", "state", "location", "mw", "complaint_para", "dod_stage_at_complaint", "queue_match")}
+        row["dod_stage"] = DOD_STAGE_PLAIN[r["dod_stage_at_complaint"]]
+        row["queue"] = WIND_MATCH_PLAIN[r["queue_match"]]
+        if r["queue_match"] in ("named", "state_filing"):  # only tied matches carry a queue id; possible ones are counted
+            row |= {k: r[k] for k in ("queue_id", "queue_region", "queue_mw", "ia_status", "match_basis", "evidence_url")}
+        public.append(row)
+    blm = next(g for g in fig["groups"] if g["key"] == "onshore_wind")
+    return {
+        "case": WIND_CASE,
+        "reports": reports,
+        "before_date": before["report_date"],
+        "after_date": after["report_date"],
+        "stages": stages,
+        "total_before": _num(before["total_in_review"]),
+        "total_after": _num(after["total_in_review"]),
+        "cleared_no_impact_latest": _num(after["cat5_cleared_no_impact_in_period"]),
+        "countersigned_latest": _num(before["cat1_awaiting_countersignature"]),
+        "past_deadline_latest": _num(after["cat3_past_deadline"]) + _num(after["cat4_past_deadline"]),
+        "named": {
+            "n": len(projects), "mw_stated": mw(projects), "with_mw": sum(1 for r in projects if r["mw"]),
+            "signed_n": len(signed), "signed_mw": mw(signed),
+            "waiting_n": len(waiting), "waiting_mw": mw(waiting),
+            "waiting_names": [r["project"] for r in sorted(waiting, key=lambda r: -float(r["mw"] or 0))],
+            "tied_n": len(tied),
+            "possible_n": sum(1 for r in projects if r["queue_match"] == "possible"),
+            "not_found_n": sum(1 for r in projects if r["queue_match"] == "not_found"),
+            "not_checked_n": sum(1 for r in projects if r["queue_match"] == "not_checked"),
+            "grid_ready_waiting": [r["project"] for r in waiting if r["queue_match"] in ("named", "state_filing") and r["ia_status"] == "IA Executed"],
+            "projects": public,
+            "checked": "2026-12-08",
+        },
+        "queue": queue,
+        "blm": {"as_of": fig["as_of"], "cases": blm["cases"], "overdue_2026": blm["overdue"][-1], "baseline_10_2026": blm["baseline_10"][2026],
+                "median_months_to_decision": blm["timing"]["median_months_to_decision"], "note": blm["note"],
+                "source": "permit/figures.json, groups[key=onshore_wind]"},
+    }
+
+
 # ---------------------------------------------------------------- front door
 
 BILL = {
@@ -696,7 +805,10 @@ PATH_GATES = [
     {"n": 3, "name": "Transmission", "measured": "maps", "bill": "BAAJA: joint planning", "bill_sections": "BAAJA §225", "href": "transmission/", "page": "Transmission",
      "wide": "When the grid is full, new transmission lines are needed.",
      "sub": ["When the grid is full, new", "transmission lines are needed."]},
-    {"n": 4, "name": "Buyer and financing", "measured": "", "bill": "", "bill_sections": "", "href": "", "page": "",
+    {"n": 4, "name": "Radar review", "measured": "tracks", "bill": "", "bill_sections": "", "href": "wind/", "page": "Radar review: wind",
+     "wide": "Tall turbines: the military checks radar, then the FAA rules.",
+     "sub": ["Wind turbines: the military checks", "radar, then the FAA rules."]},
+    {"n": 5, "name": "Buyer and financing", "measured": "", "bill": "", "bill_sections": "", "href": "", "page": "",
      "wide": "A utility or other customer signs to buy the power. Not measured.",
      "sub": ["A utility or other customer signs", "to buy the power. Not measured."]},
 ]
@@ -830,12 +942,25 @@ def main(argv: list[str] | None = None) -> None:
         w = csv.DictWriter(f, fieldnames=list(stuck["confirmed"][0]))
         w.writeheader()
         w.writerows(stuck["confirmed"])
+    wind = wind_figures(fig)
+    write_page("wind", "wind.html", wind, w=wind, bill=BILL)
+    with open(args.out / "wind" / "named_projects.csv", "w", newline="", encoding="utf-8") as f:
+        cols = list(dict.fromkeys(k for r in wind["named"]["projects"] for k in r))
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(wind["named"]["projects"])
     # The front door's definitions carry numbers (the gigawatt comparison), so its figures.json lists them too.
     over = overview_figures(grid, fig["solar_lead"], stuck) | {
         "bill_gate_2": BILL_GATE_2,
         # Plain-language restatements of figures above: 8.3% built is about 1 in 12.
         "plain": {"built_one_in": round(100 / grid["completion"]["southwest"]["pct"]),
                   "built_one_in_from": "completion_pct.southwest"},
+        "gate_4": {k: wind[k] for k in ("before_date", "after_date", "total_before", "total_after", "cleared_no_impact_latest",
+                                        "countersigned_latest", "past_deadline_latest")}
+                  | {"released_latest": wind["countersigned_latest"] + wind["cleared_no_impact_latest"], "review_deadline_days": 90,
+                     "named_waiting_n": wind["named"]["waiting_n"], "named_waiting_mw": wind["named"]["waiting_mw"],
+                     "named_waiting_gw": round(wind["named"]["waiting_mw"] / 1000, 1),
+                     "wind_active_gw": wind["queue"]["active_gw"], "source": "wind/figures.json"},
         "path_to_power": [{k: g[k] for k in ("n", "name", "wide", "measured", "bill", "bill_sections", "page")} for g in PATH_GATES],
         "glossary": glossary,
     }
@@ -852,7 +977,7 @@ def main(argv: list[str] | None = None) -> None:
     write_json(args.out / "grid" / "figures.json", grid_page)
     for name in ("data.json", "memberships.csv"):
         shutil.copyfile(args.out / "transmission" / name, args.out / "grid" / name)
-    print(f"Built {args.out} (index, permit/, queue/, transmission/, stuck/; solar/ and grid/ redirect); solar from {snapshot} (data as of {fig['as_of']})")
+    print(f"Built {args.out} (index, permit/, queue/, transmission/, wind/, stuck/; solar/ and grid/ redirect); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:
         print(f"  36-month status, filed {p['label']}: {p['applications']} of {p['filed_in_period']} old enough")

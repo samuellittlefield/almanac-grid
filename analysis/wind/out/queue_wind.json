@@ -1,0 +1,151 @@
+{
+ "source": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition (data through 2025), CC BY 4.0",
+ "source_url": "https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics",
+ "input_sha256": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6",
+ "as_of": "2025-12-31",
+ "measure": "onshore wind MW of each request (parts typed Wind); offshore wind left out",
+ "active_requests": 809,
+ "active_gw": 196.4,
+ "ia_executed_requests": 254,
+ "ia_executed_gw": 54.9,
+ "regions": [
+  {
+   "key": "MISO",
+   "label": "MISO",
+   "requests": 222,
+   "gw": 46.7,
+   "ia_executed_gw": 4.1,
+   "names_public": false
+  },
+  {
+   "key": "ERCOT",
+   "label": "ERCOT",
+   "requests": 146,
+   "gw": 44.7,
+   "ia_executed_gw": 15.3,
+   "names_public": true
+  },
+  {
+   "key": "SPP",
+   "label": "SPP",
+   "requests": 124,
+   "gw": 27.3,
+   "ia_executed_gw": 12.2,
+   "names_public": false
+  },
+  {
+   "key": "West",
+   "label": "West (outside CAISO)",
+   "requests": 219,
+   "gw": 58.0,
+   "ia_executed_gw": 12.1,
+   "names_public": false
+  },
+  {
+   "key": "PJM",
+   "label": "PJM",
+   "requests": 45,
+   "gw": 7.3,
+   "ia_executed_gw": 3.6,
+   "names_public": false
+  },
+  {
+   "key": "CAISO",
+   "label": "CAISO",
+   "requests": 25,
+   "gw": 6.7,
+   "ia_executed_gw": 5.7,
+   "names_public": true
+  },
+  {
+   "key": "NYISO",
+   "label": "NYISO",
+   "requests": 18,
+   "gw": 2.9,
+   "ia_executed_gw": 0.0,
+   "names_public": true
+  },
+  {
+   "key": "Southeast",
+   "label": "Southeast (outside an RTO)",
+   "requests": 8,
+   "gw": 2.6,
+   "ia_executed_gw": 1.8,
+   "names_public": false
+  },
+  {
+   "key": "ISO-NE",
+   "label": "ISO-NE",
+   "requests": 2,
+   "gw": 0.0,
+   "ia_executed_gw": 0.0,
+   "names_public": true
+  }
+ ],
+ "top_states": [
+  {
+   "state": "TX",
+   "gw": 48.9
+  },
+  {
+   "state": "IL",
+   "gw": 17.1
+  },
+  {
+   "state": "CO",
+   "gw": 11.4
+  },
+  {
+   "state": "OK",
+   "gw": 9.9
+  },
+  {
+   "state": "WA",
+   "gw": 9.0
+  },
+  {
+   "state": "OR",
+   "gw": 8.7
+  },
+  {
+   "state": "MT",
+   "gw": 7.6
+  },
+  {
+   "state": "KS",
+   "gw": 7.5
+  },
+  {
+   "state": "IA",
+   "gw": 7.3
+  },
+  {
+   "state": "CA",
+   "gw": 7.0
+  }
+ ],
+ "completion_cohort": [
+  2000,
+  2020
+ ],
+ "completion": {
+  "wind": {
+   "requested_gw": 946.1,
+   "operational_gw": 137.9,
+   "requests": 5487,
+   "pct": 14.6
+  },
+  "solar": {
+   "requested_gw": 974.6,
+   "operational_gw": 97.9,
+   "requests": 9923,
+   "pct": 10.0
+  },
+  "all": {
+   "requested_gw": 3590.9,
+   "operational_gw": 460.6,
+   "requests": 22334,
+   "pct": 12.8
+  }
+ }
+}

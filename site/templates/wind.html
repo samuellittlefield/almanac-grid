@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "path.html" import path_mini %}
+{% set c = w.case %}
+{% set n = w.named %}
+{% set q = w.queue %}
+{% block title %}Almanac Grid · Gate 4, radar review: wind projects waiting on the military{% endblock %}
+{% block description %}Onshore wind projects need the Defense Department's radar review before the FAA rules. About {{ w.total_after }} were still in it on {{ w.after_date|isodate }}, by DoD's own count in court. Tracked nationally from court filings and grid-connection queues.{% endblock %}
+{% block footer_note %}DoD counts as filed {{ w.after_date|isodate }}; queue data through {{ q.as_of|isodate }}{% endblock %}
+{% block css %}
+.callout { background: var(--callout); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+.callout p:last-child { margin-bottom: 0; }
+.num td:not(:first-child), .num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.stage .note { display: block; font-size: 13px; color: var(--ink-2); }
+.tot td { font-weight: 650; border-top: 2px solid var(--axis); }
+.big3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
+.big3 > div { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.big3 .v { font-size: 28px; font-weight: 620; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.big3 .d { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.projects td { vertical-align: top; font-size: 14px; }
+.projects td:last-child, .projects th:last-child { text-align: left; white-space: normal; min-width: 220px; }
+.projects td:first-child { min-width: 200px; }
+.projects td.mw { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.projects .grp td { background: var(--callout); font-weight: 650; font-size: 14px; }
+.projects .q { color: var(--ink-2); }
+.flag { font-weight: 650; }
+{% endblock %}
+{% block main %}
+  <aside class="here" aria-label="Where this page fits">
+    {{ path_mini([4], root) }}
+    <div>
+      <p>Gate 4 on <a href="{{ root }}#path">the path to power</a>: the military's review of tall structures. It applies to wind projects in every state, so this page is national.</p>
+      <p>It answers one question: how many wind projects is the Defense Department still holding, and which ones?</p>
+    </div>
+  </aside>
+  <p class="kicker">Gate 4 · military radar review · onshore wind, all states · DoD counts as filed {{ w.after_date|isodate }}</p>
+  <h1>Wind projects waiting on the military's radar review</h1>
+  <p class="lede">On {{ w.after_date|isodate }} the Defense Department told a federal court it had signed {{ w.countersigned_latest }} held-up {{ term('mitigation_agreement', 'mitigation agreements') }} and cleared {{ w.cleared_no_impact_latest }} more wind projects. By its own count, about {{ w.total_after }} onshore wind projects are still in its {{ term('radar_review', 'radar review') }}, down from about {{ w.total_before }} a month earlier, and {{ w.past_deadline_latest }} of them are past the review's 90-day deadline.</p>
+
+  <div class="callout">
+    <p><strong>What the gate is.</strong> Any structure over 200 feet goes to the FAA, which asks the Defense Department's Siting Clearinghouse whether it would interfere with radar or flight training. If the military finds a risk, the developer and the military negotiate a mitigation agreement. Only then does the FAA issue its {{ term('faa_determination', 'determination') }}. From 2012 to 2025 that took {{ c.avg_days_to_agreement }} days on average, from FAA filing to a signed agreement.</p>
+    <p><strong>Why it was stuck.</strong> In mid-2025 the department stopped signing off on wind projects. Developers, trade groups and {{ 19 }} states sued in <em>{{ c.name }}</em> ({{ c.court }}). On {{ c.injunction|isodate }} the court ordered reviews restarted and monthly status reports. The department says {{ c.staff }} federal employees make every decision on the whole queue.</p>
+    <p><strong>Why now.</strong> The release came the day after {{ term('baaja', 'BAAJA') }} was signed on {{ bill.signed|isodate }}. The monthly reports give a dated count to track from here.</p>
+  </div>
+
+  <div class="big3">
+    <div><div class="v">~{{ w.total_after }}</div><div class="d">wind projects still in DoD review on {{ w.after_date|isodate }} (about {{ w.total_before }} on {{ w.before_date|isodate }})</div></div>
+    <div><div class="v">{{ w.countersigned_latest + w.cleared_no_impact_latest }}</div><div class="d">released to the FAA in the latest month: {{ w.countersigned_latest }} agreements countersigned, {{ w.cleared_no_impact_latest }} found to have no impact</div></div>
+    <div><div class="v">{{ n.waiting_n }}</div><div class="d">of {{ n.n }} wind projects that sued by name were earlier in review than a DoD signature, about {{ (n.waiting_mw / 1000)|round(1) }} GW</div></div>
+  </div>
+
+  <h2 id="stages">Where the review stands</h2>
+  <p class="sub">DoD's five review stages, in the order a project moves through them, with the approximate counts it gave the court. A project cleared at any stage goes to the FAA.</p>
+  <div class="tablewrap"><table class="num">
+    <thead><tr><th>Stage</th><th>{{ w.before_date|isodate }}</th><th>{{ w.after_date|isodate }}</th></tr></thead>
+    <tbody>
+      {% for s in w.stages %}
+      <tr class="stage"><td>{{ s.label }}<span class="note">{{ s.note }}</span></td><td>{{ '~' ~ s.before if s.before is not none else '—' }}</td><td>{{ ('~' ~ s.after if s.after else '0') if s.after is not none else '—' }}</td></tr>
+      {% endfor %}
+      <tr class="tot"><td>In review</td><td>~{{ w.total_before }}</td><td>~{{ w.total_after }}</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">"—": the November filing gives no separate count for the preliminary-review stage; its total of about {{ w.total_before }} covers all five. The December total is the sum of the four stages it reports. DoD gives every count as approximate. Past the 90-day deadline on {{ w.after_date|isodate }}: about {{ w.reports[-1].cat3_past_deadline }} projects in mitigation talks and {{ w.reports[-1].cat4_past_deadline }} waiting for talks, counting agreed extensions.</p>
+
+  <h2 id="named">The projects named in the lawsuit</h2>
+  <p>DoD's filings give counts, not names. The developers who sued name {{ n.n }} of their projects, about {{ (n.mw_stated / 1000)|round(1) }} GW where the complaint gives a size, and say where each stood in review in June 2026. The complaint says the freeze touched {{ c.complaint_affected.split(' (')[0] }}.</p>
+  <ul>
+    <li><strong>{{ n.signed_n }} were waiting only for DoD's signature</strong> (about {{ (n.signed_mw / 1000)|round(1) }} GW). DoD now says it has countersigned every project in that stage, so these have most likely moved to the FAA. The filing does not list them, so this is not confirmed project by project.</li>
+    <li><strong>{{ n.waiting_n }} were earlier in review</strong> (about {{ (n.waiting_mw / 1000)|round(1) }} GW): {{ n.waiting_names[:-1]|join(', ') }} and {{ n.waiting_names[-1] }}. Most were waiting for DoD to send a draft agreement, a stage where DoD reports sending no drafts in the latest month.</li>
+  </ul>
+  {% if n.grid_ready_waiting %}
+  <p class="callout"><span class="flag">Grid-ready and still waiting:</span> {{ n.grid_ready_waiting|join(' and ') }} {{ 'has' if n.grid_ready_waiting|length == 1 else 'have' }} a signed {{ term('interconnection_agreement', 'interconnection agreement') }} and {{ 'was' if n.grid_ready_waiting|length == 1 else 'were' }} still waiting for a draft mitigation agreement when the suit was filed. It is the wind version of the <a href="{{ root }}stuck/">solar projects waiting on BLM</a>: done with the grid, held at a federal gate.</p>
+  {% endif %}
+  <div class="tablewrap"><table class="projects">
+    <thead><tr><th>Project</th><th>State</th><th>MW</th><th>Grid-connection queue</th></tr></thead>
+    <tbody>
+      {% for group, label in [('waiting', 'Earlier in DoD review when the suit was filed'), ('signed', 'Waiting only for DoD’s signature when the suit was filed')] %}
+      <tr class="grp"><td colspan="4">{{ label }}</td></tr>
+      {% for r in n.projects if (r.dod_stage_at_complaint == 'awaiting_countersignature') == (group == 'signed') %}
+      <tr>
+        <td><strong>{{ r.project }}</strong><br><span class="q">{{ r.location }}{% if group == 'waiting' %} · {{ r.dod_stage }}{% endif %} · complaint para. {{ r.complaint_para }}</span></td>
+        <td>{{ r.state or '—' }}</td>
+        <td class="mw">{{ (r.mw|float)|round|int|num if r.mw else '—' }}</td>
+        <td>{% if r.queue_id %}{{ r.queue_region }} request {{ r.queue_id }}, {{ r.ia_status }}. <span class="q">{{ r.queue }}: <a href="{{ r.evidence_url }}">source</a></span>{% else %}<span class="q">{{ r.queue }}</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="small">Queue matches, checked {{ n.checked|isodate }}: {{ n.tied_n }} tied to a request by name or by a state siting filing; {{ n.possible_n }} possible by county and size alone, counted but not named; {{ n.not_found_n }} with no match; {{ n.not_checked_n }} not checked because the complaint gives no location. Berkeley Lab's queue data names projects only in ERCOT, CAISO, NYISO, ISO-NE and part of PJM. The list is in <a href="named_projects.csv">named_projects.csv</a>.</p>
+
+  <h2 id="queue">Wind in the grid-connection queue, nationally</h2>
+  <p>At the end of {{ q.as_of[:4] }}, {{ q.active_requests|num }} active grid-connection requests included onshore wind, {{ q.active_gw|round|int }} GW of it. {{ q.ia_executed_gw|round|int }} GW had a signed interconnection agreement. Of wind requested from {{ q.completion_cohort[0] }} to {{ q.completion_cohort[1] }}, {{ q.completion.wind.pct|pct(1) }} has been built, against {{ q.completion.solar.pct|pct(1) }} for solar and {{ q.completion.all.pct|pct(1) }} for all types.</p>
+  <div class="tablewrap"><table class="num">
+    <thead><tr><th>Region</th><th>Requests</th><th>Onshore wind, GW</th><th>With a signed agreement, GW</th></tr></thead>
+    <tbody>
+      {% for r in q.regions if r.gw > 0 %}
+      <tr><td>{{ r.label }}</td><td>{{ r.requests|num }}</td><td>{{ r.gw }}</td><td>{{ r.ia_executed_gw }}</td></tr>
+      {% endfor %}
+      <tr class="tot"><td>All regions</td><td>{{ q.active_requests|num }}</td><td>{{ q.active_gw }}</td><td>{{ q.ia_executed_gw }}</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Most wind sits in the middle of the country: {% for s in q.top_states[:5] %}{{ s.state }} {{ s.gw }} GW{{ ', ' if not loop.last }}{% endfor %}. Offshore wind is left out; it has its own federal lease and permit process.</p>
+
+  <h2 id="federal-land">Wind on federal land</h2>
+  <p>A few wind projects also need a BLM {{ term('land_permit', 'land permit') }}, gate 1. On {{ w.blm.as_of|isodate }}, {{ w.blm.overdue_2026.overdue }} of {{ w.blm.overdue_2026.open }} open BLM wind applications ({{ w.blm.overdue_2026.pct|pct(1) }}) were more than 60 days past the {{ term('s1402', '§1402') }} deadline, against {{ w.blm.baseline_10_2026.pct|pct(1) }} over {{ w.blm.baseline_10_2026.first }}–{{ w.blm.baseline_10_2026.last }}. With {{ w.blm.cases }} cases since 2016, that is too few to read as a trend; <a href="{{ root }}permit/#types">Land permit</a> has the detail.</p>
+
+  <section class="method" id="method">
+    <h2>Sources and method</h2>
+    <ul>
+      <li><strong>DoD review counts:</strong> the department's filings in <a href="{{ c.docket_url }}">{{ c.name }}, No. {{ c.docket }}</a>: {% for r in w.reports %}<a href="{{ r.url }}">{{ r.document }}</a> (ECF {{ r.ecf }}, {{ r.report_date|isodate }}){{ '; ' if not loop.last }}{% endfor %}. Counts are as filed and approximate. Staffing and the 491-day average: {{ c.staff_source }}.</li>
+      <li><strong>Named projects:</strong> the plaintiffs' <a href="{{ c.complaint_url }}">{{ c.complaint }}</a>, paras. 32 to 51. Review stages are as of that complaint; DoD's later filings do not name projects.</li>
+      <li><strong>Queue:</strong> {{ q.source }}, counting each request's onshore wind MW. Matches to named projects were checked against the grid operators' public studies and state siting filings, linked in the table.</li>
+      <li><strong>Federal land:</strong> the same BLM snapshot as <a href="{{ root }}permit/">Land permit</a>.</li>
+      <li><strong>News:</strong> {% for a in c.news %}<a href="{{ a.url }}">{{ a.title }}</a> ({{ a.publisher }}, {{ a.date|isodate }}){{ '; ' if not loop.last }}{% endfor %}.</li>
+      <li><strong>Not covered yet:</strong> the FAA's own obstruction-evaluation cases, which have locations and status for every turbine filing, and the earlier status reports (September and October). Both would let this page follow projects one by one.</li>
+      <li>Every number on this page is in <a href="figures.json">figures.json</a>.</li>
+    </ul>
+  </section>
+{% endblock %}

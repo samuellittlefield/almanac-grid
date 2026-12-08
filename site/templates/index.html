@@ -29,7 +29,7 @@
 .finding .k { font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
 .finding .big { font-size: 20px; line-height: 1.4; font-weight: 560; margin-bottom: 10px; }
 .finding p:last-child { margin-bottom: 0; }
-.gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 16px 0 8px; }
 .gates a { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
 .gates a:hover { border-color: var(--ink-2); }
 .gates .n { font-size: 13px; color: var(--ink-2); }
@@ -56,12 +56,20 @@
     <p>They are {{ o.stuck_names[:-1]|join(', ') }} and {{ o.stuck_names[-1] }}{% if o.stuck.confirmed_states|length == 1 %}, all in {{ {'CA': 'California', 'AZ': 'Arizona', 'NV': 'Nevada'}[o.stuck.confirmed_states|first] }}{% endif %}. {{ term('s1402', '§1402') }} lets developers sue over a pattern of missed permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. <a href="stuck/">See the projects and how they were checked</a>.</p>
   </section>
 
-  <h2 id="gates">The three gates today</h2>
+  <section class="finding" id="finding-wind" aria-labelledby="finding-wind-k">
+    <div class="k" id="finding-wind-k">New · wind, nationally · gate 4</div>
+    <p class="big">The Defense Department says about {{ o.gate_4.total_after }} onshore wind projects are still in its radar review, down from about {{ o.gate_4.total_before }} a month earlier. {{ o.gate_4.past_deadline_latest }} are past the review's {{ o.gate_4.review_deadline_days }}-day deadline.</p>
+    <p>Of the wind projects that sued over the review by name, {{ o.gate_4.named_waiting_n }}, about {{ o.gate_4.named_waiting_gw }} GW, were further back than waiting for a signature. <a href="wind/">See the review stage by stage and the named projects</a>.</p>
+  </section>
+
+  <h2 id="gates">The gates today</h2>
   {% set g1 = o.gate_1.overdue_2026 %}
   <div class="gates">
     <a href="permit/"><div class="n">Gate 1</div><div class="t">Land permit</div><div class="v">{{ g1.pct|pct }}</div><div class="d">of open BLM solar applications were more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}.</div></a>
     <a href="queue/"><div class="n">Gate 2</div><div class="t">Grid connection</div><div class="v">{{ o.active_gw.value|round|int }} GW</div><div class="d">requested by proposed plants in AZ, CO, NM, NV and UT at the end of {{ o.queue_as_of[:4] }}. About 1 in {{ o.plain.built_one_in }} gigawatts requested in the past got built.</div></a>
     <a href="transmission/"><div class="n">Gate 3</div><div class="t">Transmission</div><div class="v">{{ o.gate_3.exempt_gw }} GW</div><div class="d">of that queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, which BAAJA's joint planning rules leave out unless they opt in.</div></a>
+    {% set g4 = o.gate_4 %}
+    <a href="wind/"><div class="n">Gate 4 · all states</div><div class="t">Radar review: wind</div><div class="v">~{{ g4.total_after }}</div><div class="d">wind projects still in the Defense Department's radar review on {{ g4.after_date|isodate }}, by its own count in court, after it released {{ g4.released_latest }} in a month.</div></a>
   </div>
 
   <figure id="path" class="pathfig">
@@ -70,7 +78,7 @@
   </figure>
 
   <h2 id="baaja">What BAAJA changes, gate by gate</h2>
-  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, was signed on {{ bill.signed|isodate }}. It changes all three gates. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
+  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, was signed on {{ bill.signed|isodate }}. It changes the first three gates. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
   <ul class="bill-list">
     <li><span class="gate">Gate 1, land permit.</span> §1402 sets deadlines for federal permit decisions, such as BLM's, and lets developers sue over a pattern of missed deadlines, compared with the previous {{ bill.s1402_lookback_years }} years. The first claims can be filed on {{ bill.s1402_first_claims|isodate }}, or {{ bill.s1402_first_claims_eis|isodate }} for projects with an environmental review. <a href="permit/#s1402">Land permit</a> applies the test to BLM's past solar decisions.</li>
     <li><span class="gate">Gate 2, grid connection.</span> §{{ b2.sections[0].section }} has {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (here, CAISO and SPP) to study requests with a single decision point, nonrefundable financial security and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} and §{{ b2.sections[2].section }} cover faster study tools and grid data. <a href="queue/#baaja">Grid connection</a> has the details.</li>
