@@ -84,7 +84,7 @@ def verify_freeze(paths: dict[str, Path]) -> dict[str, str]:
     is a record, so a changed input means a new, separately dated baseline, not a silent edit."""
     sums_file = FREEZE / "SHA256SUMS"
     if not sums_file.exists():
-        sys.exit(f"{sums_file.relative_to(ROOT)} is missing; run python site/baseline.py --freeze once")
+        sys.exit(f"{sums_file.relative_to(ROOT)} is missing; run python site/baseline_page.py --freeze once")
     want = dict(reversed(line.split(maxsplit=1)) for line in sums_file.read_text().splitlines() if line.strip())
     got = {}
     for name, path in paths.items():

@@ -729,13 +729,18 @@ def main(argv: list[str] | None = None) -> None:
     write_page("overview", "index.html", None, o=over, bill=BILL, b2=BILL_GATE_2, ext=OUTSIDE)
     write_json(args.out / "overview" / "figures.json", over)
     write_json(args.out / "figures.json", fig)  # byte-identical to the pre-v2 deployed /figures.json
-    # The pre-BAAJA baseline (dist/baseline/): self-contained in site/baseline.py.
-    import baseline
-    baseline.build(args.out, snapshot, fig, fig["solar_status_36_months"], env, common, Terms(glossary))
-    print(f"Built {args.out} (index, grid/, solar/, baseline/); solar from {snapshot} (data as of {fig['as_of']})")
+    print(f"Built {args.out} (index, grid/, solar/); solar from {snapshot} (data as of {fig['as_of']})")
     print(f"  2025 solar filings without a full 12 months yet: {solar['last_cohort_short']} of {solar['cohorts'][-1]['filed']}")
     for p in fig["solar_status_36_months"]["periods"]:
         print(f"  36-month status, filed {p['label']}: {p['applications']} of {p['filed_in_period']} old enough")
+    # The pre-BAAJA baseline (dist/baseline/): self-contained in site/baseline_page.py.
+    # Loaded by path: a bare "import baseline" would find the baseline/ data directory first.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("baseline_page", SITE / "baseline_page.py")
+    baseline = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(baseline)
+    baseline.build(args.out, snapshot, fig, fig["solar_status_36_months"], env, common, Terms(glossary))
+    print("  baseline/: pre-BAAJA baseline, data as of 2026-11-17")
     if not args.linkedin:
         print("  No --linkedin given: the byline has no link yet.")
 
