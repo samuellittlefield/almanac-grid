@@ -34,9 +34,13 @@ Then give one verdict:
 - `CONFIRMED`: a public source ties this BLM project to a request with an executed IA (or in construction).
 - `LIKELY`: same developer + POI + MW + timing, but no single document names both.
 - `UNCONFIRMED`: no public evidence either way after the sources below.
-- `RULED OUT`: the request belongs to another project, is withdrawn or suspended, the IA isn't executed, or BLM has already decided the case.
+- `RULED OUT`: the case fails one of two separate tests (below).
 
-**`RULED OUT` needs proof.** If the evidence leans against the match but nothing shows the request belongs to another project (sizes or voltages don't line up, or another project fits better), keep `UNCONFIRMED` at `low` confidence. Start `notes` with `SUSPECTED MISMATCH:` and say what doesn't fit and what would prove it. Before calling a size or voltage a mismatch, check every public figure for the project (FAST-41, PUCN dockets, BLM, the developer); they often differ by phase.
+**Two tests, two standards of proof.**
+- **Grid status: is the matched request still active with an executed IA?** If a current queue listing shows it `withdrawn` or `suspended`, or the IA isn't executed, the case can't be grid-ready even if the match is right, so it is `RULED OUT`. interconnection.fyi is enough for this test (Berkeley Lab's NV Energy statuses are stale): use `medium` confidence and say in `notes` that NV Energy's own queue or a FERC filing would raise it to `high`. Also `RULED OUT` if BLM has already decided the case.
+- **Identity: does the request belong to this project?** This test needs proof: a document tying the request to another project (e.g. a utility filing naming it). A size or voltage mismatch, or another project that fits better, is not proof.
+
+**A suspected identity mismatch stays `UNCONFIRMED`.** If the evidence leans against the match but nothing shows the request belongs to another project (sizes or voltages don't line up, or another project fits better), keep `UNCONFIRMED` at `low` confidence. Start `notes` with `SUSPECTED MISMATCH:` and say what doesn't fit and what would prove it. Before calling a size or voltage a mismatch, check every public figure for the project (FAST-41, PUCN dockets, BLM, the developer); they often differ by phase.
 
 ## Where to look (best first)
 
