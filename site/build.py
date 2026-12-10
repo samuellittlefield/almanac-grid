@@ -852,8 +852,8 @@ class Terms:
             src = f' <a class="src" href="{escape(t["source"])}">Source</a>' if t.get("source") else ""
             items.append(f'<dt id="t-{key}">{escape(t["term"])}</dt><dd>{escape(t["def"])}{src}</dd>')
         return Markup(
-            '<section class="terms" id="terms" aria-labelledby="terms-h"><h2 id="terms-h">Terms on this page</h2>'
-            f'<dl>{"".join(items)}</dl></section>'
+            '<section class="terms" id="terms" aria-labelledby="terms-h"><details><summary><h2 id="terms-h">Terms on this page</h2>'
+            f'<span class="n">{len(items)} defined</span></summary><dl>{"".join(items)}</dl></details></section>'
         )
 
 

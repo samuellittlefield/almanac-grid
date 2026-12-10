@@ -16,99 +16,149 @@
 </script>
 {% endblock %}
 {% block css %}
-.funnel { display: grid; gap: 14px; margin: 4px 0 0; }
-.funnel .step { display: grid; gap: 4px; }
-.funnel .lab { font-size: 15px; }
-.funnel .lab b { font-variant-numeric: tabular-nums; }
-.funnel .track { height: 14px; background: var(--grid); border-radius: 3px; overflow: hidden; }
-.funnel .fill { height: 100%; background: var(--s1); border-radius: 3px; }
-.funnel .fill.alt { background: var(--muted); }
-.funnel hr { border: 0; border-top: 1px dashed var(--axis); margin: 6px 0 0; }
-.funnel .group { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
-.finding { background: var(--callout); border-radius: 8px; padding: 18px 20px; margin: 24px 0 8px; }
-.finding .k { font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
-.finding .big { font-size: 20px; line-height: 1.4; font-weight: 560; margin-bottom: 10px; }
-.finding p:last-child { margin-bottom: 0; }
-.gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 16px 0 8px; }
-.gates a { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-.gates a:hover { border-color: var(--ink-2); }
-.gates .n { font-size: 13px; color: var(--ink-2); }
-.gates .t { font-weight: 650; margin: 2px 0 6px; }
-.gates .v { font-size: 28px; font-weight: 620; line-height: 1.15; }
-.gates .d { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
-.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 20px 0 8px; }
-.findings .finding { margin: 0; }
-.findings .finding .big { font-size: 18px; }
+.pipeline { position: relative; margin-top: 48px; }
+.pipeline::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--night-line); }
+.pipeline ol { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 14px; }
+.pipeline .end { flex: 0 0 auto; align-self: center; padding: 9px 16px; border-radius: 22px; background: var(--night-2); border: 1px solid var(--night-line); font-size: 14px; color: var(--on-night-3); }
+.pipeline .end.built { background: var(--leaf); border-color: var(--leaf); color: var(--night); font-weight: 600; }
+.pipeline .gate { flex: 1 1 0; min-width: 0; display: flex; }
+.pipeline .gate a { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 14px; background: var(--raised); border: 1px solid var(--night-edge); box-shadow: 0 18px 40px rgba(0,0,0,.35); color: var(--on-night); text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
+.pipeline .gate a:hover, .pipeline .gate a:focus-visible { transform: translateY(-3px); border-color: var(--amber); color: var(--on-night); }
+.pipeline .n { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-3); }
+.pipeline .v { font: 700 44px/1.05 var(--display); letter-spacing: -0.03em; color: var(--amber); }
+.pipeline .d { font-size: 14px; line-height: 1.45; color: var(--on-night-2); }
+.pipeline + .small { color: var(--on-night-3); margin: 16px 0 0; }
+.held { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-lift); padding: clamp(24px, 4vw, 44px); }
+.held h2 { margin: 0 0 28px; max-width: 760px; }
+.held .kicker { margin-bottom: 10px; }
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.case { border: 1px solid var(--grid); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px; background: var(--callout); }
+.case .k { font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.case .head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+.case .big { font: 700 30px/1.15 var(--display); letter-spacing: -0.02em; margin: 0; }
+.case .meta { font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.case ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.case li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: 10px; font-size: 15px; }
+.case li.cleared { background: var(--leaf-tint); }
+.case li.cleared span:last-child { color: var(--leaf-ink); font-weight: 600; }
+.case li.held { background: var(--amber-tint); border: 1.5px solid var(--amber); }
+.case li.held span:last-child { color: var(--amber-ink); font-weight: 700; }
+.case p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.case .go { font-weight: 600; margin-top: auto; }
+.after-held { margin-top: 20px; }
+.clock { position: relative; margin: 36px 0 8px; }
+.clock::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 3px; background: var(--axis); }
+.clock ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+.clock li { display: flex; flex-direction: column; gap: 6px; }
+.clock .dot { width: 24px; height: 24px; border-radius: 12px; background: var(--night); }
+.clock .dot.next { background: var(--surface); border: 3px solid var(--amber); }
+.clock .dot.open { background: var(--surface); border: 3px dashed var(--muted); }
+.clock .when { font-size: 14px; font-weight: 600; color: var(--muted); }
+.clock .what { font: 600 20px/1.25 var(--display); }
+.clock .d { font-size: 14px; color: var(--ink-2); }
 .reach td, .reach th { text-align: left; white-space: normal; vertical-align: top; }
 .reach td:first-child { font-weight: 600; min-width: 120px; }
 .bill-list { padding-left: 20px; }
-.bill-list li { margin-bottom: 10px; }
+.bill-list li { margin-bottom: 12px; }
 .bill-list .gate { font-weight: 650; }
 .cite { font-size: 13px; color: var(--muted); }
-.status { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; margin: 20px 0 0; }
+.status { border-left: 3px solid var(--amber); padding: 2px 0 2px 14px; margin: 20px 0 0; }
 #sources ul { padding-left: 20px; font-size: 14px; color: var(--ink-2); }
 #sources li { margin-bottom: 6px; }
+@media (max-width: 900px) { .pipeline::before { display: none; } .pipeline .end { display: none; } .pipeline ol { flex-wrap: wrap; } .pipeline .gate { flex: 1 1 220px; } }
+{% endblock %}
+{% block body_class %}{% endblock %}
+{% block hero %}
+  {% set nat = o.national %}
+  {% set g4 = o.gate_4 %}
+  {% set g1 = o.gate_1.overdue_2026 %}
+  <p class="kicker">From public records · United States</p>
+  <h1>Where U.S. clean energy projects <em>get stuck</em></h1>
+  <p class="lede">A new solar, wind or battery project has to clear several public gates before it can be built: a {{ term('land_permit', 'land permit') }}, a grid connection, new transmission where the grid is full and, for wind, a military radar review. Almanac Grid tracks where projects stall at each gate, starting from before {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</p>
+
+  <section class="pipeline" id="gates" aria-labelledby="gates-h">
+    <h2 id="gates-h" class="visually-hidden">The gates today</h2>
+    <ol>
+      <li class="end" aria-hidden="true">Proposed</li>
+      <li class="gate"><a href="permit/"><span class="n">Gate 1 · Land permit</span><span class="v">{{ g1.pct|pct }}</span><span class="d">of open BLM solar applications more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}</span></a></li>
+      <li class="gate"><a href="queue/"><span class="n">Gate 2 · Grid connection</span><span class="v">1 in {{ nat.built_one_in }}</span><span class="d">gigawatts requested {{ nat.cohort[0] }}–{{ nat.cohort[1] }} got built; {{ nat.active_gw|round|int|num }} GW are waiting now</span></a></li>
+      <li class="gate"><a href="transmission/"><span class="n">Gate 3 · Transmission</span><span class="v">{{ o.gate_3.exempt_gw }} GW</span><span class="d">of the Southwest queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, outside BAAJA's joint planning unless they opt in</span></a></li>
+      <li class="gate"><a href="wind/"><span class="n">Gate 4 · Radar review</span><span class="v">~{{ g4.total_after }}</span><span class="d">wind projects still in the Defense Department's review on {{ g4.after_date|isodate }}</span></a></li>
+      <li class="end built" aria-hidden="true">Built</li>
+    </ol>
+  </section>
+  <p class="small">A fifth gate, finding a buyer and financing, is not measured. Any one gate can stop a project. <a href="#path">How the gates fit together</a>.</p>
 {% endblock %}
 {% block main %}
   {% set nat = o.national %}
-  <p class="kicker">Land permits, grid connections, transmission and military review · United States · from public records</p>
-  <h1>Where U.S. clean energy projects get stuck</h1>
-  <p class="lede">A new solar, wind or battery project has to clear several public gates before it can be built: a {{ term('land_permit', 'land permit') }}, a grid connection, new transmission where the grid is full and, for wind, a military radar review. Almanac Grid tracks where projects stall at each gate, starting from before {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</p>
-  <p>At the end of {{ nat.queue_as_of[:4] }}, {{ nat.active_gw|round|int|num }} GW of proposed plants were waiting in the country's grid-connection {{ term('queue', 'queues') }}. Of what was requested from {{ nat.cohort[0] }} to {{ nat.cohort[1] }}, about 1 gigawatt in {{ nat.built_one_in }} got built.</p>
-
-  <h2 id="finding">Stuck between gates</h2>
-  <p class="sub">Projects that have cleared the grid connection and are held at a federal gate. These are the cases only joined records can show.</p>
   {% set st = o.stuck %}
   {% set g4 = o.gate_4 %}
   {% set wf = o.wind_finding.projects[0] if o.wind_finding.projects else none %}
-  <div class="findings">
-    <section class="finding" aria-labelledby="finding-k">
-      <div class="k" id="finding-k">Solar · waiting on BLM · gate 1</div>
-      <p class="big">At least {{ st.confirmed_n }} solar projects on federal land, about {{ st.confirmed_gw }} GW, have a signed grid-connection agreement and have waited {{ st.confirmed_months_min }} to {{ st.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} permit.</p>
-      <p>They are {{ o.stuck_names[:-1]|join(', ') }} and {{ o.stuck_names[-1] }}{% if o.stuck.confirmed_states|length == 1 %}, all in {{ {'CA': 'California', 'AZ': 'Arizona', 'NV': 'Nevada'}[o.stuck.confirmed_states|first] }}{% endif %}. Up to {{ st.plausible_n }} more may be in the same position. <a href="stuck/">The projects and how they were checked</a>.</p>
-    </section>
-    <section class="finding" id="finding-wind" aria-labelledby="finding-wind-k">
-      <div class="k" id="finding-wind-k">Wind · waiting on the military · gate 4</div>
-      {% if wf %}<p class="big">{{ wf.project }} ({{ wf.state }}, {{ wf.mw }} MW) signed its grid-connection agreement in {{ o.wind_finding.ia_signed[:4] }} and, a year later, was still waiting for the Defense Department's draft mitigation agreement, by the developers' June 2026 complaint.</p>{% endif %}
-      <p>By the department's own count in court, about {{ g4.total_after }} onshore wind projects were still in its radar review on {{ g4.after_date|isodate }}, down from about {{ g4.total_before }} a month earlier; {{ g4.past_deadline_latest }} are past the review's {{ g4.review_deadline_days }}-day deadline. <a href="wind/">The review stage by stage and the named projects</a>.</p>
-    </section>
-  </div>
-  <p class="small">{{ term('s1402', '§1402') }} lets developers sue over a pattern of missed federal permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. Almanac Grid makes no judgment on whether any project has a claim.</p>
+  <section class="held lift" id="finding" aria-labelledby="finding-h">
+    <p class="kicker">Only joined records show this</p>
+    <h2 id="finding-h">Cleared for the grid. Held at a federal gate.</h2>
+    <div class="cases">
+      <article class="case" aria-labelledby="finding-k">
+        <div class="k" id="finding-k">Solar · held at gate 1</div>
+        <div class="head"><p class="big">At least {{ st.confirmed_n }} solar projects</p><span class="meta">{{ st.confirmed_gw }} GW{% if st.confirmed_states|length == 1 %} · {{ {'CA': 'California', 'AZ': 'Arizona', 'NV': 'Nevada'}[st.confirmed_states|first] }}{% endif %}</span></div>
+        <ul>
+          <li class="cleared"><span><strong>Grid connection</strong></span><span>Agreement signed</span></li>
+          <li class="held"><span><strong>Land permit</strong> · {{ term('blm', 'BLM') }}</span><span>Waiting {{ st.confirmed_months_min }}–{{ st.confirmed_months_max }} months</span></li>
+        </ul>
+        <p>{{ o.stuck_names[:-1]|join(', ') }} and {{ o.stuck_names[-1] }}, on federal land. Up to {{ st.plausible_n }} more may be in the same position.</p>
+        <a class="go" href="stuck/">The projects and how they were checked →</a>
+      </article>
+      <article class="case" id="finding-wind" aria-labelledby="finding-wind-k">
+        <div class="k" id="finding-wind-k">Wind · held at gate 4</div>
+        {% if wf %}<div class="head"><p class="big">{{ wf.project }}</p><span class="meta">{{ wf.mw }} MW · {{ wf.state }}</span></div>
+        <ul>
+          <li class="cleared"><span><strong>Grid connection</strong></span><span>Agreement signed {{ o.wind_finding.ia_signed[:4] }}</span></li>
+          <li class="held"><span><strong>Radar review</strong> · Defense Dept.</span><span>No draft agreement a year later</span></li>
+        </ul>{% endif %}
+        <p>One of about {{ g4.total_after }} onshore wind projects still in review on {{ g4.after_date|isodate }}, down from about {{ g4.total_before }} a month earlier; {{ g4.past_deadline_latest }} are past the {{ g4.review_deadline_days }}-day deadline, by the department's own count in court.</p>
+        <a class="go" href="wind/">The review stage by stage →</a>
+      </article>
+    </div>
+    <p class="small after-held">{{ term('s1402', '§1402') }} lets developers sue over a pattern of missed federal permit deadlines from {{ bill.s1402_first_claims|isodate }}, if they can show they are able to build. Almanac Grid makes no judgment on whether any project has a claim.</p>
+  </section>
 
-  <h2 id="gates">The gates today</h2>
-  {% set g1 = o.gate_1.overdue_2026 %}
-  <div class="gates">
-    <a href="permit/"><div class="n">Gate 1 · federal land</div><div class="t">Land permit</div><div class="v">{{ g1.pct|pct }}</div><div class="d">of open BLM solar applications were more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}.</div></a>
-    <a href="queue/"><div class="n">Gate 2 · all regions</div><div class="t">Grid connection</div><div class="v">{{ nat.built_pct|pct(1) }}</div><div class="d">of capacity requested {{ nat.cohort[0] }}–{{ nat.cohort[1] }} got built, from {{ nat.built_lowest.built_pct|pct(1) }} in {{ nat.built_lowest.label }} to {{ nat.built_highest.built_pct|pct(1) }} in {{ nat.built_highest.label }}.</div></a>
-    <a href="transmission/"><div class="n">Gate 3 · Southwest map</div><div class="t">Transmission</div><div class="v">{{ o.gate_3.exempt_gw }} GW</div><div class="d">of the Southwest queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, which BAAJA's joint planning rules leave out unless they opt in.</div></a>
-    <a href="wind/"><div class="n">Gate 4 · all states</div><div class="t">Radar review</div><div class="v">~{{ g4.total_after }}</div><div class="d">wind projects still in the Defense Department's review on {{ g4.after_date|isodate }}, after it released {{ g4.released_latest }} in a month.</div></a>
-  </div>
-
-  <h2 id="reach">Where the records reach</h2>
-  <p class="sub">Each gate has its own public record, and they don't all cover the same ground.</p>
-  <div class="tablewrap"><table class="reach">
-    <thead><tr><th>Gate</th><th>Record</th><th>Covers</th></tr></thead>
-    <tbody>
-      <tr><td>1 Land permit</td><td>BLM case records</td><td>Federal land, which is mostly in the West. Elsewhere, siting is a state and county decision with no single public record.</td></tr>
-      <tr><td>2 Grid connection</td><td>Berkeley Lab's queue data, through {{ nat.queue_as_of[:4] }}</td><td>Every region, compared on <a href="queue/">Grid connection</a>, with the Southwest in depth.</td></tr>
-      <tr><td>3 Transmission</td><td>Utility territories and planning regions</td><td>The Southwest: Arizona, Colorado, Nevada, New Mexico, Utah, and California's grid operator.</td></tr>
-      <tr><td>4 Radar review</td><td>The Defense Department's filings in court</td><td>Onshore wind in every state, counted by review stage, plus the projects named in the lawsuit.</td></tr>
-    </tbody>
-  </table></div>
+  <section id="baaja" aria-labelledby="baaja-h">
+    <h2 id="baaja-h">What BAAJA changes, and when</h2>
+    <p class="sub">BAAJA, the {{ bill.name.split(' (')[0] }}, changes gates 1 to 3. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
+    <div class="clock">
+      <ol>
+        <li><span class="dot" aria-hidden="true"></span><span class="when">Before the law</span><span class="what">Baseline frozen</span><a class="d" href="baseline/">The pre-BAAJA record →</a></li>
+        <li><span class="dot" aria-hidden="true"></span><span class="when">{{ bill.signed|isodate }}</span><span class="what">Signed into law</span><span class="d">{{ bill.vehicle }}</span></li>
+        <li><span class="dot next" aria-hidden="true"></span><span class="when">{{ bill.s1402_first_claims|isodate }}</span><span class="what">First §1402 claims</span><span class="d">Gate 1: suits over missed permit deadlines</span></li>
+        <li><span class="dot open" aria-hidden="true"></span><span class="when">Date not set</span><span class="what">FERC rules</span><span class="d">Gates 2 and 3: queue rules and joint planning</span></li>
+      </ol>
+    </div>
+    <ul class="bill-list">
+      <li><span class="gate">Gate 1, land permit.</span> §1402 sets deadlines for federal permit decisions, such as BLM's, and lets developers sue over a pattern of missed deadlines, compared with the previous {{ bill.s1402_lookback_years }} years. The first claims can be filed on {{ bill.s1402_first_claims|isodate }}, or {{ bill.s1402_first_claims_eis|isodate }} for projects with an environmental review. <a href="permit/#s1402">Land permit</a> applies the test to BLM's past solar decisions.</li>
+      <li><span class="gate">Gate 2, grid connection.</span> §{{ b2.sections[0].section }} has {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (in the Southwest, CAISO and SPP) to study requests with a single decision point, nonrefundable financial security and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} and §{{ b2.sections[2].section }} cover faster study tools and grid data. <a href="queue/#baaja">Grid connection</a> has the details.</li>
+      <li><span class="gate">Gate 3, transmission.</span> {{ term('s225', '§225') }} requires neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, lets FERC permit a qualifying line if states deny it or do not act. <a href="transmission/#baaja">Transmission</a> maps who it reaches.</li>
+    </ul>
+    <p class="status"><strong>Status:</strong> signed into law on {{ bill.signed|isodate }} as {{ bill.vehicle }}. <span class="small">§1402 and §225 checked against the <a href="{{ bill.enacted_text_url }}">enrolled text</a> on {{ bill.enacted_checked|isodate }}.</span></p>
+  </section>
 
   <figure id="path" class="pathfig">
-    <figcaption><div class="t">The path to power</div><div class="d">What a {{ term('proposed_project', 'proposed power plant') }} has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
+    <figcaption><div class="t">How the gates fit together</div><div class="d">What a {{ term('proposed_project', 'proposed power plant') }} has to clear before it runs. Select a gate to see what Almanac Grid measures there.</div></figcaption>
     {{ path_full(root) }}
   </figure>
 
-  <h2 id="baaja">What BAAJA changes, gate by gate</h2>
-  <p>BAAJA, the {{ bill.name.split(' (')[0] }}, was signed on {{ bill.signed|isodate }}. It changes gates 1 to 3. Most changes wait on FERC rules or on deadlines that have not run yet, so today's numbers are the starting point.</p>
-  <ul class="bill-list">
-    <li><span class="gate">Gate 1, land permit.</span> §1402 sets deadlines for federal permit decisions, such as BLM's, and lets developers sue over a pattern of missed deadlines, compared with the previous {{ bill.s1402_lookback_years }} years. The first claims can be filed on {{ bill.s1402_first_claims|isodate }}, or {{ bill.s1402_first_claims_eis|isodate }} for projects with an environmental review. <a href="permit/#s1402">Land permit</a> applies the test to BLM's past solar decisions.</li>
-    <li><span class="gate">Gate 2, grid connection.</span> §{{ b2.sections[0].section }} has {{ term('ferc', 'FERC') }} require each {{ term('grid_operator', 'grid operator') }} (in the Southwest, CAISO and SPP) to study requests with a single decision point, nonrefundable financial security and withdrawal penalties meant to deter speculative projects. §{{ b2.sections[1].section }} and §{{ b2.sections[2].section }} cover faster study tools and grid data. <a href="queue/#baaja">Grid connection</a> has the details.</li>
-    <li><span class="gate">Gate 3, transmission.</span> {{ term('s225', '§225') }} requires neighboring {{ term('planning_region', 'planning regions') }} to plan {{ term('transmission_line', 'lines') }} between them together, with costs assigned to the customers who benefit. Another section, §2101, lets FERC permit a qualifying line if states deny it or do not act. <a href="transmission/#baaja">Transmission</a> maps who it reaches.</li>
-  </ul>
-  <p class="status"><strong>Status:</strong> signed into law on {{ bill.signed|isodate }} as {{ bill.vehicle }}. <span class="small">§1402 and §225 checked against the <a href="{{ bill.enacted_text_url }}">enrolled text</a> on {{ bill.enacted_checked|isodate }}.</span></p>
+  <section id="reach" aria-labelledby="reach-h">
+    <h2 id="reach-h">Where the records reach</h2>
+    <p class="sub">Each gate has its own public record, and they don't all cover the same ground.</p>
+    <div class="tablewrap"><table class="reach">
+      <thead><tr><th>Gate</th><th>Record</th><th>Covers</th></tr></thead>
+      <tbody>
+        <tr><td>1 Land permit</td><td>BLM case records</td><td>Federal land, which is mostly in the West. Elsewhere, siting is a state and county decision with no single public record.</td></tr>
+        <tr><td>2 Grid connection</td><td>Berkeley Lab's queue data, through {{ nat.queue_as_of[:4] }}</td><td>Every region, compared on <a href="queue/">Grid connection</a>, with the Southwest in depth.</td></tr>
+        <tr><td>3 Transmission</td><td>Utility territories and planning regions</td><td>The Southwest: Arizona, Colorado, Nevada, New Mexico, Utah, and California's grid operator.</td></tr>
+        <tr><td>4 Radar review</td><td>The Defense Department's filings in court</td><td>Onshore wind in every state, counted by review stage, plus the projects named in the lawsuit.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section id="sources">
     <h2>Sources</h2>

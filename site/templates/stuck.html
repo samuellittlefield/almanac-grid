@@ -4,8 +4,6 @@
 {% block description %}Solar projects that already hold a signed grid-connection agreement but have waited more than five years for a BLM land permit. {{ s.confirmed_n }} confirmed, {{ s.plausible_n }} more possible.{% endblock %}
 {% block footer_note %}BLM data as of {{ s.as_of|isodate }}; matches checked {{ s.checked|isodate }}{% endblock %}
 {% block css %}
-.callout { background: var(--callout); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
-.callout p:last-child { margin-bottom: 0; }
 .proj { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
 .proj h3 { font-size: 17px; margin: 0 0 6px; }
 .proj dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 12px; margin: 0; font-size: 15px; }
@@ -13,19 +11,21 @@
 .proj dd { margin: 0; }
 .counts td:not(:first-child), .counts th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 {% endblock %}
-{% block main %}
-  <aside class="here" aria-label="Where this page fits">
-    {{ path_mini([1, 2], root) }}
-    <div>
-      <p>Between gates 1 and 2 on <a href="{{ root }}#path">the path to power</a>: projects that have cleared the <a href="{{ root }}queue/">grid connection</a> and are still waiting on the <a href="{{ root }}permit/">land permit</a>.</p>
-      <p>It answers one question: which long-pending BLM solar applications are already ready on the grid side?</p>
+{% block hero %}
+  <div class="hero-split">
+    <div class="txt">
+      <p class="kicker">Stuck between gates · BLM solar right-of-way applications · data as of {{ s.as_of|isodate }}</p>
+      <h1>Grid-ready solar projects <em>still waiting on BLM</em></h1>
+      <p class="lede">At least {{ s.confirmed_n }} solar projects on federal land, about {{ s.confirmed_gw }} {{ term('gigawatt', 'GW') }} in all, hold a signed {{ term('interconnection_agreement', 'interconnection agreement') }} and have waited {{ s.confirmed_months_min }} to {{ s.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} decision. {% if s.confirmed_with_battery_n == s.confirmed_n %}Every one is a solar-plus-battery project, so about {{ s.confirmed_battery_gw }} GW of {{ term('battery_storage', 'battery storage') }} is waiting with them. {% endif %}Up to {{ s.plausible_n }} more may be in the same position; public records don't settle it yet.</p>
     </div>
-  </aside>
-  <p class="kicker">Stuck between gates · BLM solar right-of-way applications · data as of {{ s.as_of|isodate }}</p>
-  <h1>Grid-ready solar projects still waiting on BLM</h1>
-  <p class="lede">At least {{ s.confirmed_n }} solar projects on federal land, about {{ s.confirmed_gw }} {{ term('gigawatt', 'GW') }} in all, hold a signed {{ term('interconnection_agreement', 'interconnection agreement') }} and have waited {{ s.confirmed_months_min }} to {{ s.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} decision. {% if s.confirmed_with_battery_n == s.confirmed_n %}Every one is a solar-plus-battery project, so about {{ s.confirmed_battery_gw }} GW of {{ term('battery_storage', 'battery storage') }} is waiting with them. {% endif %}Up to {{ s.plausible_n }} more may be in the same position; public records don't settle it yet.</p>
-
-  <div class="callout">
+    <div class="answer" aria-label="Confirmed grid-ready projects waiting on BLM">
+      <div class="v">{{ s.confirmed_n }}</div>
+      <p class="ctx">solar projects, {{ s.confirmed_gw }} GW, with a signed grid agreement, waiting {{ s.confirmed_months_min }}–{{ s.confirmed_months_max }} months for a BLM decision. Up to {{ s.plausible_n }} more may be.</p>
+    </div>
+  </div>
+{% endblock %}
+{% block main %}
+  <div class="callout lift">
     <p><strong>Why these projects.</strong> Many applications in a long BLM backlog may never be built. These {{ s.confirmed_n }} have done the expensive grid-side work: a utility or grid operator has studied them and signed an agreement to connect them. For them, the land permit is the gate that is still closed.</p>
     <p>Under {{ term('s1402', '§1402') }} of {{ term('baaja', 'BAAJA') }}, law since {{ bill.signed|isodate }}, an applicant can sue over a pattern of missed permit deadlines from {{ bill.s1402_first_claims|isodate }}. To get a remedy it must show it can build the project. Almanac Grid makes no judgment on whether any project here has a claim.</p>
   </div>

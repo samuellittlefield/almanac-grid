@@ -60,21 +60,34 @@
 .tip.on { opacity: 1; }
 {% endblock %}
 {% block footer_note %}Data from public BLM records, as of {{ as_of.strftime('%B %-d, %Y') }}{% endblock %}
-{% block main %}
-  <aside class="here" aria-label="Where this page fits">
-    {{ path_mini([1], root) }}
-    <div>
-      <p>Gate 1 of three on <a href="{{ root }}#path">the path to power</a>: the {{ term('land_permit', 'land permit') }}. Next: <a href="{{ root }}queue/">grid connection</a> and <a href="{{ root }}transmission/">transmission</a>.</p>
-      <p>It answers one question: how long does {{ term('blm', 'BLM') }} take to decide whether a solar project can use federal land?</p>
+{% block hero %}
+  {% set o26 = lead.overdue_2026 %}
+  <div class="hero-split">
+    <div class="txt">
+      <p class="kicker">Gate 1 · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
+      <h1>More of BLM's open solar applications are past deadline <em>than at any point since {{ solar.overdue[0].year }}</em></h1>
+      <p class="lede">How long does {{ term('blm', 'BLM') }} take to decide whether a solar project can use federal land? Of applications filed in {{ lead.early.first }}–{{ lead.early.last }}, {{ lead.early.pct|pct }} were decided within 12 months. Of those filed in {{ lead.late.first }}–{{ lead.late.last }}, {{ lead.late.pct|pct }} were.</p>
     </div>
-  </aside>
-  <p class="kicker">Gate 1, land permit · Bureau of Land Management · data as of {{ as_of.strftime('%B %-d, %Y') }}</p>
-  <h1>How long BLM takes to decide solar right-of-way applications</h1>
-  <p class="lede">Of solar applications filed with the Bureau of Land Management in {{ lead.early.first }}–{{ lead.early.last }}, {{ lead.early.pct|pct }} were decided within 12 months. Of those filed in {{ lead.late.first }}–{{ lead.late.last }}, {{ lead.late.pct|pct }} were.</p>
-  <p class="sub">Solar right-of-way applications on BLM land, from public agency records. Wind, transmission, pipelines and geothermal leases appear near the end of the page for comparison.</p>
+    <div class="answer" aria-label="Open solar applications past the §1402 deadline">
+      <div class="v">{{ o26.pct|pct }}</div>
+      <p class="ctx">of open solar applications more than 60 days past deadline on {{ as_of.strftime('%B %-d') }}: {{ o26.overdue }} of {{ o26.open }}</p>
+      <div class="bars">
+        <div><div class="row"><span>{{ o26.year }}</span><b>{{ o26.pct|pct }}</b></div><div class="track"><div class="fill" style="width:{{ o26.pct }}%"></div></div></div>
+        <div><div class="row"><span>Previous 10 years</span><b>{{ o26.baseline_10.pct|pct }}</b></div><div class="track"><div class="fill base" style="width:{{ o26.baseline_10.pct }}%"></div></div></div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block main %}
+  <div class="stats lift">
+    <div class="stat"><div class="label">Decided within a year</div><div class="value">{{ lead.late.pct|pct }}</div><div class="ctx">of applications filed {{ lead.late.first }}–{{ lead.late.last }}, against {{ lead.early.pct|pct }} for {{ lead.early.first }}–{{ lead.early.last }}</div></div>
+    {% set p2 = s36.periods[1] %}
+    <div class="stat"><div class="label">Still pending after 3 years</div><div class="value">{{ p2.pending_pct|pct }}</div><div class="ctx">of the {{ p2.applications }} applications filed {{ p2.label }}</div></div>
+  </div>
+  <p class="sub" style="margin-top:20px">Solar right-of-way applications on BLM land, from public agency records. Wind, transmission, pipelines and geothermal leases appear near the end of the page for comparison.</p>
 
-  <section class="readfirst" aria-labelledby="rf">
-    <h2 id="rf">Read this first</h2>
+  <details class="care" id="rf">
+    <summary>Read this first: five limits of these records</summary>
     <ul>
       <li><strong>The clock starts when an application arrived, not when it was complete.</strong> BLM records the date it received an application. It does not publish when an application was complete enough to process. Every elapsed time and overdue share on this page therefore overstates delay, by an unknown amount that may differ by project type and year.</li>
       <li><strong>Solar and wind denial and withdrawal rates are lower bounds.</strong> BLM closed {{ solar.outcomes.outcome_unclear_pct|pct }} of the solar decisions here, and {{ f.groups[1].outcomes.outcome_unclear_pct|pct }} of the wind decisions, without recording a grant, rejection or withdrawal. Some of those were likely rejections or withdrawals.</li>
@@ -83,7 +96,7 @@
       <li><strong>{{ term('s1402', '§1402') }} of {{ term('baaja', 'BAAJA') }} became law on {{ bill.signed|isodate }}.</strong> The deadline comparison below applies its test to past years. Only patterns after enactment count under the law, and the first claims can be filed on {{ bill.s1402_first_claims|isodate }}, so these figures are a starting point, not a finding under it.</li>
     </ul>
     <p class="small" style="margin:10px 0 0">Full definitions, sources and exclusions are in <a href="#method">Methodology</a>.</p>
-  </section>
+  </details>
 
   <h2 id="solar">How many solar applications BLM decides within a year</h2>
   <div class="stats">

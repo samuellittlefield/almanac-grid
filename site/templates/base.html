@@ -12,8 +12,11 @@
 <meta property="og:description" content="{{ self.description() }}">
 {% if site_url %}<meta property="og:url" content="{{ site_url }}{{ path }}">{% endif %}
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232a78d6'/%3E%3Cpath d='M5.5 3v10M10.5 3v10M3 5.5h10M3 10.5h10' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23082019'/%3E%3Cpath d='M5.5 3v10M10.5 3v10M3 5.5h10M3 10.5h10' stroke='%23FFB224' stroke-width='1.2'/%3E%3C/svg%3E">
 {% if path %}<script>/* /grid -> /grid/, so the page's relative links and data load resolve */ if (/\/[^\/.]+$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 {% include "site.css" %}
 {% block css %}{% endblock %}
@@ -21,23 +24,35 @@
 {% block head %}{% endblock %}
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
+{%- set gate_keys = ['permit', 'queue', 'transmission', 'wind'] %}
+<header class="top band">
+  <div class="wrap bar">
     <a class="brand" href="{{ root or './' }}">Almanac Grid</a>
-    <span class="byline">Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}<a class="todo" href="#" title="LinkedIn URL not set yet">Samuel Littlefield</a>{% endif %}</span>
     <nav class="site" aria-label="Site">
-      {% for key, label, href in nav %}<a href="{{ root }}{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      <a href="{{ root or './' }}"{% if page == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+      <a href="{{ root }}#gates"{% if page in gate_keys %} class="on"{% endif %}>The gates</a>
+      {% for key, label, href in nav if key not in gate_keys and key != 'overview' %}<a href="{{ root }}{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label.split(' (')[0] }}</a>{% endfor %}
     </nav>
+    <span class="byline">by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}<a class="todo" href="#" title="LinkedIn URL not set yet">Samuel Littlefield</a>{% endif %}</span>
   </div>
+  {% block gatetrack %}{% if page in gate_keys %}
+  <nav class="gatetrack wrap" aria-label="The gates">
+    <ol>{% for key, label, href in nav if key in gate_keys %}<li><a href="{{ root }}{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}</ol>
+  </nav>{% endif %}{% endblock %}
 </header>
 
-<main class="wrap">
+<main>
+<div class="band"><div class="wrap hero">
+{% block hero %}{% endblock %}
+</div></div>
+<div class="wrap body {% block body_class %}{% endblock %}">
 {% block main %}{% endblock %}
 {{ terms_section() }}
+</div>
 </main>
 
 <footer>
-  <div class="wrap">Almanac Grid · Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}Samuel Littlefield{% endif %} · {% block footer_note %}{% endblock %} · <a href="#{% block sources_anchor %}method{% endblock %}">Sources and method</a></div>
+  <div class="wrap"><span class="name">Almanac Grid</span><span>Built by {% if linkedin %}<a href="{{ linkedin }}" rel="author">Samuel Littlefield</a>{% else %}Samuel Littlefield{% endif %} from public agency records</span><span>{% block footer_note %}{% endblock %}</span><a href="#{% block sources_anchor %}method{% endblock %}">Sources and method</a></div>
 </footer>
 <script>
 /* Glossary terms: a term's first use links to "Terms on this page". With script, tapping it, or pressing
@@ -75,6 +90,8 @@
     a.addEventListener('click', toggle);
     a.addEventListener('keydown', function (e) { if (e.key === ' ') toggle(e); });
   });
+  function openTerms() { var h = location.hash; if (h === '#terms' || h.indexOf('#t-') === 0) { var d = document.querySelector('.terms details'); if (d) d.open = true; } }
+  openTerms(); window.addEventListener('hashchange', openTerms);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
   document.addEventListener('click', function (e) { if (open && !open.pop.contains(e.target) && e.target !== open.a) close(false); });
 })();

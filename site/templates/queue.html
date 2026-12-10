@@ -26,19 +26,25 @@
 .bill ul { padding-left: 20px; }
 .bill li { margin-bottom: 10px; }
 {% endblock %}
-{% block main %}
-  <aside class="here" aria-label="Where this page fits">
-    {{ path_mini([2], root) }}
-    <div>
-      <p>Gate 2 of three on <a href="{{ root }}#path">the path to power</a>: the grid connection. Before it: the <a href="{{ root }}permit/">land permit</a>. After it: <a href="{{ root }}transmission/">transmission</a>.</p>
-      <p>It answers one question: how many proposed plants are asking to connect, and how far do they get?</p>
+{% block hero %}
+  <div class="hero-split">
+    <div class="txt">
+      <p class="kicker">Gate 2, grid connection · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+      <h1>In the Southwest, about 1 in {{ (100 / c.southwest.value)|round|int }} gigawatts requested <em>gets built</em></h1>
+      <p class="lede">Developers of {{ term('proposed_project', 'proposed power plants') }} in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, totaling {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}. Together they are called {{ term('queue', 'the queue') }}. Each request is studied by the {{ term('utility', 'utility') }} or {{ term('grid_operator', 'grid operator') }} whose lines it would join. These are proposals: in the past, about 1 in {{ (100 / c.southwest.value)|round|int }} gigawatts requested in these states got built.</p>
     </div>
-  </aside>
-  <p class="kicker">Gate 2, grid connection · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
-  <h1>How far proposed power plants get in the Southwest's grid queues</h1>
-  <p class="lede">Developers of {{ term('proposed_project', 'proposed power plants') }} in Arizona, Colorado, Nevada, New Mexico and Utah have {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }}, totaling {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}. Together they are called {{ term('queue', 'the queue') }}. Each request is studied by the {{ term('utility', 'utility') }} or {{ term('grid_operator', 'grid operator') }} whose lines it would join. These are proposals: in the past, about 1 in {{ (100 / c.southwest.value)|round|int }} gigawatts requested in these states got built.</p>
-
-  <div class="stats q4" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
+    <div class="answer" aria-label="Share of requested capacity that got built">
+      <div class="v">{{ g.completion.southwest.pct|pct }}</div>
+      <p class="ctx">of capacity requested {{ g.completion.cohort[0] }}–{{ g.completion.cohort[1] }} in these five states got built</p>
+      <div class="bars">
+        <div><div class="row"><span>Southwest</span><b>{{ g.completion.southwest.pct|pct }}</b></div><div class="track"><div class="fill" style="width:{{ (100 * g.completion.southwest.pct / [g.completion.southwest.pct, g.completion.us.pct]|max)|round(1) }}%"></div></div></div>
+        <div><div class="row"><span>United States</span><b>{{ g.completion.us.pct|pct }}</b></div><div class="track"><div class="fill base" style="width:{{ (100 * g.completion.us.pct / [g.completion.southwest.pct, g.completion.us.pct]|max)|round(1) }}%"></div></div></div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block main %}
+  <div class="stats q4 lift" aria-label="Southwest queue at the end of {{ g.queue_as_of[:4] }}">
     <div class="stat"><div class="label">Proposed, asking to connect</div><div class="value">{{ g.active_gw|round|int }} GW</div><div class="ctx">{{ g.active_requests|num }} active requests; almost none built yet</div></div>
     <div class="stat"><div class="label">With a signed agreement</div><div class="value">{{ g.ia_executed_gw|round|int }} GW</div><div class="ctx">{{ g.ia_executed_pct|pct }} of {{ term('queue', 'the queue') }} has a signed {{ term('interconnection_agreement', 'interconnection agreement') }}</div></div>
     <div class="stat"><div class="label">Built from these queues</div><div class="value">{{ g.operational_gw_all_years }} GW</div><div class="ctx">requests of any year that became working plants</div></div>

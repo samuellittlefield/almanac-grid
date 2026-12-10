@@ -68,20 +68,22 @@ svg.map { width: 100%; height: auto; display: block; }
 .bill h3 { margin: 20px 0 6px; }
 @media (prefers-reduced-motion: reduce) { .ba { transition: none; } }
 {% endblock %}
-{% block main %}
-  <aside class="here" aria-label="Where this page fits">
-    {{ path_mini([3], root) }}
-    <div>
-      <p>Gate 3 of three on <a href="{{ root }}#path">the path to power</a>: transmission. Before it: the <a href="{{ root }}permit/">land permit</a> and the <a href="{{ root }}queue/">grid connection</a>.</p>
-      <p>It answers one question: who plans the new lines a project may need, and who is outside that planning?</p>
+{% block hero %}
+  <div class="hero-split">
+    <div class="txt">
+      <p class="kicker">Gate 3, transmission · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
+      <h1>{{ g.outside_any_region_gw }} GW of the Southwest queue sits <em>outside any planning region</em></h1>
+      <p class="lede">When the grid near a {{ term('proposed_project', 'proposed power plant') }} is full, the plant needs new {{ term('transmission_line', 'transmission lines') }}. In Arizona, Colorado, Nevada, New Mexico and Utah, those lines are planned by the {{ term('utility', 'utility') }} or {{ term('grid_operator', 'grid operator') }} whose system the plant would join, within its {{ term('planning_region', 'planning region') }}, or on its own if it belongs to none. Its {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }} total {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}; {{ g.outside_any_region_gw }} GW of them sit with providers outside any planning region. This page records that starting point, from before {{ term('baaja', 'BAAJA') }} became law, so that changes after it can be measured.</p>
+      <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
     </div>
-  </aside>
-  <p class="kicker">Gate 3, transmission · Arizona, Colorado, Nevada, New Mexico and Utah · end of {{ g.queue_as_of[:4] }}</p>
-  <h1>Who plans new transmission lines in the Southwest</h1>
-  <p class="lede">When the grid near a {{ term('proposed_project', 'proposed power plant') }} is full, the plant needs new {{ term('transmission_line', 'transmission lines') }}. In Arizona, Colorado, Nevada, New Mexico and Utah, those lines are planned by the {{ term('utility', 'utility') }} or {{ term('grid_operator', 'grid operator') }} whose system the plant would join, within its {{ term('planning_region', 'planning region') }}, or on its own if it belongs to none. Its {{ g.active_requests|num }} active {{ term('interconnection_request', 'grid-connection requests') }} total {{ g.active_gw|round|int }} {{ term('gigawatt', 'GW') }}; {{ g.outside_any_region_gw }} GW of them sit with providers outside any planning region. This page records that starting point, from before {{ term('baaja', 'BAAJA') }} became law, so that changes after it can be measured.</p>
-  <p class="sub">The requests sit with {{ g.providers_with_queue }} utilities and grid operators. {{ inside }} of them plan transmission within one of {{ g.planning_regions_with_queue|length }} planning regions. The other {{ outside }}, federal, state and city utilities, belong to none and hold {{ g.outside_any_region_gw }} GW of the queue.</p>
-
-  <figure class="mapcard" id="mapcard" aria-label="Map of grid territories">
+    <div class="answer" aria-label="Queue capacity outside any planning region">
+      <div class="v">{{ g.outside_any_region_gw }} GW</div>
+      <p class="ctx">of {{ g.active_gw|round|int }} GW in the queue sits with {{ outside }} federal, state and city utilities that plan new lines on their own</p>
+    </div>
+  </div>
+{% endblock %}
+{% block main %}
+  <figure class="mapcard lift" id="mapcard" aria-label="Map of grid territories">
     <div class="mapbar">
       <p class="t" id="mapq">Who plans the transmission</p>
       <div class="seg" role="group" aria-label="Map view">

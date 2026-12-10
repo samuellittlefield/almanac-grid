@@ -159,17 +159,29 @@ def test_path_to_power_graphic(dist):
 
 
 def test_pages_say_which_gate_they_cover(dist):
+    # Gate pages mark themselves in the gate track under the header (Dec 10, 2026 redesign).
     import re
 
-    for page, gates in (("permit/index.html", ["Land permit"]), ("queue/index.html", ["Grid connection"]),
-                        ("transmission/index.html", ["Transmission"]), ("stuck/index.html", ["Land permit", "Grid connection"])):
+    for page, gate in (("permit/index.html", "1 Land permit"), ("queue/index.html", "2 Grid connection"),
+                       ("transmission/index.html", "3 Transmission"), ("wind/index.html", "4 Radar review: wind")):
         html = (dist / page).read_text()
-        aside = html[html.index('class="here"'):html.index("</aside>")]
-        here = re.findall(r'<g class="mgate here">.*?\d\s+([A-Za-z ]+)</text>', aside, re.S)
-        assert here == gates, (page, here)
-        assert 'href="../#path"' in aside
+        track = html[html.index('class="gatetrack'):html.index("</nav>", html.index('class="gatetrack'))]
+        assert re.findall(r'aria-current="page">([^<]+)</a>', track) == [gate], page
+        assert track.count("<li>") == 4
+    for page in ("index.html", "stuck/index.html", "baseline/index.html"):
+        assert 'class="gatetrack' not in (dist / page).read_text(), page
     grid = (dist / "transmission" / "index.html").read_text()
     assert 'href="../permit/#esmeralda7"' in grid
+
+
+def test_terms_drawer_and_hero(dist):
+    # Every page leads with its answer in the band, then the evidence; the glossary folds into a drawer.
+    for page in ("index.html", "permit/index.html", "queue/index.html", "transmission/index.html", "stuck/index.html", "wind/index.html"):
+        html = (dist / page).read_text()
+        hero = html[html.index('class="wrap hero"'):html.index('class="wrap body')]
+        assert "<h1>" in hero and 'class="lede"' in hero, page
+        assert 'class="' in html[html.index('class="wrap body'):] and " lift" in html, page
+        assert '<section class="terms" id="terms" aria-labelledby="terms-h"><details>' in html, page
 
 
 def test_gate_2_bill_sections(dist):
