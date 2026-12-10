@@ -19,8 +19,8 @@
       <p class="lede">At least {{ s.confirmed_n }} solar projects on federal land, about {{ s.confirmed_gw }} {{ term('gigawatt', 'GW') }} in all, hold a signed {{ term('interconnection_agreement', 'interconnection agreement') }} and have waited {{ s.confirmed_months_min }} to {{ s.confirmed_months_max }} months for a {{ term('blm', 'BLM') }} decision. {% if s.confirmed_with_battery_n == s.confirmed_n %}Every one is a solar-plus-battery project, so about {{ s.confirmed_battery_gw }} GW of {{ term('battery_storage', 'battery storage') }} is waiting with them. {% endif %}Up to {{ s.plausible_n }} more may be in the same position; public records don't settle it yet.</p>
     </div>
     <div class="answer" aria-label="Confirmed grid-ready projects waiting on BLM">
-      <div class="v">{{ s.confirmed_n }} projects</div>
-      <p class="ctx">{{ s.confirmed_gw }} GW with a signed grid agreement, waiting {{ s.confirmed_months_min }}–{{ s.confirmed_months_max }} months for a BLM decision. Up to {{ s.plausible_n }} more may be.</p>
+      <div class="v">{{ s.confirmed_n }}</div>
+      <p class="ctx">solar projects, {{ s.confirmed_gw }} GW, with a signed grid agreement, waiting {{ s.confirmed_months_min }}–{{ s.confirmed_months_max }} months for a BLM decision. Up to {{ s.plausible_n }} more may be.</p>
     </div>
   </div>
 {% endblock %}

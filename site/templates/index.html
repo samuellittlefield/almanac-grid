@@ -18,10 +18,10 @@
 {% block css %}
 .pipeline { position: relative; margin-top: 48px; }
 .pipeline::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--night-line); }
-.pipeline ol { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
+.pipeline ol { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 14px; }
 .pipeline .end { flex: 0 0 auto; align-self: center; padding: 9px 16px; border-radius: 22px; background: var(--night-2); border: 1px solid var(--night-line); font-size: 14px; color: var(--on-night-3); }
 .pipeline .end.built { background: var(--leaf); border-color: var(--leaf); color: var(--night); font-weight: 600; }
-.pipeline .gate { flex: 1 1 200px; display: flex; }
+.pipeline .gate { flex: 1 1 0; min-width: 0; display: flex; }
 .pipeline .gate a { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 14px; background: var(--raised); border: 1px solid var(--night-edge); box-shadow: 0 18px 40px rgba(0,0,0,.35); color: var(--on-night); text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
 .pipeline .gate a:hover, .pipeline .gate a:focus-visible { transform: translateY(-3px); border-color: var(--amber); color: var(--on-night); }
 .pipeline .n { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-3); }
@@ -65,7 +65,7 @@
 .status { border-left: 3px solid var(--amber); padding: 2px 0 2px 14px; margin: 20px 0 0; }
 #sources ul { padding-left: 20px; font-size: 14px; color: var(--ink-2); }
 #sources li { margin-bottom: 6px; }
-@media (max-width: 640px) { .pipeline::before { display: none; } .pipeline .end { display: none; } }
+@media (max-width: 900px) { .pipeline::before { display: none; } .pipeline .end { display: none; } .pipeline ol { flex-wrap: wrap; } .pipeline .gate { flex: 1 1 220px; } }
 {% endblock %}
 {% block body_class %}{% endblock %}
 {% block hero %}
@@ -81,7 +81,7 @@
     <ol>
       <li class="end" aria-hidden="true">Proposed</li>
       <li class="gate"><a href="permit/"><span class="n">Gate 1 · Land permit</span><span class="v">{{ g1.pct|pct }}</span><span class="d">of open BLM solar applications more than 60 days past the §1402 deadline in {{ g1.year }}, against {{ g1.baseline_10.pct|pct }} over {{ g1.baseline_10.first }}–{{ g1.baseline_10.last }}</span></a></li>
-      <li class="gate"><a href="queue/"><span class="n">Gate 2 · Grid connection</span><span class="v">1 in {{ nat.built_one_in }}</span><span class="d">gigawatts requested {{ nat.cohort[0] }}–{{ nat.cohort[1] }} got built. {{ nat.active_gw|round|int|num }} GW of proposed plants were in the {{ term('queue', 'queues') }} at the end of {{ nat.queue_as_of[:4] }}.</span></a></li>
+      <li class="gate"><a href="queue/"><span class="n">Gate 2 · Grid connection</span><span class="v">1 in {{ nat.built_one_in }}</span><span class="d">gigawatts requested {{ nat.cohort[0] }}–{{ nat.cohort[1] }} got built; {{ nat.active_gw|round|int|num }} GW are waiting now</span></a></li>
       <li class="gate"><a href="transmission/"><span class="n">Gate 3 · Transmission</span><span class="v">{{ o.gate_3.exempt_gw }} GW</span><span class="d">of the Southwest queue sits with {{ o.gate_3.exempt_providers|join(' and ') }}, outside BAAJA's joint planning unless they opt in</span></a></li>
       <li class="gate"><a href="wind/"><span class="n">Gate 4 · Radar review</span><span class="v">~{{ g4.total_after }}</span><span class="d">wind projects still in the Defense Department's review on {{ g4.after_date|isodate }}</span></a></li>
       <li class="end built" aria-hidden="true">Built</li>
