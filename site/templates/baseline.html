@@ -2,7 +2,7 @@
 {% block title %}Almanac Grid · Pre-BAAJA baseline, {{ b.date|isodate }}{% endblock %}
 {% block description %}Where Southwest clean energy projects stood at each gate on {{ b.date|isodate }}, before BAAJA was signed: BLM and FERC permit timing, the interconnection queue and transmission planning. A frozen, dated record.{% endblock %}
 {% block css %}
-.cite { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 20px 0; }
+.cite { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-lift); padding: 22px 26px; margin: 0 0 20px; }
 .cite p { margin: 0 0 6px; font-size: 14px; }
 .cite code { font-size: 12px; word-break: break-all; }
 .gate { margin-top: 44px; }
@@ -13,13 +13,14 @@ tr.total td { font-weight: 600; }
 {% endblock %}
 {% block footer_note %}Baseline frozen {{ b.date|isodate }}{% endblock %}
 {% macro n(v, d=1) %}{% if v is none %}—{% else %}{{ "%.*f"|format(d, v) }}{% endif %}{% endmacro %}
-{% block main %}
+{% block hero %}
   <p class="kicker">Pre-BAAJA baseline · data as of {{ b.date|isodate }} · {{ term('baaja') }} signed {{ b.bill.signed|isodate }}</p>
   <h1>Where Southwest clean energy projects stood before BAAJA</h1>
   <p class="lede">A frozen record of each gate a project has to clear, as it stood on {{ b.date|isodate }}, 16 days before the law was signed. It is a reference point, not an argument: each later refresh is measured against these numbers.</p>
   <p class="sub">Three gates: the federal {{ term('land_permit', 'land permit') }}, the grid-connection {{ term('queue', 'queue') }}, and the planning of new {{ term('transmission_line', 'transmission lines') }}. Queue data runs through December 31, 2025, the latest published on {{ b.date|isodate }}.</p>
-
-  <div class="cite">
+{% endblock %}
+{% block main %}
+  <div class="cite lift">
     <p><strong>Cite as:</strong> {{ b.cite }}</p>
     <p><strong>Download:</strong> <a href="{{ zip_name }}">{{ zip_name }}</a> (every figure, the input files, a manifest and checksums) · <a href="figures.json">figures.json</a></p>
     <p class="small">SHA256 of the download: <code>{{ zip_sha }}</code></p>

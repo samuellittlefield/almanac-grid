@@ -7,14 +7,12 @@
 {% block description %}Onshore wind projects need the Defense Department's radar review before the FAA rules. About {{ w.total_after }} were still in it on {{ w.after_date|isodate }}, by DoD's own count in court. Tracked nationally from court filings and grid-connection queues.{% endblock %}
 {% block footer_note %}DoD counts as filed {{ w.after_date|isodate }}; queue data through {{ q.as_of|isodate }}{% endblock %}
 {% block css %}
-.callout { background: var(--callout); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
-.callout p:last-child { margin-bottom: 0; }
 .num td:not(:first-child), .num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .stage .note { display: block; font-size: 13px; color: var(--ink-2); }
 .tot td { font-weight: 650; border-top: 2px solid var(--axis); }
 .big3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
-.big3 > div { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
-.big3 .v { font-size: 28px; font-weight: 620; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.big3 > div { background: var(--surface); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
+.big3 .v { font: 700 36px/1.1 var(--display); letter-spacing: -0.03em; color: var(--amber-ink); font-variant-numeric: tabular-nums; }
 .big3 .d { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
 .projects td { vertical-align: top; font-size: 14px; }
 .projects td:last-child, .projects th:last-child { text-align: left; white-space: normal; min-width: 220px; }
@@ -24,19 +22,25 @@
 .projects .q { color: var(--ink-2); }
 .flag { font-weight: 650; }
 {% endblock %}
-{% block main %}
-  <aside class="here" aria-label="Where this page fits">
-    {{ path_mini([4], root) }}
-    <div>
-      <p>Gate 4 on <a href="{{ root }}#path">the path to power</a>: the military's review of tall structures. It applies to wind projects in every state, so this page is national.</p>
-      <p>It answers one question: how many wind projects is the Defense Department still holding, and which ones?</p>
+{% block hero %}
+  <div class="hero-split">
+    <div class="txt">
+      <p class="kicker">Gate 4 · military radar review · onshore wind, all states · DoD counts as filed {{ w.after_date|isodate }}</p>
+      <h1>Wind projects <em>waiting on the military's</em> radar review</h1>
+      <p class="lede">On {{ w.after_date|isodate }} the Defense Department told a federal court it had signed {{ w.countersigned_latest }} held-up {{ term('mitigation_agreement', 'mitigation agreements') }} and cleared {{ w.cleared_no_impact_latest }} more wind projects. By its own count, about {{ w.total_after }} onshore wind projects are still in its {{ term('radar_review', 'radar review') }}, down from about {{ w.total_before }} a month earlier, and {{ w.past_deadline_latest }} of them are past the review's 90-day deadline.</p>
     </div>
-  </aside>
-  <p class="kicker">Gate 4 · military radar review · onshore wind, all states · DoD counts as filed {{ w.after_date|isodate }}</p>
-  <h1>Wind projects waiting on the military's radar review</h1>
-  <p class="lede">On {{ w.after_date|isodate }} the Defense Department told a federal court it had signed {{ w.countersigned_latest }} held-up {{ term('mitigation_agreement', 'mitigation agreements') }} and cleared {{ w.cleared_no_impact_latest }} more wind projects. By its own count, about {{ w.total_after }} onshore wind projects are still in its {{ term('radar_review', 'radar review') }}, down from about {{ w.total_before }} a month earlier, and {{ w.past_deadline_latest }} of them are past the review's 90-day deadline.</p>
-
-  <div class="callout">
+    <div class="answer" aria-label="Wind projects in the Defense Department review">
+      <div class="v">~{{ w.total_after }}</div>
+      <p class="ctx">onshore wind projects still in review on {{ w.after_date|isodate }}; {{ w.past_deadline_latest }} past the 90-day deadline</p>
+      <div class="bars">
+        <div><div class="row"><span>{{ w.before_date|isodate }}</span><b>~{{ w.total_before }}</b></div><div class="track"><div class="fill base" style="width:100%"></div></div></div>
+        <div><div class="row"><span>{{ w.after_date|isodate }}</span><b>~{{ w.total_after }}</b></div><div class="track"><div class="fill" style="width:{{ (100 * w.total_after / w.total_before)|round(1) }}%"></div></div></div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block main %}
+  <div class="callout lift">
     <p><strong>What the gate is.</strong> Any structure over 200 feet goes to the FAA, which asks the Defense Department's Siting Clearinghouse whether it would interfere with radar or flight training. If the military finds a risk, the developer and the military negotiate a mitigation agreement. Only then does the FAA issue its {{ term('faa_determination', 'determination') }}. From 2012 to 2025 that took {{ c.avg_days_to_agreement }} days on average, from FAA filing to a signed agreement.</p>
     <p><strong>Why it was stuck.</strong> In mid-2025 the department stopped signing off on wind projects. Developers, trade groups and {{ 19 }} states sued in <em>{{ c.name }}</em> ({{ c.court }}). On {{ c.injunction|isodate }} the court ordered reviews restarted and monthly status reports. The department says {{ c.staff }} federal employees make every decision on the whole queue.</p>
     <p><strong>Why now.</strong> The release came the day after {{ term('baaja', 'BAAJA') }} was signed on {{ bill.signed|isodate }}. The monthly reports give a dated count to track from here.</p>
