@@ -419,7 +419,7 @@ def stuck_figures(path: Path = STUCK_FILE, bench: dict | None = None) -> dict:
     battery_mw = sum(batteries[r["queue_id"]]["battery_mw"] for r in confirmed)
     return {
         "as_of": "2026-11-17",
-        "checked": "2026-12-08",
+        "checked": "2026-12-20",
         "screen": "BLM solar right-of-way applications pending more than 36 months at the snapshot date, matched to "
                   "active interconnection requests with an executed or pending agreement (Berkeley Lab, Queued Up: 2026 "
                   "Edition), then checked one by one against public queue reports, state filings and developer records",

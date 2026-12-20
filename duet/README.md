@@ -6,7 +6,7 @@ Each stream is a repeatable research job. Every stream folder holds its own `BRI
 
 | Folder | Job | How often |
 |---|---|---|
-| `stream-1-settle-plausible/` | Settle the 15 "plausible" grid-ready solar matches, one row at a time | Until all 15 are settled |
+| `stream-1-settle-plausible/` | Settle the 12 "plausible" grid-ready solar matches, one row at a time | Until all 12 are settled |
 | `stream-2-blm-decisions/` | Find long-pending BLM solar cases that BLM has decided since Dec 3, 2026 | Every 1–2 weeks |
 | `stream-3-dod-reports/` | Add each DoD status report in Renewable Northwest v. Hegseth; re-check 12 possible wind queue matches | Monthly (next report ~early Jan 2027) |
 
