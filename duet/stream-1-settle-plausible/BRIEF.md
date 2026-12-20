@@ -1,4 +1,4 @@
-# Stream 1: settle the 15 plausible grid-ready matches
+# Stream 1: settle the 12 plausible grid-ready matches
 
 ## Why
 
@@ -6,14 +6,14 @@ Almanac Grid looks for BLM solar right-of-way applications that have waited 36+ 
 
 A Dec 8, 2026 check of 35 candidate cases left:
 - **4 confirmed** (all California, named in CAISO's public queue): Lycan, Redonda, Calypso, Sunbaked.
-- **15 plausible**: the job here. 13 in Nevada, 2 in Arizona.
-- **16 ruled out.**
+- **12 plausible**: the job here. 10 in Nevada, 2 in Arizona.
+- **19 ruled out.** Run 3 (merged Dec 20, 2026) ruled out Red Flats (identity: NV Energy's WECC report names Company 168 as Dry Lake East I), Pantheon and Samantha (grid status: KR and MW suspended). Skip those three.
 
-The 15 were matched by county, utility, size and timing. Berkeley Lab redacts project names for NV Energy and APS, so no public source yet ties these BLM cases to their queue requests. Use only these numbers (4 / 15 / 16). An older count of 34 is out of date.
+The plausible cases were matched by county, utility, size and timing. Berkeley Lab redacts project names for NV Energy and APS, so no public source yet ties these BLM cases to their queue requests. Use only these numbers (4 / 12 / 19). Older counts (34, or 4 / 15 / 16) are out of date.
 
 ## Input
 
-`input_plausible_15.csv`: one row per BLM case, with every column from the project's research table. Key columns:
+`input_plausible_15.csv`: one row per BLM case (it still holds the 3 cases ruled out in run 3; skip NVNV105844732, NVNV105857801 and NVNV106239094), with every column from the project's research table. Key columns:
 - `cse_nr`: the BLM case number (the row key; keep it exactly).
 - `public_project_name`, `applicant`, `developer_parent`: what is known about who is behind the case.
 - `queue_id`, `queue_mw`, `ia_status`: the matched queue request (e.g. `KR@NVE` is NV Energy's "Company KR") and what Berkeley Lab said about it.

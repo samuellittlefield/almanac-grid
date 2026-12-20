@@ -62,7 +62,7 @@
     <tbody>
       <tr><td>Confirmed: named queue request with an executed agreement</td><td>{{ s.confirmed_n }}</td></tr>
       <tr><td>Plausible: county, utility and size fit, but no public record ties them ({% for k, v in s.plausible_states.items() %}{{ v }} {{ k }}{{ ', ' if not loop.last }}{% endfor %})</td><td>{{ s.plausible_n }}</td></tr>
-      <tr><td>Ruled out: another project's request, a withdrawn request, a different grid, or BLM already decided ({{ s.rejected_already_decided_n }} cases)</td><td>{{ s.rejected_n }}</td></tr>
+      <tr><td>Ruled out: another project's request, a withdrawn or suspended request, a different grid, or BLM already decided ({{ s.rejected_already_decided_n }} cases)</td><td>{{ s.rejected_n }}</td></tr>
       <tr><td><strong>Screened</strong></td><td><strong>{{ s.screened }}</strong></td></tr>
     </tbody>
   </table></div>
